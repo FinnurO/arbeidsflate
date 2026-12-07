@@ -18,9 +18,7 @@ import { kalenderUrl, useKalender, useTilganger } from '../../api/oversikt.ts';
 import { usePageTitle } from '../../hooks/usePageTitle.ts';
 import { PageRoutes } from '../routes.ts';
 import {
-  DEMODATO,
   dagerTil,
-  erDemo,
   formaterDato,
   formaterKlokkeslett,
   grupperEtter,
@@ -126,15 +124,6 @@ const Datorad = ({ hendelse, visAktor }: { hendelse: Kalenderhendelse; visAktor:
   );
 };
 
-const Demodato = () => {
-  const { t } = useTranslation();
-  return erDemo() ? (
-    <Typography size="xs" variant="subtle">
-      {t('oversikt.kalender.demodato', { dato: formaterDato(DEMODATO) })}
-    </Typography>
-  ) : null;
-};
-
 /** De nærmeste datoene for én aktør, eller for alle når aktorId mangler. Til sidekolonnen. */
 export const KommendeDatoer = ({ aktorId, antall = 4 }: { aktorId?: string; antall?: number }) => {
   const { t } = useTranslation();
@@ -150,7 +139,6 @@ export const KommendeDatoer = ({ aktorId, antall = 4 }: { aktorId?: string; anta
       <Heading as="h2" size="md">
         {t('oversikt.kalender.kommende')}
       </Heading>
-      <Demodato />
       <ul className={styles.datoer}>
         {neste.slice(0, antall).map((hendelse) => (
           <Datorad key={hendelse.id} hendelse={hendelse} visAktor={!aktorId} />
@@ -289,7 +277,6 @@ export const KalenderSide = () => {
         title={t('oversikt.kalender.tittel')}
         description={t('oversikt.kalender.ingress')}
       />
-      <Demodato />
 
       <nav aria-label={t('oversikt.velg_aktor')}>
         <ButtonGroup wrap size="sm">

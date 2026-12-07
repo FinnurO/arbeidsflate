@@ -299,3 +299,45 @@
     display: none;
   }
 }
+
+/* Demolinjen øverst på oversiktssidene: demodatoen og hvem som er logget inn. */
+.demolinje {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  margin-block-end: 1rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px dashed var(--ds-color-neutral-border-default);
+  border-radius: var(--ds-border-radius-md);
+  background: var(--ds-color-neutral-background-default);
+  font-size: 0.875rem;
+}
+
+.demobrukere {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.demobrukere a {
+  display: inline-block;
+  padding: 0.125rem 0.625rem;
+  border: 1px solid var(--ds-color-neutral-border-default);
+  border-radius: 999px;
+  color: inherit;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.demobrukere a:hover {
+  background: var(--ds-color-neutral-background-tinted);
+}
+
+.demobrukere a[aria-current] {
+  border-color: var(--ds-color-accent-base-default);
+  background: var(--ds-color-accent-base-default);
+  color: var(--ds-color-accent-base-contrast-default);
+}

@@ -660,11 +660,14 @@
   "oversikt.kalender.abonner": "Abonner på kalenderen",
   "oversikt.kalender.abonner_tekst": "I en ferdig løsning kan du legge denne adressen inn i kalenderen din, så kommer nye frister og timer av seg selv. I demoen kan du laste ned en kalenderfil.",
   "oversikt.kalender.forklaring": "Farger",
-  "oversikt.kalender.demodato": "Demoen later som det er {dato}.",
   "oversikt.kalender.type.frist": "Frist",
   "oversikt.kalender.type.time": "Time",
   "oversikt.kalender.type.mote": "Møte",
   "oversikt.kalender.type.utbetaling": "Utbetaling",
   "oversikt.tidspunkt": "Tidspunkt",
-  "oversikt.tid.maneder": "{count, plural, one {# måned} other {# måneder}}"
+  "oversikt.tid.maneder": "{count, plural, one {# måned} other {# måneder}}",
+  "sidebar.kalender": "Kalender",
+  "oversikt.demo.tittel": "Demo",
+  "oversikt.demo.dato": "later som det er {dato}",
+  "oversikt.demo.logget_inn_som": "Logget inn som:"
 }

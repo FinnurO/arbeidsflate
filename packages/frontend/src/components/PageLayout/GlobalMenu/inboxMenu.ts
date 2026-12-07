@@ -3,6 +3,7 @@ import {
   ArchiveIcon,
   BellIcon,
   Buildings2Icon,
+  CalendarIcon,
   ChatExclamationmarkIcon,
   DocPencilIcon,
   ExternalLinkIcon,
@@ -133,10 +134,25 @@ export function buildInboxMenu({
       size: 'lg',
       icon: HouseIcon,
       title: t('sidebar.oversikt'),
-      selected: isRouteSelected(pathname, PageRoutes.oversikt),
+      selected: isRouteSelected(pathname, PageRoutes.oversikt) && pathname !== PageRoutes.oversiktKalender,
+      expanded: true,
       as: createMenuItemComponent({
         to: PageRoutes.oversikt + pruneSearchQueryParams(currentSearchQuery),
       }),
+      items: [
+        {
+          id: 'oversikt-kalender',
+          size: 'md',
+          'data-testid': 'sidebar-oversikt-kalender',
+          groupId: 'oversikt',
+          icon: CalendarIcon,
+          title: t('sidebar.kalender'),
+          selected: pathname === PageRoutes.oversiktKalender,
+          as: createMenuItemComponent({
+            to: PageRoutes.oversiktKalender + pruneSearchQueryParams(currentSearchQuery),
+          }),
+        },
+      ],
     },
     {
       id: '1',

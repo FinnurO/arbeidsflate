@@ -660,11 +660,14 @@
   "oversikt.kalender.abonner": "Subscribe to the calendar",
   "oversikt.kalender.abonner_tekst": "In a finished solution you can add this address to your calendar, and new deadlines and appointments appear by themselves. In the demo you can download a calendar file.",
   "oversikt.kalender.forklaring": "Colours",
-  "oversikt.kalender.demodato": "The demo pretends it is {dato}.",
   "oversikt.kalender.type.frist": "Deadline",
   "oversikt.kalender.type.time": "Appointment",
   "oversikt.kalender.type.mote": "Meeting",
   "oversikt.kalender.type.utbetaling": "Payment",
   "oversikt.tidspunkt": "Time",
-  "oversikt.tid.maneder": "{count, plural, one {# month} other {# months}}"
+  "oversikt.tid.maneder": "{count, plural, one {# month} other {# months}}",
+  "sidebar.kalender": "Calendar",
+  "oversikt.demo.tittel": "Demo",
+  "oversikt.demo.dato": "pretending it is {dato}",
+  "oversikt.demo.logget_inn_som": "Signed in as:"
 }

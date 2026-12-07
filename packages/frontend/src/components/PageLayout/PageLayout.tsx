@@ -22,6 +22,7 @@ import { getFrontPageLink } from '../../auth/url.ts';
 import { QUERY_KEYS } from '../../constants/queryKeys.ts';
 import { useFeatureFlag } from '../../featureFlags';
 import { getSearchStringFromQueryParams, type PartyGroup } from '../../pages/Inbox/queryParams.ts';
+import { Demobruker } from '../../pages/Oversikt/Demobruker.tsx';
 import { useProfile } from '../../pages/Profile/useProfile.tsx';
 import { PageRoutes } from '../../pages/routes.ts';
 import { useGlobalState } from '../../useGlobalState.ts';
@@ -239,6 +240,7 @@ export const PageLayout: React.FC = () => {
   return (
     <Layout {...layoutProps}>
       {isSkyraEnabled && <SkyraSurvey consent={consent.statistics} />}
+      {pathname.startsWith(PageRoutes.oversikt) && <Demobruker />}
       <Outlet />
       <Snackbar />
     </Layout>
