@@ -45,3 +45,257 @@
 .forklaring[open] summary {
   margin-bottom: 0.5rem;
 }
+
+/* Statusikoner og delstatus i opplysningskort */
+.ikon-ferdig {
+  color: var(--ds-color-success-base-default, #068718);
+  flex-shrink: 0;
+}
+
+.ikon-venter {
+  color: var(--ds-color-warning-base-default, #b45309);
+  flex-shrink: 0;
+}
+
+.ikon-avslatt {
+  color: var(--ds-color-danger-base-default, #c22020);
+  flex-shrink: 0;
+}
+
+.ikon-handling {
+  color: var(--ds-color-warning-base-default, #b45309);
+  flex-shrink: 0;
+}
+
+.ikon-ikke-startet {
+  color: var(--ds-color-neutral-border-default, #8a94a3);
+  flex-shrink: 0;
+}
+
+.punkter {
+  list-style: none;
+  margin: 0.25rem 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  width: 100%;
+}
+
+.punkter li {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+
+.blokk {
+  display: block;
+}
+
+/* Personene rundt aktøren i sidekolonnen */
+.involverte {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.involverte li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+  padding: 0.75rem;
+  border-radius: var(--ds-border-radius-lg, 0.5rem);
+  background: var(--ds-color-neutral-background-default, #fff);
+  border: 1px solid var(--ds-color-neutral-border-subtle, #e2e6ec);
+}
+
+.involvertTekst {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.involvertHandling {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+  align-items: center;
+  margin-top: 0.35rem;
+  margin-left: -0.5rem;
+}
+
+.avgjortTittel {
+  margin-top: 0.5rem;
+  color: var(--ds-color-neutral-text-subtle, #4f5d70);
+}
+
+/* Kalender */
+.datoer {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.dato {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--ds-border-radius-lg, 0.5rem);
+  background: var(--ds-color-neutral-background-default, #fff);
+  border: 1px solid var(--ds-color-neutral-border-subtle, #e2e6ec);
+}
+
+.datoblokk {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  padding: 0.3rem 0;
+  background: var(--ds-color-accent-surface-tinted, #e6f0fa);
+  color: var(--ds-color-accent-text-default, #0062ba);
+  line-height: 1.1;
+}
+
+.datoblokk[data-type="frist"] {
+  background: var(--ds-color-warning-surface-tinted, #fff4e0);
+  color: var(--ds-color-warning-text-default, #7a4100);
+}
+
+.datoblokk strong {
+  font-size: 1.25rem;
+}
+
+.datoblokk span {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.datoTekst {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.datoHandlinger {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-top: 0.25rem;
+  margin-left: -0.5rem;
+}
+
+.haster {
+  color: var(--ds-color-danger-text-default, #b42318);
+  font-weight: 600;
+}
+
+.maned {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-top: 1px solid var(--ds-color-neutral-border-subtle, #e2e6ec);
+  border-left: 1px solid var(--ds-color-neutral-border-subtle, #e2e6ec);
+}
+
+.ukedag {
+  padding: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--ds-color-neutral-text-subtle, #4f5d70);
+  border-right: 1px solid var(--ds-color-neutral-border-subtle, #e2e6ec);
+  border-bottom: 1px solid var(--ds-color-neutral-border-subtle, #e2e6ec);
+}
+
+.dag {
+  min-height: 6.5rem;
+  padding: 0.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  border-right: 1px solid var(--ds-color-neutral-border-subtle, #e2e6ec);
+  border-bottom: 1px solid var(--ds-color-neutral-border-subtle, #e2e6ec);
+  background: var(--ds-color-neutral-background-default, #fff);
+  min-width: 0;
+}
+
+.dag[data-utenfor="true"] {
+  background: var(--ds-color-neutral-background-tinted, #f4f6f8);
+  color: var(--ds-color-neutral-text-subtle, #8a94a3);
+}
+
+.dagnummer {
+  align-self: flex-start;
+  font-size: 0.8rem;
+  font-weight: 600;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dag[data-idag="true"] .dagnummer {
+  background: var(--ds-color-accent-base-default, #0062ba);
+  color: #fff;
+}
+
+.hendelse {
+  all: unset;
+  cursor: pointer;
+  display: block;
+  font-size: 0.72rem;
+  line-height: 1.25;
+  padding: 0.15rem 0.35rem;
+  border-radius: 0.3rem;
+  border-left: 3px solid var(--farge, #0062ba);
+  background: color-mix(in srgb, var(--farge, #0062ba) 12%, transparent);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hendelse:focus-visible {
+  outline: 2px solid var(--ds-color-focus-outer, #0062ba);
+}
+
+.forklaringer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  font-size: 0.8rem;
+}
+
+.forklaringer span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.forklaringer i {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 0.2rem;
+  background: var(--farge);
+}
+
+@media (max-width: 48rem) {
+  .maned {
+    display: none;
+  }
+}

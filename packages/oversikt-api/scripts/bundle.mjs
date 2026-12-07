@@ -6,6 +6,7 @@ import { copyFileSync, cpSync, mkdirSync, readdirSync, readFileSync, writeFileSy
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
+import { hentKalender, tilIcs } from '../src/kalender.ts';
 import {
   hentOversikt,
   hentSammenhenger,
@@ -61,7 +62,7 @@ for (const [domene, skjema] of Object.entries(domener)) {
 }
 
 const samlet = pekTil(openapi, fraKjerne);
-samlet.components = { ...samlet.components, schemas: skjemaer };
+samlet.components = { ...samlet.components, schemas: { ...samlet.components?.schemas, ...skjemaer } };
 
 // Eksempelsvar fra mocken.
 const kildedata = {
@@ -115,6 +116,24 @@ const eksempler = {
       value: hentTjenestevurdering(kildedata, nora, aktor('lea-rahimi'), 'pleiepenger').vurdering,
     },
   },
+  '/kalender': {
+    nora: {
+      summary: 'Noras kalender for alle aktørene hun handler for',
+      value: { hendelser: hentKalender(kildedata, nora, undefined, { domeneskjemaer: domener }).hendelser },
+    },
+    amir: {
+      summary: 'Amirs kalender (rolle selv)',
+      value: { hendelser: hentKalender(kildedata, amir, undefined, { domeneskjemaer: domener }).hendelser },
+    },
+  },
+  '/aktorer/{aktorId}/kalender': {
+    alvorligSyktBarn: {
+      summary: 'Nora ser Leas kalender (rolle foresatt)',
+      value: {
+        hendelser: hentKalender(kildedata, nora, aktor('lea-rahimi'), { domeneskjemaer: domener }).hendelser,
+      },
+    },
+  },
   '/sammenhenger': { nora: { summary: 'Noras sammenhenger', value: hentSammenhenger(kildedata, nora) } },
   '/tjenester/{tjenesteId}': { skoleskyss: { summary: 'Skoleskyss', value: hentTjeneste(kildedata, 'skoleskyss') } },
   '/domener': {
@@ -129,6 +148,18 @@ for (const [sti, eksempel] of Object.entries(eksempler)) {
   if (!innhold) throw new Error(`Fant ikke 200-svar for ${sti} i openapi.yaml`);
   innhold.examples = eksempel;
 }
+
+// iCalendar-eksempel: Leas kalender i første uke av desember.
+const leaUke = hentKalender(kildedata, nora, aktor('lea-rahimi'), {
+  domeneskjemaer: domener,
+  fra: '2026-12-01',
+  til: '2026-12-07',
+}).hendelser;
+samlet.paths['/aktorer/{aktorId}/kalender'].get.responses['200'].content['text/calendar'].example = tilIcs(
+  leaUke,
+  'Min oversikt – Lea Rahimi',
+  { tidsstempel: new Date('2026-12-01T07:00:00Z') },
+);
 
 mkdirSync(ut, { recursive: true });
 writeFileSync(join(ut, 'openapi.json'), `${JSON.stringify(samlet, null, 2)}\n`);

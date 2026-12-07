@@ -11,7 +11,12 @@ import { DialogDetailsPage } from './pages/DialogDetailsPage/DialogDetailsPage.t
 import { ErrorPage } from './pages/Error/Error.tsx';
 import { Inbox } from './pages/Inbox/Inbox.tsx';
 import { FrontChannelLogout } from './pages/LogoutPage/FrontChannelLogout.tsx';
-import { AktorOversiktRoute, OversiktHjemRoute, TjenesteSideRoute } from './pages/Oversikt/routes.tsx';
+import {
+  AktorOversiktRoute,
+  KalenderSideRoute,
+  OversiktHjemRoute,
+  TjenesteSideRoute,
+} from './pages/Oversikt/routes.tsx';
 import { NotificationsPage } from './pages/Profile/NotificationsPage/NotificationsPage.tsx';
 import { PartiesOverviewPage } from './pages/Profile/PartiesOverviewPage/PartiesOverviewPage.tsx';
 import { Profile } from './pages/Profile/Profile.tsx';
@@ -62,6 +67,7 @@ function App() {
             element={withErrorBoundary(<AktorOversiktRoute key="aktor" />, 'Oversikt for aktor')}
           />
           <Route path={PageRoutes.oversiktTjeneste} element={withErrorBoundary(<TjenesteSideRoute />, 'Tjeneste')} />
+          <Route path={PageRoutes.oversiktKalender} element={withErrorBoundary(<KalenderSideRoute />, 'Kalender')} />
           <Route
             path={PageRoutes.oversiktAktorTjeneste}
             element={withErrorBoundary(<TjenesteSideRoute />, 'Tjeneste for aktor')}

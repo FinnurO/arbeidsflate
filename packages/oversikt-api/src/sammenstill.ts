@@ -17,7 +17,7 @@ import type {
 
 const KREVER_HANDLING = new Set(['krever-handling', 'til-signering']);
 
-const erSynlig = (element: { synligFor?: Rolle[] }, rolle: Rolle) =>
+export const erSynlig = (element: { synligFor?: Rolle[] }, rolle: Rolle) =>
   !element.synligFor || element.synligFor.includes(rolle);
 
 export const finnBruker = (kildedata: Kildedata, playwrightId: string | null) =>
@@ -54,11 +54,11 @@ export const hentTilganger = (kildedata: Kildedata, bruker: AktorId): Tilgang[] 
 export const hentSammenhenger = (kildedata: Kildedata, bruker: AktorId): Sammenheng[] =>
   kildedata.sammenhenger.filter((kilde) => kilde.bruker === bruker).map((kilde) => kilde.sammenheng);
 
-type Feilsvar = { status: 403 | 404; melding: string };
+export type Feilsvar = { status: 403 | 404; melding: string };
 export type OversiktSvar = { status: 200; oversikt: Oversikt } | Feilsvar;
 export type TjenestevurderingSvar = { status: 200; vurdering: Tjenestevurdering } | Feilsvar;
 
-const tilgangOgKilde = (
+export const tilgangOgKilde = (
   kildedata: Kildedata,
   bruker: AktorId,
   aktorId: AktorId,
@@ -71,10 +71,11 @@ const tilgangOgKilde = (
   return tilgang ? { tilgang, kilde } : { status: 403, melding: 'Du har ikke tilgang til denne aktøren' };
 };
 
-/** Bytter inn teksten for rollen og fjerner rolletekstene fra svaret. */
-const tilpassTekst = ({ rolletekster, ...opplysning }: Opplysning, rolle: Rolle): Opplysning => ({
+/** Bytter inn teksten for rollen, fjerner rolletekstene fra svaret og filtrerer punktene. */
+const tilpassTekst = ({ rolletekster, punkter, ...opplysning }: Opplysning, rolle: Rolle): Opplysning => ({
   ...opplysning,
   ...rolletekster?.[rolle],
+  ...(punkter && { punkter: punkter.filter((punkt) => erSynlig(punkt, rolle)) }),
 });
 
 const synlige = <T extends { synligFor?: Rolle[] }>(elementer: T[] | undefined, rolle: Rolle) =>

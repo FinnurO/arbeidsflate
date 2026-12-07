@@ -1,4 +1,5 @@
 import { HttpResponse, http } from 'msw';
+import { hentKalender, tilIcs } from '../../../../oversikt-api/src/kalender.ts';
 import {
   finnBruker,
   hentOversikt,
@@ -21,6 +22,37 @@ const innlogget = () => {
 
 const ikkeInnlogget = () =>
   HttpResponse.json({ melding: 'Ingen bruker i Oversikt-mocken for denne playwrightId' }, { status: 401 });
+
+/** GET /kalender og GET /aktorer/{aktorId}/kalender: JSON, eller iCalendar med format=ics eller Accept: text/calendar. */
+const kalendersvar = (request: Request, aktorId?: string) => {
+  const bruker = innlogget();
+  if (!bruker) {
+    return ikkeInnlogget();
+  }
+  const url = new URL(request.url);
+  const svar = hentKalender(kildedata, bruker.aktorId, aktorId, {
+    fra: url.searchParams.get('fra') ?? undefined,
+    til: url.searchParams.get('til') ?? undefined,
+    domeneskjemaer,
+  });
+  if (svar.status !== 200) {
+    return HttpResponse.json({ melding: svar.melding }, { status: svar.status });
+  }
+  const ics =
+    url.searchParams.get('format') === 'ics' ||
+    (url.searchParams.get('format') !== 'json' && request.headers.get('Accept')?.includes('text/calendar'));
+  if (!ics) {
+    return HttpResponse.json({ hendelser: svar.hendelser });
+  }
+  const aktor = aktorId ? kildedata.aktorer.find((kilde) => kilde.aktor.id === aktorId)?.aktor : undefined;
+  const filnavn = aktor ? `min-oversikt-${aktor.id.split(':').pop()}.ics` : 'min-oversikt.ics';
+  return new HttpResponse(tilIcs(svar.hendelser, aktor ? `Min oversikt – ${aktor.navn}` : 'Min oversikt'), {
+    headers: {
+      'Content-Type': 'text/calendar; charset=utf-8',
+      'Content-Disposition': `attachment; filename="${filnavn}"`,
+    },
+  });
+};
 
 export const oversiktHandlers = [
   http.get(`${BASE}/aktorer`, () => {
@@ -52,6 +84,10 @@ export const oversiktHandlers = [
       ? HttpResponse.json(svar.vurdering)
       : HttpResponse.json({ melding: svar.melding }, { status: svar.status });
   }),
+  http.get(`${BASE}/kalender`, ({ request }) => kalendersvar(request)),
+  http.get(`${BASE}/aktorer/:aktorId/kalender`, ({ request, params }) =>
+    kalendersvar(request, decodeURIComponent(String(params.aktorId))),
+  ),
   http.get(`${BASE}/sammenhenger`, () => {
     const bruker = innlogget();
     return bruker ? HttpResponse.json(hentSammenhenger(kildedata, bruker.aktorId)) : ikkeInnlogget();

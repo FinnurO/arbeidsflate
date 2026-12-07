@@ -7,6 +7,9 @@
     "timeavtaler": {
       "title": "Timeavtaler",
       "description": "Kommende timer i spesialisthelsetjenesten, som på Helsenorge. Foreldre ser timene for barn under 12 år.",
+      "x-kalender": [
+        { "liste": "avtaler", "start": "tidspunkt", "sted": "sted", "type": "time", "tittel": "Time på {sted}" }
+      ],
       "type": "object",
       "required": ["avtaler"],
       "properties": {
@@ -50,6 +53,9 @@
     "ytelser": {
       "title": "Ytelser",
       "description": "Ytelser fra Nav knyttet til barnet, også de som utbetales til foreldrene.",
+      "x-kalender": [
+        { "liste": "ytelser", "start": "klagefrist", "type": "frist", "tittel": "Klagefrist for vedtak fra Nav" }
+      ],
       "type": "object",
       "required": ["ytelser"],
       "properties": {
@@ -133,6 +139,7 @@
     "individuell-plan": {
       "title": "Individuell plan",
       "description": "Én felles plan for barnet på tvers av helse, kommune, barnehage og Nav, med mål og ansvarlige.",
+      "x-kalender": [{ "start": "nesteMote", "type": "mote", "tittel": "Møte om individuell plan" }],
       "type": "object",
       "required": ["ansvarlig", "mal"],
       "properties": {

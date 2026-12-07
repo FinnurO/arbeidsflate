@@ -99,6 +99,7 @@
     },
     "helsesamtale": {
       "title": "Samtale med skolehelsetjenesten",
+      "x-kalender": [{ "start": "tidspunkt", "sted": "sted", "type": "time", "tittel": "Samtale med helsesykepleier" }],
       "type": "object",
       "required": ["tidspunkt", "sted"],
       "properties": {

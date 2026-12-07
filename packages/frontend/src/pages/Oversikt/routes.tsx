@@ -7,6 +7,7 @@ const OversiktHjemPage = lazy(() =>
 const AktorOversiktPage = lazy(() =>
   import('./AktorOversikt.tsx').then(({ AktorOversikt }) => ({ default: AktorOversikt })),
 );
+const KalenderSidePage = lazy(() => import('./Kalender.tsx').then(({ KalenderSide }) => ({ default: KalenderSide })));
 const TjenesteSidePage = lazy(() =>
   import('./TjenesteSide.tsx').then(({ TjenesteSide }) => ({ default: TjenesteSide })),
 );
@@ -26,5 +27,11 @@ export const AktorOversiktRoute = () => (
 export const TjenesteSideRoute = () => (
   <Suspense fallback={null}>
     <TjenesteSidePage />
+  </Suspense>
+);
+
+export const KalenderSideRoute = () => (
+  <Suspense fallback={null}>
+    <KalenderSidePage />
   </Suspense>
 );

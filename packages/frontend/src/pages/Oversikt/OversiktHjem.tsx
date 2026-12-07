@@ -18,8 +18,9 @@ import { useTranslation } from 'react-i18next';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router';
 import { useDialogerForAktorer, useSammenhenger, useTilganger } from '../../api/oversikt.ts';
 import { usePageTitle } from '../../hooks/usePageTitle.ts';
-import { aktorSti, dialogSti, formaterDato, medMock, statusBadge, tekst } from './felles.ts';
+import { aktorSti, dialogSti, formaterDato, fristtekst, medMock, statusBadge, tekst } from './felles.ts';
 import { HandlingKnapp } from './HandlingKnapp.tsx';
+import { KommendeDatoer } from './Kalender.tsx';
 import styles from './oversikt.module.css';
 
 /** Den innloggedes samlede oversikt: hvem man handler for, sammenhenger og alt som krever handling. */
@@ -152,9 +153,7 @@ export const OversiktHjem = () => {
                   description={[
                     navn(dialog.party),
                     tekst(dialog.content?.senderName),
-                    dialog.dueAt
-                      ? `${t('oversikt.frist')}: ${formaterDato(dialog.dueAt)}`
-                      : tekst(dialog.content?.extendedStatus),
+                    dialog.dueAt ? fristtekst(dialog.dueAt, t) : tekst(dialog.content?.extendedStatus),
                   ]
                     .filter(Boolean)
                     .join(' · ')}
@@ -170,6 +169,8 @@ export const OversiktHjem = () => {
         </Flex>
 
         <Flex as="aside" direction="col" spacing={6}>
+          <KommendeDatoer antall={5} />
+
           {sisteMeldinger.length > 0 && (
             <Section spacing={3}>
               <Heading as="h2" size="md">

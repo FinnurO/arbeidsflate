@@ -195,6 +195,16 @@
         "tekst": "Reza Rahimi var stedfortreder og døde 12. oktober.",
         "alvorlighet": "advarsel"
       },
+      "punkter": [
+        {
+          "tekst": "Serveringsbevilling",
+          "status": "utfort"
+        },
+        {
+          "tekst": "Skjenkebevilling mangler stedfortreder",
+          "status": "krever-handling"
+        }
+      ],
       "kilde": {
         "virksomhet": "Lykke kommune",
         "system": "bevillingsregisteret",

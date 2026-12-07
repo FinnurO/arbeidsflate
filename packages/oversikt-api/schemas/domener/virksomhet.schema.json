@@ -51,6 +51,9 @@
     },
     "bevillinger": {
       "title": "Bevillinger",
+      "x-kalender": [
+        { "liste": "bevillinger", "start": "gyldigTil", "type": "frist", "tittel": "Bevilling for {type} går ut" }
+      ],
       "type": "object",
       "required": ["bevillinger"],
       "properties": {

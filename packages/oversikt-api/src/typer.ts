@@ -68,6 +68,8 @@ export interface Steg {
   ansvarlig?: string;
   frist?: string;
   fristtekst?: string;
+  /** date-time. Når steget er en avtale, et møte eller et besøk. */
+  tidspunkt?: string;
   bruker?: Opplysningsbruk[];
   dialogId?: string;
   tjenesteId?: string;
@@ -105,10 +107,19 @@ export interface Opplysning {
   handling?: Handling;
   rolletekster?: Partial<Record<Rolle, Rolletekst>>;
   merknad?: Merknad;
+  punkter?: Punkt[];
   kilde: Kilde;
   livssituasjon?: string;
   synligFor?: Rolle[];
   data: Record<string, unknown>;
+}
+
+export interface Punkt {
+  tekst: string;
+  status: Status;
+  /** date-time */
+  frist?: string;
+  synligFor?: Rolle[];
 }
 
 export interface Rolletekst {
@@ -223,6 +234,54 @@ export interface Oversikt {
   kildestatus?: Kildestatus[];
   hjelp?: Hjelp[];
   lagresTil?: string;
+}
+
+export type Kalenderhendelsetype = 'frist' | 'time' | 'mote' | 'utbetaling';
+
+export interface Kalenderhendelse {
+  id: string;
+  aktor: AktorId;
+  aktorNavn: string;
+  type: Kalenderhendelsetype;
+  tittel: string;
+  /** date-time, eller date når heldag er sann. */
+  start: string;
+  heldag: boolean;
+  /** Samme format som start. For heldag er det siste dag. */
+  slutt?: string;
+  sted?: string;
+  beskrivelse?: string;
+  status?: Status;
+  kilde?: Kilde;
+  handling?: Handling;
+  synligFor?: Rolle[];
+}
+
+export interface Kalender {
+  hendelser: Kalenderhendelse[];
+}
+
+// Domeneskjemaer (schemas/domener)
+
+/**
+ * Annotasjonen x-kalender på en $defs-oppføring: hvilke datofelt i Opplysning.data som blir kalenderhendelser.
+ * start, slutt og sted er feltnavn. tittel og beskrivelse kan ha {felt}-plassholdere.
+ */
+export interface Kalenderregel {
+  /** Listefeltet det skal itereres over. Mangler det, brukes data selv. */
+  liste?: string;
+  start: string;
+  slutt?: string;
+  sted?: string;
+  type: Kalenderhendelsetype;
+  tittel: string;
+  beskrivelse?: string;
+}
+
+export interface Domeneskjema {
+  $id?: string;
+  title?: string;
+  $defs?: Record<string, { title?: string; 'x-kalender'?: Kalenderregel[] } & Record<string, unknown>>;
 }
 
 // Kildedata for mocken (schemas/kildedata.schema.json)

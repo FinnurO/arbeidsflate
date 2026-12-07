@@ -118,7 +118,8 @@
               "status": "under-arbeid",
               "ansvarlig": "Barnekoordinator",
               "dialogId": "01938a10-0000-7000-8000-00000000d003",
-              "fristtekst": "Møte torsdag 3. desember kl. 14.00"
+              "fristtekst": "Møte torsdag 3. desember kl. 14.00",
+              "tidspunkt": "2026-12-03T14:00:00+01:00"
             },
             {
               "id": "avlastning",
@@ -266,7 +267,29 @@
       "domene": "helse.ytelser",
       "tittel": "Ytelser fra Nav",
       "hovedverdi": "1 innvilget, 3 til behandling",
-      "beskrivelse": "Omsorgsdager innvilget. Pleiepenger for begge og hjelpestønad til behandling. Grunnstønad avslått.",
+      "punkter": [
+        {
+          "tekst": "Pleiepenger for Nora",
+          "status": "venter"
+        },
+        {
+          "tekst": "Pleiepenger for Jonas",
+          "status": "til-behandling"
+        },
+        {
+          "tekst": "Hjelpestønad",
+          "status": "til-behandling"
+        },
+        {
+          "tekst": "Omsorgsdager innvilget",
+          "status": "utfort"
+        },
+        {
+          "tekst": "Grunnstønad avslått",
+          "status": "avslatt",
+          "frist": "2026-12-24T23:59:00+01:00"
+        }
+      ],
       "handling": {
         "tittel": "Se sakene på nav.no",
         "type": "lenke",

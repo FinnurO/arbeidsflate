@@ -22,6 +22,7 @@ servers:
 tags:
   - name: Aktører
   - name: Oversikt
+  - name: Kalender
   - name: Tjenester
   - name: Domener
 paths:
@@ -82,6 +83,64 @@ paths:
                   $ref: './schemas/kjerne.schema.json#/$defs/Sammenheng'
         '401':
           $ref: '#/components/responses/IkkeInnlogget'
+  /kalender:
+    get:
+      tags: [Kalender]
+      operationId: hentKalender
+      summary: Frister, timer, møter og utbetalinger for alle aktørene den innloggede kan handle for
+      description: |
+        Hendelsene avledes av steg med `frist` eller `tidspunkt`, dialoger med frist som oversikten viser,
+        og datofelt i `Opplysning.data` som domeneskjemaet har merket med `x-kalender`. Alt filtreres etter
+        rollen, slik at kalenderen aldri viser noe oversikten ikke viser.
+
+        Med `format=ics` eller `Accept: text/calendar` kommer svaret som en iCalendar-fil (RFC 5545).
+      parameters:
+        - $ref: '#/components/parameters/Fra'
+        - $ref: '#/components/parameters/Til'
+        - $ref: '#/components/parameters/Kalenderformat'
+      responses:
+        '200':
+          description: Hendelsene, sortert etter start og filtrert etter rollen
+          content:
+            application/json:
+              schema:
+                $ref: './schemas/kjerne.schema.json#/$defs/Kalender'
+            text/calendar:
+              schema:
+                $ref: '#/components/schemas/Icalendar'
+        '401':
+          $ref: '#/components/responses/IkkeInnlogget'
+  /aktorer/{aktorId}/kalender:
+    get:
+      tags: [Kalender]
+      operationId: hentKalenderForAktor
+      summary: Kalenderen for én aktør
+      description: Som `GET /kalender`, men bare for én aktør.
+      parameters:
+        - $ref: '#/components/parameters/AktorId'
+        - $ref: '#/components/parameters/Fra'
+        - $ref: '#/components/parameters/Til'
+        - $ref: '#/components/parameters/Kalenderformat'
+      responses:
+        '200':
+          description: Hendelsene, sortert etter start og filtrert etter rollen
+          content:
+            application/json:
+              schema:
+                $ref: './schemas/kjerne.schema.json#/$defs/Kalender'
+            text/calendar:
+              schema:
+                $ref: '#/components/schemas/Icalendar'
+        '401':
+          $ref: '#/components/responses/IkkeInnlogget'
+        '403':
+          description: Den innloggede har ingen tilgang til aktøren
+          content:
+            application/json:
+              schema:
+                $ref: './schemas/kjerne.schema.json#/$defs/Feil'
+        '404':
+          $ref: '#/components/responses/IkkeFunnet'
   /aktorer/{aktorId}/tjenester/{tjenesteId}:
     get:
       tags: [Tjenester]
@@ -149,6 +208,12 @@ paths:
                 items:
                   $ref: './schemas/kjerne.schema.json#/$defs/Domenetype'
 components:
+  schemas:
+    Icalendar:
+      type: string
+      description: |
+        iCalendar (RFC 5545) med CRLF-linjeskift og linjer brettet ved 75 oktetter. Én VEVENT per hendelse,
+        UID `<id>@oversikt.local`, tider i UTC, heldagshendelser med VALUE=DATE og varsel dagen før frister.
   parameters:
     AktorId:
       name: aktorId
@@ -157,6 +222,28 @@ components:
       description: Party-URN, URL-kodet.
       schema:
         $ref: './schemas/kjerne.schema.json#/$defs/AktorId'
+    Fra:
+      name: fra
+      in: query
+      description: Første dag som tas med. Hendelser som starter før, utelates.
+      schema:
+        type: string
+        format: date
+    Til:
+      name: til
+      in: query
+      description: Siste dag som tas med.
+      schema:
+        type: string
+        format: date
+    Kalenderformat:
+      name: format
+      in: query
+      description: "`ics` gir en iCalendar-fil i stedet for JSON. Samme som `Accept: text/calendar`."
+      schema:
+        type: string
+        enum: [json, ics]
+        default: json
   responses:
     IkkeInnlogget:
       description: Ikke innlogget

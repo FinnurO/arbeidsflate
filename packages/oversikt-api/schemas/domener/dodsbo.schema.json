@@ -28,6 +28,7 @@
     },
     "gjeld": {
       "title": "Gjeld",
+      "x-kalender": [{ "start": "proklamaFrist", "type": "frist", "tittel": "Fristen i proklamaet går ut" }],
       "type": "object",
       "required": ["poster"],
       "properties": {

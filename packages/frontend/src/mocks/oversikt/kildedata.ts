@@ -2,6 +2,7 @@ import type {
   Aktorkilde,
   Bruker,
   Dialogkilde,
+  Domeneskjema,
   Kildedata,
   Sammenhengkilde,
   Tilgangkilde,
@@ -13,10 +14,10 @@ const filer = import.meta.glob<unknown>('../../../../oversikt-api/data/**/*.json
   eager: true,
   import: 'default',
 });
-const domenefiler = import.meta.glob<{ $defs?: Record<string, { title?: string }> }>(
-  '../../../../oversikt-api/schemas/domener/*.schema.json',
-  { eager: true, import: 'default' },
-);
+const domenefiler = import.meta.glob<Domeneskjema>('../../../../oversikt-api/schemas/domener/*.schema.json', {
+  eager: true,
+  import: 'default',
+});
 
 const fil = <T>(navn: string): T => {
   const treff = Object.entries(filer).find(([sti]) => sti.endsWith(`/data/${navn}`));
@@ -34,7 +35,7 @@ export const kildedata: Kildedata = {
     .map(([, innhold]) => innhold as Aktorkilde),
 };
 
-export const domeneskjemaer = Object.fromEntries(
+export const domeneskjemaer: Record<string, Domeneskjema> = Object.fromEntries(
   Object.entries(domenefiler).map(([sti, skjema]) => [
     sti.split('/').pop()?.replace('.schema.json', '') ?? sti,
     skjema,

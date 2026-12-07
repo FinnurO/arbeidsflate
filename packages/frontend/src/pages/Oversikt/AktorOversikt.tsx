@@ -23,9 +23,14 @@ import { usePageTitle } from '../../hooks/usePageTitle.ts';
 import {
   aktorSti,
   dialogSti,
+  erAvgjort,
   formaterDato,
+  formaterKlokkeslett,
+  fristtekst,
   grupperEtter,
   medMock,
+  nedtelling,
+  sorterEtterHast,
   statusBadge,
   stegstatus,
   storForbokstav,
@@ -34,7 +39,10 @@ import {
   tjenesteSti,
 } from './felles.ts';
 import { HandlingKnapp } from './HandlingKnapp.tsx';
+import { Involverte } from './Involverte.tsx';
+import { KommendeDatoer } from './Kalender.tsx';
 import styles from './oversikt.module.css';
+import { Statuspunkter } from './Statuspunkter.tsx';
 
 /**
  * Ett generisk dashbord for alle aktører og livssituasjoner. Siden kjenner ikke domenene:
@@ -64,8 +72,6 @@ export const AktorOversikt = () => {
   return <Dashbord oversikt={oversikt} />;
 };
 
-const tilstandsfarge = { ferdig: 'success', venter: 'warning', info: 'neutral' } as const;
-
 const Dashbord = ({ oversikt }: { oversikt: Oversikt }) => {
   const { t } = useTranslation();
   const { search } = useLocation();
@@ -93,13 +99,21 @@ const Dashbord = ({ oversikt }: { oversikt: Oversikt }) => {
     (kilde) => kilde.virksomhet,
   );
 
-  const stegItem = (steg: Steg) => {
+  /** Status og frist for et steg, med dialogen i Dialogporten som kilde når steget har en. */
+  const stegtilstand = (steg: Steg) => {
     const fraDialog = dialog(steg.dialogId);
-    const status = stegstatus(steg.status, fraDialog?.status);
-    const frist = fraDialog?.dueAt ?? steg.frist;
+    return { status: stegstatus(steg.status, fraDialog?.status), frist: fraDialog?.dueAt ?? steg.frist };
+  };
+
+  const stegItem = (steg: Steg) => {
+    const { status, frist } = stegtilstand(steg);
+    const avgjort = erAvgjort(status, frist);
+    const tidspunkt = steg.tidspunkt
+      ? `${formaterDato(steg.tidspunkt)} kl. ${formaterKlokkeslett(steg.tidspunkt)} (${nedtelling(steg.tidspunkt, t)})`
+      : undefined;
     const beskrivelse = [
       steg.ansvarlig,
-      frist ? `${t('oversikt.frist')}: ${formaterDato(frist)}` : steg.fristtekst,
+      tidspunkt ?? (frist && !avgjort ? fristtekst(frist, t) : steg.fristtekst),
       steg.beskrivelse,
       steg.bruker?.length
         ? `${t('oversikt.bruker')}: ${steg.bruker.map((b) => `${b.opplysning} (${b.kilde})`).join(', ')}`
@@ -126,6 +140,30 @@ const Dashbord = ({ oversikt }: { oversikt: Oversikt }) => {
         onClick={sti ? () => ga(sti) : undefined}
         controls={steg.handling ? <HandlingKnapp handling={steg.handling} aktorId={aktor.id} /> : undefined}
       />
+    );
+  };
+
+  /** Stegene sortert etter hast. Det som er avgjort, står for seg selv nederst. */
+  const stegliste = (steg: Steg[]) => {
+    const sortert = sorterEtterHast(steg, stegtilstand);
+    const erFerdig = (kandidat: Steg) => {
+      const { status, frist } = stegtilstand(kandidat);
+      return erAvgjort(status, frist);
+    };
+    const aktive = sortert.filter((kandidat) => !erFerdig(kandidat));
+    const avgjorte = sortert.filter(erFerdig);
+    return (
+      <>
+        {aktive.length > 0 && <List>{aktive.map(stegItem)}</List>}
+        {avgjorte.length > 0 && (
+          <>
+            <Heading as="h3" size="xs" className={styles.avgjortTittel}>
+              {t('oversikt.avgjort')}
+            </Heading>
+            <List>{avgjorte.map(stegItem)}</List>
+          </>
+        )}
+      </>
     );
   };
 
@@ -219,7 +257,7 @@ const Dashbord = ({ oversikt }: { oversikt: Oversikt }) => {
                   )}
                 </Flex>
                 {fase.beskrivelse && <Typography variant="subtle">{fase.beskrivelse}</Typography>}
-                <List>{fase.steg.map(stegItem)}</List>
+                {stegliste(fase.steg)}
                 {livssituasjon.forklaring && (
                   <details className={styles.forklaring}>
                     <summary>{t('oversikt.hvorfor')}</summary>
@@ -287,6 +325,8 @@ const Dashbord = ({ oversikt }: { oversikt: Oversikt }) => {
         </Flex>
 
         <Flex as="aside" direction="col" spacing={6}>
+          <KommendeDatoer aktorId={aktor.id} />
+
           {tjenesteforslag.length > 0 && (
             <Section spacing={3}>
               <Heading as="h2" size="md">
@@ -317,32 +357,7 @@ const Dashbord = ({ oversikt }: { oversikt: Oversikt }) => {
               <Heading as="h2" size="md">
                 {gruppe}
               </Heading>
-              <List>
-                {involverte.map((involvert) => (
-                  <ListItem
-                    key={involvert.navn}
-                    id={`involvert-${involvert.navn}`}
-                    icon={{ name: involvert.navn, type: involvert.type === 'organisasjon' ? 'company' : 'person' }}
-                    title={involvert.erDeg ? `${involvert.navn} (${t('oversikt.deg')})` : involvert.navn}
-                    description={involvert.beskrivelse}
-                    badge={
-                      involvert.tilstand
-                        ? {
-                            label: involvert.tilstand.tekst,
-                            color: tilstandsfarge[involvert.tilstand.type],
-                            variant: 'tinted',
-                            size: 'sm',
-                          }
-                        : undefined
-                    }
-                    controls={
-                      involvert.handling ? (
-                        <HandlingKnapp handling={involvert.handling} aktorId={aktor.id} variant="ghost" />
-                      ) : undefined
-                    }
-                  />
-                ))}
-              </List>
+              <Involverte involverte={involverte} aktorId={aktor.id} />
             </Section>
           ))}
 
@@ -406,6 +421,7 @@ const OpplysningKort = ({
             {opplysning.beskrivelse}
           </Typography>
         )}
+        {opplysning.punkter && opplysning.punkter.length > 0 && <Statuspunkter punkter={opplysning.punkter} />}
         {opplysning.merknad && (
           <Badge
             label={opplysning.merknad.tekst}

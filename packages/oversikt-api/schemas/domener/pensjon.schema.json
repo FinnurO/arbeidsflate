@@ -6,6 +6,7 @@
   "$defs": {
     "alderspensjon": {
       "title": "Alderspensjon",
+      "x-kalender": [{ "start": "nesteUtbetaling", "type": "utbetaling", "tittel": "Utbetaling av alderspensjon" }],
       "type": "object",
       "required": ["beregnet"],
       "properties": {
@@ -16,6 +17,11 @@
           "description": "Sann når pensjonen er beregnet med rettigheter etter avdød ektefelle."
         },
         "utbetalingsdag": { "type": "integer", "minimum": 1, "maximum": 31 },
+        "nesteUtbetaling": {
+          "type": "string",
+          "format": "date",
+          "description": "Faller utbetalingsdagen på en helg eller helligdag, kommer pengene dagen før."
+        },
         "fullmektigHarInnsyn": { "type": "boolean" }
       },
       "additionalProperties": false

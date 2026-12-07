@@ -1,4 +1,12 @@
-import type { Oversikt, Sammenheng, Tilgang, Tjeneste, Tjenestevurdering } from '../../../oversikt-api/src/typer.ts';
+import type {
+  Kalender,
+  Kalenderhendelse,
+  Oversikt,
+  Sammenheng,
+  Tilgang,
+  Tjeneste,
+  Tjenestevurdering,
+} from '../../../oversikt-api/src/typer.ts';
 import { useAuthenticatedQuery } from '../auth/useAuthenticatedQuery.ts';
 import { QUERY_KEYS } from '../constants/queryKeys.ts';
 import { searchDialogs } from './queries.ts';
@@ -65,3 +73,35 @@ export const useDialogerForAktorer = (aktorIder: string[]) =>
     queryFn: async () => (await searchDialogs(aktorIder, undefined, undefined)).searchDialogs?.items ?? [],
     enabled: aktorIder.length > 0,
   });
+
+const kalendersti = (aktorId?: string) => (aktorId ? `/aktorer/${encodeURIComponent(aktorId)}/kalender` : '/kalender');
+
+/** Kalenderen for én aktør, eller for alle aktørene den innloggede kan handle for når aktorId mangler. */
+export const useKalender = (aktorId?: string) =>
+  useAuthenticatedQuery({
+    queryKey: [QUERY_KEYS.OVERSIKT, 'kalender', aktorId ?? 'alle'],
+    queryFn: async (): Promise<Kalenderhendelse[]> => (await hent<Kalender>(kalendersti(aktorId))).hendelser,
+  });
+
+/** Stien til kalenderen, f.eks. til en nedlastingslenke. Med format 'ics' svarer API-et med en iCalendar-fil. */
+export const kalenderUrl = (aktorId?: string, format?: 'ics') =>
+  `${BASE}${kalendersti(aktorId)}${format ? `?format=${format}` : ''}`;
+
+/**
+ * Henter kalenderen som iCalendar og lagrer den som fil. Går via fetch, så det virker også med MSW-mocken,
+ * som ikke fanger opp vanlige lenkeklikk.
+ */
+export const lastNedKalender = async (aktorId?: string) => {
+  const sti = kalenderUrl(aktorId, 'ics');
+  const svar = await fetch(sti, { credentials: 'include' });
+  if (!svar.ok) {
+    throw new Error(`Oversikt-API svarte ${svar.status} på ${sti}`);
+  }
+  const filnavn = svar.headers.get('Content-Disposition')?.match(/filename="([^"]+)"/)?.[1] ?? 'min-oversikt.ics';
+  const url = URL.createObjectURL(await svar.blob());
+  const lenke = document.createElement('a');
+  lenke.href = url;
+  lenke.download = filnavn;
+  lenke.click();
+  URL.revokeObjectURL(url);
+};

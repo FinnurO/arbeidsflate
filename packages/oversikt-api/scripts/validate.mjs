@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 import { parse } from 'yaml';
+import { hentKalender, tilIcs } from '../src/kalender.ts';
 import {
   hentOversikt,
   hentSammenhenger,
@@ -20,8 +21,30 @@ const les = (sti) => JSON.parse(readFileSync(join(rot, sti), 'utf8'));
 const feil = [];
 const meld = (hvor, melding) => feil.push(`${hvor}: ${melding}`);
 
-const ajv = new Ajv2020({ allErrors: true, strict: false });
+const ajv = new Ajv2020({ allErrors: true, strict: true });
 addFormats(ajv);
+// Domeneskjemaene merker datofelt som blir kalenderhendelser med x-kalender (se src/kalender.ts).
+ajv.addKeyword({
+  keyword: 'x-kalender',
+  schemaType: 'array',
+  metaSchema: {
+    type: 'array',
+    items: {
+      type: 'object',
+      required: ['start', 'type', 'tittel'],
+      properties: {
+        liste: { type: 'string' },
+        start: { type: 'string' },
+        slutt: { type: 'string' },
+        sted: { type: 'string' },
+        type: { enum: ['frist', 'time', 'mote', 'utbetaling'] },
+        tittel: { type: 'string' },
+        beskrivelse: { type: 'string' },
+      },
+      additionalProperties: false,
+    },
+  },
+});
 const kjerne = les('schemas/kjerne.schema.json');
 const kildedataSkjema = les('schemas/kildedata.schema.json');
 ajv.addSchema(kjerne);
@@ -33,6 +56,16 @@ const domeneskjemaer = Object.fromEntries(
 );
 for (const skjema of Object.values(domeneskjemaer)) {
   ajv.addSchema(skjema);
+}
+// Strict-modus slår bare til når et skjema kompileres, så kompiler alle $defs med en gang.
+for (const skjema of [kjerne, kildedataSkjema, ...Object.values(domeneskjemaer)]) {
+  for (const navn of Object.keys(skjema.$defs ?? {})) {
+    try {
+      ajv.getSchema(`${skjema.$id}#/$defs/${navn}`);
+    } catch (e) {
+      meld(`${skjema.$id}#/$defs/${navn}`, e.message);
+    }
+  }
 }
 
 const sjekk = (ref, data, hvor) => {
@@ -64,6 +97,36 @@ for (const ref of refs.map((r) => r.slice(8, -1))) {
     const [fil, peker] = ref.split('#');
     if (!fil.endsWith('kjerne.schema.json')) meld('openapi.yaml', `ukjent fil i ${ref}`);
     else if (!ajv.getSchema(`${kjerne.$id}#${peker}`)) meld('openapi.yaml', `${ref} finnes ikke`);
+  }
+}
+
+// 1b. x-kalender peker til felt som finnes: start og slutt er datoer, sted og plassholdere er felt i elementet.
+let antallKalenderregler = 0;
+for (const [domene, skjema] of Object.entries(domeneskjemaer)) {
+  for (const [type, definisjon] of Object.entries(skjema.$defs ?? {})) {
+    for (const regel of definisjon['x-kalender'] ?? []) {
+      const hvor = `schemas/domener/${domene}.schema.json ${type} x-kalender`;
+      antallKalenderregler++;
+      let felt = definisjon.properties ?? {};
+      if (regel.liste) {
+        const liste = felt[regel.liste];
+        if (liste?.type !== 'array' || !liste.items?.properties) {
+          meld(hvor, `liste «${regel.liste}» er ikke en liste med objekter`);
+          continue;
+        }
+        felt = liste.items.properties;
+      }
+      for (const navn of [regel.start, regel.slutt].filter(Boolean)) {
+        if (!['date', 'date-time'].includes(felt[navn]?.format))
+          meld(hvor, `«${navn}» er ikke et dato- eller tidsfelt`);
+      }
+      if (regel.sted && felt[regel.sted]?.type !== 'string') meld(hvor, `sted «${regel.sted}» er ikke et tekstfelt`);
+      for (const mal of [regel.tittel, regel.beskrivelse].filter(Boolean)) {
+        for (const [, navn] of mal.matchAll(/\{([^}]+)\}/g)) {
+          if (!felt[navn]) meld(hvor, `plassholderen {${navn}} finnes ikke`);
+        }
+      }
+    }
   }
 }
 
@@ -138,6 +201,30 @@ for (const { sammenheng } of kildedata.sammenhenger) {
 
 // 4. Alle svar mocken kan gi, mot kjernen.
 let antallSvar = 0;
+let antallHendelser = 0;
+
+// Kalenderen skal ikke vise noe rollen ikke ser i oversikten.
+const sjekkKalendersynlighet = (hendelser, tilganger, hvor) => {
+  for (const h of hendelser) {
+    const rolle = tilganger.find((t) => t.aktor.id === h.aktor)?.rolle;
+    if (!rolle) meld(hvor, `${h.id} gjelder en aktør uten tilgang`);
+    else if (h.synligFor && !h.synligFor.includes(rolle)) meld(hvor, `${h.id} er ikke synlig for ${rolle}`);
+  }
+};
+
+// Enkel strukturkontroll av iCalendar-filen.
+const utf8 = new TextEncoder();
+const sjekkIcs = (ics, antall, hvor) => {
+  const linjer = ics.split('\r\n');
+  if (linjer.some((l) => /[\r\n]/.test(l))) meld(hvor, 'iCalendar har linjeskift som ikke er CRLF');
+  if (linjer[0] !== 'BEGIN:VCALENDAR' || linjer.at(-2) !== 'END:VCALENDAR' || linjer.at(-1) !== '')
+    meld(hvor, 'iCalendar begynner eller slutter feil');
+  if (linjer.some((l) => utf8.encode(l).length > 75)) meld(hvor, 'iCalendar har linjer over 75 oktetter');
+  const begynner = linjer.filter((l) => l === 'BEGIN:VEVENT').length;
+  const slutter = linjer.filter((l) => l === 'END:VEVENT').length;
+  if (begynner !== antall || slutter !== antall) meld(hvor, `iCalendar har ${begynner} VEVENT, ventet ${antall}`);
+};
+
 for (const bruker of kildedata.brukere) {
   const tilganger = hentTilganger(kildedata, bruker.aktorId);
   for (const t of tilganger) sjekk(`${KJERNE}Tilgang`, t, `GET /aktorer (${bruker.id})`);
@@ -164,6 +251,34 @@ for (const bruker of kildedata.brukere) {
     }
   }
   antallSvar += 2;
+
+  // Kalenderen: samlet og per aktør, som JSON og som iCalendar.
+  const kalendere = [
+    {
+      sti: 'GET /kalender',
+      navn: 'Min oversikt',
+      svar: hentKalender(kildedata, bruker.aktorId, undefined, { domeneskjemaer }),
+    },
+    ...tilganger.map((t) => ({
+      sti: `GET /aktorer/{id}/kalender (${t.aktor.navn})`,
+      navn: `Min oversikt – ${t.aktor.navn}`,
+      svar: hentKalender(kildedata, bruker.aktorId, t.aktor.id, { domeneskjemaer }),
+    })),
+  ];
+  for (const { sti, navn, svar } of kalendere) {
+    const hvor = `${sti} (${bruker.id})`;
+    if (svar.status !== 200) {
+      meld(hvor, svar.melding);
+      continue;
+    }
+    sjekk(`${KJERNE}Kalender`, { hendelser: svar.hendelser }, hvor);
+    const ider = svar.hendelser.map((h) => h.id);
+    if (new Set(ider).size !== ider.length) meld(hvor, 'id-ene er ikke unike');
+    sjekkKalendersynlighet(svar.hendelser, tilganger, hvor);
+    sjekkIcs(tilIcs(svar.hendelser, navn), svar.hendelser.length, hvor);
+    antallSvar += 2;
+    if (sti === 'GET /kalender') antallHendelser += svar.hendelser.length;
+  }
 }
 for (const t of kildedata.tjenester) {
   sjekk(`${KJERNE}Tjeneste`, hentTjeneste(kildedata, t.id), `GET /tjenester/${t.id}`);
@@ -177,5 +292,5 @@ if (feil.length) {
   process.exit(1);
 }
 console.log(
-  `OK: openapi.yaml, ${aktorfiler.length + 5} datafiler, ${domenetyper.length} domenetyper i ${Object.keys(domeneskjemaer).length} domener, ${antallSvar} API-svar`,
+  `OK: openapi.yaml, ${aktorfiler.length + 5} datafiler, ${domenetyper.length} domenetyper i ${Object.keys(domeneskjemaer).length} domener, ${antallKalenderregler} kalenderregler, ${antallSvar} API-svar (${antallHendelser} kalenderhendelser)`,
 );

@@ -26,6 +26,7 @@
               "status": "under-arbeid",
               "ansvarlig": "Lykke kommune, tildelingskontoret",
               "fristtekst": "Besøk torsdag 10. desember kl. 10.00",
+              "tidspunkt": "2026-12-10T10:00:00+01:00",
               "dialogId": "01938a10-0000-7000-8000-00000000e001"
             },
             {
@@ -294,6 +295,7 @@
         "arsak": "Dødsfall i familien",
         "gjenlevenderett": true,
         "utbetalingsdag": 20,
+        "nesteUtbetaling": "2026-12-18",
         "fullmektigHarInnsyn": true
       }
     }
