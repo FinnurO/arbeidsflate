@@ -25,7 +25,13 @@
         "Sammenhengene på tvers, med hva hun bør gjøre først",
         "Opplysninger med kilde, så hun vet hvem hun skal kontakte"
       ],
-      "livssituasjoner": ["Alvorlig sykt barn", "Dødsfall og arv", "Hjelp i hverdagen", "Barn og skole", "Drive bedrift"],
+      "livssituasjoner": [
+        "Alvorlig sykt barn",
+        "Dødsfall og arv",
+        "Hjelp i hverdagen",
+        "Barn og skole",
+        "Drive bedrift"
+      ],
       "avatar": {
         "type": "person",
         "alder": "voksen",
@@ -215,13 +221,12 @@
       "undertittel": "Reza døde 12. oktober 2026, 80 år · privat skifte",
       "etikett": "Persona · dødsboet og arvingene",
       "roller": ["Nora, Sara, Ali og Parvin · arvinger", "3 av 4 har signert"],
-      "sitat": { "tekst": "Vi visste ikke hva pappa eide, eller hvem vi skulle si fra til.", "hvem": "Nora, Sara og Ali" },
+      "sitat": {
+        "tekst": "Vi visste ikke hva pappa eide, eller hvem vi skulle si fra til.",
+        "hvem": "Nora, Sara og Ali"
+      },
       "situasjon": "Reza eide boligen der han og Parvin bodde, 20 % av aksjene i Lykke Bistro AS og en bil, og var stedfortreder for skjenkebevillingen. Han hadde ikke testament.",
-      "behov": [
-        "Vite hva avdøde eide og skyldte",
-        "Si opp avtaler og faste trekk",
-        "Bli enige om skiftet"
-      ],
+      "behov": ["Vite hva avdøde eide og skyldte", "Si opp avtaler og faste trekk", "Bli enige om skiftet"],
       "vanskelig": [
         "Opplysningene ligger i banker, Kartverket og Skatteetaten",
         "Arvingene bor spredt og signerer hver for seg",
@@ -259,7 +264,10 @@
       "undertittel": "Restaurant i Lykke sentrum · 6 ansatte · eid av Nora, Jonas og dødsboet",
       "etikett": "Persona · virksomheten",
       "roller": ["Nora · daglig leder", "Jonas · styreleder", "Regnskapsfører · skatt og mva"],
-      "sitat": { "tekst": "Vanlige frister er nok. Nå kommer familiens saker i tillegg.", "hvem": "Nora, daglig leder" },
+      "sitat": {
+        "tekst": "Vanlige frister er nok. Nå kommer familiens saker i tillegg.",
+        "hvem": "Nora, daglig leder"
+      },
       "situasjon": "En vanlig, travel restaurant med a-melding, mva og omsetningsoppgave for alkohol. Det som skjer i familien, gir restauranten nye oppgaver som ingen etat forklarer sammenhengen i.",
       "behov": [
         "Se frister for a-melding, mva og alkohol",

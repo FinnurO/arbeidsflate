@@ -20,6 +20,9 @@
       "name": "Oversikt"
     },
     {
+      "name": "Kalender"
+    },
+    {
       "name": "Tjenester"
     },
     {
@@ -1297,7 +1300,17 @@
                                 "stedfortreder": null
                               }
                             ]
-                          }
+                          },
+                          "punkter": [
+                            {
+                              "tekst": "Serveringsbevilling",
+                              "status": "utfort"
+                            },
+                            {
+                              "tekst": "Skjenkebevilling mangler stedfortreder",
+                              "status": "krever-handling"
+                            }
+                          ]
                         },
                         {
                           "id": "ansatte",
@@ -2153,7 +2166,8 @@
                                   "status": "under-arbeid",
                                   "ansvarlig": "Barnekoordinator",
                                   "dialogId": "01938a10-0000-7000-8000-00000000d003",
-                                  "fristtekst": "Møte torsdag 3. desember kl. 14.00"
+                                  "fristtekst": "Møte torsdag 3. desember kl. 14.00",
+                                  "tidspunkt": "2026-12-03T14:00:00+01:00"
                                 },
                                 {
                                   "id": "avlastning",
@@ -2301,7 +2315,6 @@
                           "domene": "helse.ytelser",
                           "tittel": "Ytelser fra Nav",
                           "hovedverdi": "1 innvilget, 3 til behandling",
-                          "beskrivelse": "Omsorgsdager innvilget. Pleiepenger for begge og hjelpestønad til behandling. Grunnstønad avslått.",
                           "handling": {
                             "tittel": "Se sakene på nav.no",
                             "type": "lenke",
@@ -2342,7 +2355,30 @@
                                 "klagefrist": "2026-12-24"
                               }
                             ]
-                          }
+                          },
+                          "punkter": [
+                            {
+                              "tekst": "Pleiepenger for Nora",
+                              "status": "venter"
+                            },
+                            {
+                              "tekst": "Pleiepenger for Jonas",
+                              "status": "til-behandling"
+                            },
+                            {
+                              "tekst": "Hjelpestønad",
+                              "status": "til-behandling"
+                            },
+                            {
+                              "tekst": "Omsorgsdager innvilget",
+                              "status": "utfort"
+                            },
+                            {
+                              "tekst": "Grunnstønad avslått",
+                              "status": "avslatt",
+                              "frist": "2026-12-24T23:59:00+01:00"
+                            }
+                          ]
                         },
                         {
                           "id": "avlastning",
@@ -2850,6 +2886,734 @@
           },
           "401": {
             "$ref": "#/components/responses/IkkeInnlogget"
+          }
+        }
+      }
+    },
+    "/kalender": {
+      "get": {
+        "tags": [
+          "Kalender"
+        ],
+        "operationId": "hentKalender",
+        "summary": "Frister, timer, møter og utbetalinger for alle aktørene den innloggede kan handle for",
+        "description": "Hendelsene avledes av steg med `frist` eller `tidspunkt`, dialoger med frist som oversikten viser,\nog datofelt i `Opplysning.data` som domeneskjemaet har merket med `x-kalender`. Alt filtreres etter\nrollen, slik at kalenderen aldri viser noe oversikten ikke viser.\n\nMed `format=ics` eller `Accept: text/calendar` kommer svaret som en iCalendar-fil (RFC 5545).\n",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Fra"
+          },
+          {
+            "$ref": "#/components/parameters/Til"
+          },
+          {
+            "$ref": "#/components/parameters/Kalenderformat"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Hendelsene, sortert etter start og filtrert etter rollen",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Kalender"
+                },
+                "examples": {
+                  "nora": {
+                    "summary": "Noras kalender for alle aktørene hun handler for",
+                    "value": {
+                      "hendelser": [
+                        {
+                          "aktor": "urn:altinn:person:identifier-no:amir-rahimi",
+                          "aktorNavn": "Amir Rahimi",
+                          "tittel": "Velg tid for utviklingssamtale",
+                          "status": "krever-handling",
+                          "kilde": {
+                            "virksomhet": "Kontaktlærer"
+                          },
+                          "handling": {
+                            "tittel": "Velg tid",
+                            "type": "dialog",
+                            "mal": "01938a10-0000-7000-8000-00000000a002"
+                          },
+                          "synligFor": [
+                            "foresatt"
+                          ],
+                          "id": "amir-rahimi.barn-og-skole.utviklingssamtale.frist",
+                          "type": "frist",
+                          "start": "2026-12-01T23:59:00+01:00",
+                          "heldag": false
+                        },
+                        {
+                          "aktor": "urn:altinn:person:identifier-no:lea-rahimi",
+                          "aktorNavn": "Lea Rahimi",
+                          "id": "lea-rahimi.timeavtaler.0.0",
+                          "type": "time",
+                          "tittel": "Time på Barneavdelingen, Lykke sykehus",
+                          "start": "2026-12-03T09:00:00+01:00",
+                          "heldag": false,
+                          "sted": "Barneavdelingen, Lykke sykehus",
+                          "kilde": {
+                            "virksomhet": "Lykke sykehus",
+                            "system": "Helsenorge",
+                            "hentet": "2026-11-26T07:00:00+01:00"
+                          },
+                          "handling": {
+                            "tittel": "Se alle timer",
+                            "type": "lenke",
+                            "mal": "https://www.helsenorge.no/"
+                          }
+                        },
+                        {
+                          "aktor": "urn:altinn:person:identifier-no:lea-rahimi",
+                          "aktorNavn": "Lea Rahimi",
+                          "tittel": "Ansvarsgruppemøte og individuell plan",
+                          "beskrivelse": "Barnekoordinatoren, kontaktlegen og barnehagen deltar.",
+                          "status": "under-arbeid",
+                          "kilde": {
+                            "virksomhet": "Barnekoordinator"
+                          },
+                          "handling": {
+                            "tittel": "Åpne i innboksen",
+                            "type": "dialog",
+                            "mal": "01938a10-0000-7000-8000-00000000d003"
+                          },
+                          "id": "lea-rahimi.alvorlig-sykt-barn.ansvarsgruppe.tidspunkt",
+                          "type": "mote",
+                          "start": "2026-12-03T14:00:00+01:00",
+                          "heldag": false
+                        },
+                        {
+                          "aktor": "urn:altinn:organization:identifier-no:lykke-bistro",
+                          "aktorNavn": "Lykke Bistro AS",
+                          "tittel": "Send inntektsmelding for Noras pleiepenger",
+                          "beskrivelse": "Nora er ansatt i selskapet, så Lykke Bistro AS må sende inntektsmeldingen. Nav kan be om arbeidsavtale og lønnsdokumentasjon.",
+                          "status": "krever-handling",
+                          "kilde": {
+                            "virksomhet": "Nav"
+                          },
+                          "handling": {
+                            "tittel": "Send inntektsmelding",
+                            "type": "dialog",
+                            "mal": "01938a10-0000-7000-8000-00000000d011",
+                            "primar": true
+                          },
+                          "id": "lykke-bistro.starte-og-drive-bedrift.inntektsmelding-pleiepenger.frist",
+                          "type": "frist",
+                          "start": "2026-12-03T23:59:00+01:00",
+                          "heldag": false
+                        },
+                        {
+                          "aktor": "urn:altinn:person:identifier-no:amir-rahimi",
+                          "aktorNavn": "Amir Rahimi",
+                          "tittel": "Samtykke til leirskole på 7. trinn",
+                          "status": "krever-handling",
+                          "kilde": {
+                            "virksomhet": "Lykke barneskole"
+                          },
+                          "handling": {
+                            "tittel": "Svar",
+                            "type": "dialog",
+                            "mal": "01938a10-0000-7000-8000-00000000a001",
+                            "primar": true
+                          },
+                          "synligFor": [
+                            "foresatt"
+                          ],
+                          "id": "amir-rahimi.barn-og-skole.leirskole.frist",
+                          "type": "frist",
+                          "start": "2026-12-04T23:59:00+01:00",
+                          "heldag": false
+                        },
+                        {
+                          "aktor": "urn:altinn:person:identifier-no:lea-rahimi",
+                          "aktorNavn": "Lea Rahimi",
+                          "tittel": "Samtykke til sakkyndig vurdering fra PPT",
+                          "beskrivelse": "Gir grunnlag for spesialpedagogisk hjelp og tilrettelegging i barnehagen.",
+                          "status": "krever-handling",
+                          "kilde": {
+                            "virksomhet": "Lykke kommune, PP-tjenesten"
+                          },
+                          "handling": {
+                            "tittel": "Svar",
+                            "type": "dialog",
+                            "mal": "01938a10-0000-7000-8000-00000000d002",
+                            "primar": true
+                          },
+                          "id": "lea-rahimi.alvorlig-sykt-barn.ppt.frist",
+                          "type": "frist",
+                          "start": "2026-12-04T23:59:00+01:00",
+                          "heldag": false
+                        },
+                        {
+                          "aktor": "urn:altinn:organization:identifier-no:lykke-bistro",
+                          "aktorNavn": "Lykke Bistro AS",
+                          "tittel": "Lever a-melding for november",
+                          "beskrivelse": "Sendes fra lønnssystemet.",
+                          "status": "krever-handling",
+                          "kilde": {
+                            "virksomhet": "Skatteetaten"
+                          },
+                          "handling": {
+                            "tittel": "Del med regnskapsfører",
+                            "type": "lenke",
+                            "mal": "#"
+                          },
+                          "id": "lykke-bistro.starte-og-drive-bedrift.a-melding.frist",
+                          "type": "frist",
+                          "start": "2026-12-05T23:59:00+01:00",
+                          "heldag": false
+                        },
+                        {
+                          "aktor": "urn:altinn:person:identifier-no:lea-rahimi",
+                          "aktorNavn": "Lea Rahimi",
+                          "id": "lea-rahimi.timeavtaler.0.1",
+                          "type": "time",
+                          "tittel": "Time på Barneavdelingen, Lykke sykehus",
+                          "start": "2026-12-07T08:00:00+01:00",
+                          "heldag": false,
+                          "sted": "Barneavdelingen, Lykke sykehus",
+                          "kilde": {
+                            "virksomhet": "Lykke sykehus",
+                            "system": "Helsenorge",
+                            "hentet": "2026-11-26T07:00:00+01:00"
+                          },
+                          "handling": {
+                            "tittel": "Se alle timer",
+                            "type": "lenke",
+                            "mal": "https://www.helsenorge.no/"
+                          }
+                        },
+                        {
+                          "aktor": "urn:altinn:person:identifier-no:parvin-rahimi",
+                          "aktorNavn": "Parvin Rahimi",
+                          "id": "parvin-rahimi.timeavtaler.0.0",
+                          "type": "time",
+                          "tittel": "Time på Lykke legekontor",
+                          "start": "2026-12-07T11:30:00+01:00",
+                          "heldag": false,
+                          "sted": "Lykke legekontor",
+                          "kilde": {
+                            "virksomhet": "Lykke legekontor",
+                            "system": "Helsenorge",
+                            "hentet": "2026-11-26T07:00:00+01:00"
+                          }
+                        },
+                        {
+                          "aktor": "urn:altinn:person:identifier-no:lea-rahimi",
+                          "aktorNavn": "Lea Rahimi",
+                          "id": "lea-rahimi.timeavtaler.0.2",
+                          "type": "time",
+                          "tittel": "Time på Barneavdelingen, Lykke sykehus",
+                          "start": "2026-12-09T13:00:00+01:00",
+                          "heldag": false,
+                          "sted": "Barneavdelingen, Lykke sykehus",
+                          "kilde": {
+                            "virksomhet": "Lykke sykehus",
+                            "system": "Helsenorge",
+                            "hentet": "2026-11-26T07:00:00+01:00"
+                          },
+                          "handling": {
+                            "tittel": "Se alle timer",
+                            "type": "lenke",
+                            "mal": "https://www.helsenorge.no/"
+                          }
+                        },
+                        {
+                          "aktor": "urn:altinn:person:identifier-no:parvin-rahimi",
+                          "aktorNavn": "Parvin Rahimi",
+                          "tittel": "Vurderingsbesøk fra kommunen",
+                          "beskrivelse": "Kommunen kommer hjem til Parvin for å se hva hun trenger hjelp til. Du kan være med.",
+                          "status": "under-arbeid",
+                          "kilde": {
+                            "virksomhet": "Lykke kommune, tildelingskontoret"
+                          },
+                          "handling": {
+                            "tittel": "Åpne i innboksen",
+                            "type": "dialog",
+                            "mal": "01938a10-0000-7000-8000-00000000e001"
+                          },
+                          "id": "parvin-rahimi.hjelp-i-hverdagen.vurderingsbesok.tidspunkt",
+                          "type": "mote",
+                          "start": "2026-12-10T10:00:00+01:00",
+                          "heldag": false
+                        },
+                        {
+                          "aktor": "urn:altinn:organization:identifier-no:lykke-bistro",
+                          "aktorNavn": "Lykke Bistro AS",
+                          "tittel": "Mva-melding for september og oktober",
+                          "beskrivelse": "Regnskapsfører har startet.",
+                          "status": "utkast",
+                          "kilde": {
+                            "virksomhet": "Skatteetaten"
+                          },
+                          "handling": {
+                            "tittel": "Se utkastet",
+                            "type": "dialog",
+                            "mal": "01938a10-0000-7000-8000-00000000b003"
+                          },
+                          "id": "lykke-bistro.starte-og-drive-bedrift.mva-melding.frist",
+                          "type": "frist",
+                          "start": "2026-12-10T23:59:00+01:00",
+                          "heldag": false
+                        },
+                        {
+                          "aktor": "urn:altinn:organization:identifier-no:dodsbo-reza-rahimi",
+                          "aktorNavn": "Dødsboet etter Reza Rahimi",
+                          "tittel": "Velg skifteform",
+                          "beskrivelse": "3 av 4 arvinger har signert for privat skifte. Du signerte for Parvin med fullmakten.",
+                          "status": "til-signering",
+                          "kilde": {
+                            "virksomhet": "Lykke tingrett"
+                          },
+                          "handling": {
+                            "tittel": "Påminn Ali",
+                            "type": "lenke",
+                            "mal": "#"
+                          },
+                          "id": "dodsbo-reza-rahimi.dodsfall-og-arv.skifteform.frist",
+                          "type": "frist",
+                          "start": "2026-12-11T23:59:00+01:00",
+                          "heldag": false
+                        },
+                        {
+                          "aktor": "urn:altinn:person:identifier-no:lea-rahimi",
+                          "aktorNavn": "Lea Rahimi",
+                          "id": "lea-rahimi.timeavtaler.0.3",
+                          "type": "time",
+                          "tittel": "Time på Barneavdelingen, Lykke sykehus",
+                          "start": "2026-12-14T08:00:00+01:00",
+                          "heldag": false,
+                          "sted": "Barneavdelingen, Lykke sykehus",
+                          "kilde": {
+                            "virksomhet": "Lykke sykehus",
+                            "system": "Helsenorge",
+                            "hentet": "2026-11-26T07:00:00+01:00"
+                          },
+                          "handling": {
+                            "tittel": "Se alle timer",
+                            "type": "lenke",
+                            "mal": "https://www.helsenorge.no/"
+                          }
+                        },
+                        {
+                          "aktor": "urn:altinn:person:identifier-no:parvin-rahimi",
+                          "aktorNavn": "Parvin Rahimi",
+                          "id": "parvin-rahimi.alderspensjon.0",
+                          "type": "utbetaling",
+                          "tittel": "Utbetaling av alderspensjon",
+                          "start": "2026-12-18",
+                          "heldag": true,
+                          "kilde": {
+                            "virksomhet": "Nav",
+                            "hentet": "2026-11-26T07:00:00+01:00"
+                          },
+                          "handling": {
+                            "tittel": "Se pensjonen på nav.no",
+                            "type": "lenke",
+                            "mal": "https://www.nav.no/minside"
+                          }
+                        },
+                        {
+                          "aktor": "urn:altinn:person:identifier-no:lea-rahimi",
+                          "aktorNavn": "Lea Rahimi",
+                          "tittel": "Grunnstønad",
+                          "beskrivelse": "Nav mener ekstrautgiftene er under laveste sats. Dere kan klage innen 6 uker, og barnekoordinatoren kan hjelpe.",
+                          "status": "avslatt",
+                          "kilde": {
+                            "virksomhet": "Nav"
+                          },
+                          "handling": {
+                            "tittel": "Slik klager du",
+                            "type": "lenke",
+                            "mal": "https://klage.nav.no/"
+                          },
+                          "id": "lea-rahimi.alvorlig-sykt-barn.grunnstonad.frist",
+                          "type": "frist",
+                          "start": "2026-12-24",
+                          "heldag": true
+                        },
+                        {
+                          "aktor": "urn:altinn:person:identifier-no:amir-rahimi",
+                          "aktorNavn": "Amir Rahimi",
+                          "tittel": "Velg fremmedspråk eller fordypning",
+                          "beskrivelse": "Amir og foresatte velger sammen.",
+                          "status": "krever-handling",
+                          "kilde": {
+                            "virksomhet": "Lykke ungdomsskole"
+                          },
+                          "handling": {
+                            "tittel": "Start oppgave",
+                            "type": "lenke",
+                            "mal": "#",
+                            "primar": true
+                          },
+                          "id": "amir-rahimi.barn-og-skole.fremmedsprak.frist",
+                          "type": "frist",
+                          "start": "2027-03-01",
+                          "heldag": true
+                        },
+                        {
+                          "aktor": "urn:altinn:organization:identifier-no:dodsbo-reza-rahimi",
+                          "aktorNavn": "Dødsboet etter Reza Rahimi",
+                          "tittel": "Søk om gravferdsstønad",
+                          "beskrivelse": "Opplysninger om dødsboet fylles ut for deg.",
+                          "status": "krever-handling",
+                          "kilde": {
+                            "virksomhet": "Nav"
+                          },
+                          "handling": {
+                            "tittel": "Start søknad",
+                            "type": "dialog",
+                            "mal": "01938a10-0000-7000-8000-00000000c002",
+                            "primar": true
+                          },
+                          "id": "dodsbo-reza-rahimi.dodsfall-og-arv.gravferdsstonad.frist",
+                          "type": "frist",
+                          "start": "2027-04-12T23:59:00+02:00",
+                          "heldag": false
+                        },
+                        {
+                          "aktor": "urn:altinn:person:identifier-no:lea-rahimi",
+                          "aktorNavn": "Lea Rahimi",
+                          "tittel": "Søk refusjon for pasientreiser",
+                          "beskrivelse": "3 reiser til sykehuset er ikke søkt refundert. Fristen er 6 måneder etter hver reise.",
+                          "status": "krever-handling",
+                          "kilde": {
+                            "virksomhet": "Pasientreiser"
+                          },
+                          "handling": {
+                            "tittel": "Søk på Helsenorge",
+                            "type": "lenke",
+                            "mal": "https://www.helsenorge.no/pasientreiser/"
+                          },
+                          "id": "lea-rahimi.alvorlig-sykt-barn.pasientreiser.frist",
+                          "type": "frist",
+                          "start": "2027-05-02",
+                          "heldag": true
+                        },
+                        {
+                          "aktor": "urn:altinn:organization:identifier-no:lykke-bistro",
+                          "aktorNavn": "Lykke Bistro AS",
+                          "id": "lykke-bistro.bevillinger.0.1",
+                          "type": "frist",
+                          "tittel": "Bevilling for skjenking går ut",
+                          "start": "2028-09-30",
+                          "heldag": true,
+                          "kilde": {
+                            "virksomhet": "Lykke kommune",
+                            "system": "bevillingsregisteret",
+                            "hentet": "2026-11-17T07:00:00+01:00"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  "amir": {
+                    "summary": "Amirs kalender (rolle selv)",
+                    "value": {
+                      "hendelser": [
+                        {
+                          "aktor": "urn:altinn:person:identifier-no:amir-rahimi",
+                          "aktorNavn": "Amir Rahimi",
+                          "id": "amir-rahimi.helsesamtale.0",
+                          "type": "time",
+                          "tittel": "Samtale med helsesykepleier",
+                          "start": "2026-11-24T11:30:00+01:00",
+                          "heldag": false,
+                          "sted": "Helserommet, Lykke barneskole",
+                          "kilde": {
+                            "virksomhet": "Lykke kommune",
+                            "system": "skolehelsetjenesten",
+                            "hentet": "2026-11-17T07:00:00+01:00"
+                          },
+                          "handling": {
+                            "tittel": "Endre tid",
+                            "type": "lenke",
+                            "mal": "#"
+                          },
+                          "synligFor": [
+                            "selv"
+                          ]
+                        },
+                        {
+                          "aktor": "urn:altinn:person:identifier-no:amir-rahimi",
+                          "aktorNavn": "Amir Rahimi",
+                          "tittel": "Lever fagtekst i norsk",
+                          "status": "under-arbeid",
+                          "kilde": {
+                            "virksomhet": "Lykke barneskole"
+                          },
+                          "handling": {
+                            "tittel": "Åpne oppgaven",
+                            "type": "dialog",
+                            "mal": "01938a10-0000-7000-8000-00000000a004"
+                          },
+                          "synligFor": [
+                            "selv"
+                          ],
+                          "id": "amir-rahimi.barn-og-skole.fagtekst.frist",
+                          "type": "frist",
+                          "start": "2026-11-26T15:00:00+01:00",
+                          "heldag": false
+                        },
+                        {
+                          "aktor": "urn:altinn:person:identifier-no:amir-rahimi",
+                          "aktorNavn": "Amir Rahimi",
+                          "tittel": "Velg fremmedspråk eller fordypning",
+                          "beskrivelse": "Amir og foresatte velger sammen.",
+                          "status": "krever-handling",
+                          "kilde": {
+                            "virksomhet": "Lykke ungdomsskole"
+                          },
+                          "handling": {
+                            "tittel": "Start oppgave",
+                            "type": "lenke",
+                            "mal": "#",
+                            "primar": true
+                          },
+                          "id": "amir-rahimi.barn-og-skole.fremmedsprak.frist",
+                          "type": "frist",
+                          "start": "2027-03-01",
+                          "heldag": true
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "text/calendar": {
+                "schema": {
+                  "$ref": "#/components/schemas/Icalendar"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/IkkeInnlogget"
+          }
+        }
+      }
+    },
+    "/aktorer/{aktorId}/kalender": {
+      "get": {
+        "tags": [
+          "Kalender"
+        ],
+        "operationId": "hentKalenderForAktor",
+        "summary": "Kalenderen for én aktør",
+        "description": "Som `GET /kalender`, men bare for én aktør.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/AktorId"
+          },
+          {
+            "$ref": "#/components/parameters/Fra"
+          },
+          {
+            "$ref": "#/components/parameters/Til"
+          },
+          {
+            "$ref": "#/components/parameters/Kalenderformat"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Hendelsene, sortert etter start og filtrert etter rollen",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Kalender"
+                },
+                "examples": {
+                  "alvorligSyktBarn": {
+                    "summary": "Nora ser Leas kalender (rolle foresatt)",
+                    "value": {
+                      "hendelser": [
+                        {
+                          "aktor": "urn:altinn:person:identifier-no:lea-rahimi",
+                          "aktorNavn": "Lea Rahimi",
+                          "id": "lea-rahimi.timeavtaler.0.0",
+                          "type": "time",
+                          "tittel": "Time på Barneavdelingen, Lykke sykehus",
+                          "start": "2026-12-03T09:00:00+01:00",
+                          "heldag": false,
+                          "sted": "Barneavdelingen, Lykke sykehus",
+                          "kilde": {
+                            "virksomhet": "Lykke sykehus",
+                            "system": "Helsenorge",
+                            "hentet": "2026-11-26T07:00:00+01:00"
+                          },
+                          "handling": {
+                            "tittel": "Se alle timer",
+                            "type": "lenke",
+                            "mal": "https://www.helsenorge.no/"
+                          }
+                        },
+                        {
+                          "aktor": "urn:altinn:person:identifier-no:lea-rahimi",
+                          "aktorNavn": "Lea Rahimi",
+                          "tittel": "Ansvarsgruppemøte og individuell plan",
+                          "beskrivelse": "Barnekoordinatoren, kontaktlegen og barnehagen deltar.",
+                          "status": "under-arbeid",
+                          "kilde": {
+                            "virksomhet": "Barnekoordinator"
+                          },
+                          "handling": {
+                            "tittel": "Åpne i innboksen",
+                            "type": "dialog",
+                            "mal": "01938a10-0000-7000-8000-00000000d003"
+                          },
+                          "id": "lea-rahimi.alvorlig-sykt-barn.ansvarsgruppe.tidspunkt",
+                          "type": "mote",
+                          "start": "2026-12-03T14:00:00+01:00",
+                          "heldag": false
+                        },
+                        {
+                          "aktor": "urn:altinn:person:identifier-no:lea-rahimi",
+                          "aktorNavn": "Lea Rahimi",
+                          "tittel": "Samtykke til sakkyndig vurdering fra PPT",
+                          "beskrivelse": "Gir grunnlag for spesialpedagogisk hjelp og tilrettelegging i barnehagen.",
+                          "status": "krever-handling",
+                          "kilde": {
+                            "virksomhet": "Lykke kommune, PP-tjenesten"
+                          },
+                          "handling": {
+                            "tittel": "Svar",
+                            "type": "dialog",
+                            "mal": "01938a10-0000-7000-8000-00000000d002",
+                            "primar": true
+                          },
+                          "id": "lea-rahimi.alvorlig-sykt-barn.ppt.frist",
+                          "type": "frist",
+                          "start": "2026-12-04T23:59:00+01:00",
+                          "heldag": false
+                        },
+                        {
+                          "aktor": "urn:altinn:person:identifier-no:lea-rahimi",
+                          "aktorNavn": "Lea Rahimi",
+                          "id": "lea-rahimi.timeavtaler.0.1",
+                          "type": "time",
+                          "tittel": "Time på Barneavdelingen, Lykke sykehus",
+                          "start": "2026-12-07T08:00:00+01:00",
+                          "heldag": false,
+                          "sted": "Barneavdelingen, Lykke sykehus",
+                          "kilde": {
+                            "virksomhet": "Lykke sykehus",
+                            "system": "Helsenorge",
+                            "hentet": "2026-11-26T07:00:00+01:00"
+                          },
+                          "handling": {
+                            "tittel": "Se alle timer",
+                            "type": "lenke",
+                            "mal": "https://www.helsenorge.no/"
+                          }
+                        },
+                        {
+                          "aktor": "urn:altinn:person:identifier-no:lea-rahimi",
+                          "aktorNavn": "Lea Rahimi",
+                          "id": "lea-rahimi.timeavtaler.0.2",
+                          "type": "time",
+                          "tittel": "Time på Barneavdelingen, Lykke sykehus",
+                          "start": "2026-12-09T13:00:00+01:00",
+                          "heldag": false,
+                          "sted": "Barneavdelingen, Lykke sykehus",
+                          "kilde": {
+                            "virksomhet": "Lykke sykehus",
+                            "system": "Helsenorge",
+                            "hentet": "2026-11-26T07:00:00+01:00"
+                          },
+                          "handling": {
+                            "tittel": "Se alle timer",
+                            "type": "lenke",
+                            "mal": "https://www.helsenorge.no/"
+                          }
+                        },
+                        {
+                          "aktor": "urn:altinn:person:identifier-no:lea-rahimi",
+                          "aktorNavn": "Lea Rahimi",
+                          "id": "lea-rahimi.timeavtaler.0.3",
+                          "type": "time",
+                          "tittel": "Time på Barneavdelingen, Lykke sykehus",
+                          "start": "2026-12-14T08:00:00+01:00",
+                          "heldag": false,
+                          "sted": "Barneavdelingen, Lykke sykehus",
+                          "kilde": {
+                            "virksomhet": "Lykke sykehus",
+                            "system": "Helsenorge",
+                            "hentet": "2026-11-26T07:00:00+01:00"
+                          },
+                          "handling": {
+                            "tittel": "Se alle timer",
+                            "type": "lenke",
+                            "mal": "https://www.helsenorge.no/"
+                          }
+                        },
+                        {
+                          "aktor": "urn:altinn:person:identifier-no:lea-rahimi",
+                          "aktorNavn": "Lea Rahimi",
+                          "tittel": "Grunnstønad",
+                          "beskrivelse": "Nav mener ekstrautgiftene er under laveste sats. Dere kan klage innen 6 uker, og barnekoordinatoren kan hjelpe.",
+                          "status": "avslatt",
+                          "kilde": {
+                            "virksomhet": "Nav"
+                          },
+                          "handling": {
+                            "tittel": "Slik klager du",
+                            "type": "lenke",
+                            "mal": "https://klage.nav.no/"
+                          },
+                          "id": "lea-rahimi.alvorlig-sykt-barn.grunnstonad.frist",
+                          "type": "frist",
+                          "start": "2026-12-24",
+                          "heldag": true
+                        },
+                        {
+                          "aktor": "urn:altinn:person:identifier-no:lea-rahimi",
+                          "aktorNavn": "Lea Rahimi",
+                          "tittel": "Søk refusjon for pasientreiser",
+                          "beskrivelse": "3 reiser til sykehuset er ikke søkt refundert. Fristen er 6 måneder etter hver reise.",
+                          "status": "krever-handling",
+                          "kilde": {
+                            "virksomhet": "Pasientreiser"
+                          },
+                          "handling": {
+                            "tittel": "Søk på Helsenorge",
+                            "type": "lenke",
+                            "mal": "https://www.helsenorge.no/pasientreiser/"
+                          },
+                          "id": "lea-rahimi.alvorlig-sykt-barn.pasientreiser.frist",
+                          "type": "frist",
+                          "start": "2027-05-02",
+                          "heldag": true
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "text/calendar": {
+                "schema": {
+                  "$ref": "#/components/schemas/Icalendar"
+                },
+                "example": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Min oversikt//NO\r\nCALSCALE:GREGORIAN\r\nMETHOD:PUBLISH\r\nX-WR-CALNAME:Min oversikt – Lea Rahimi\r\nBEGIN:VEVENT\r\nUID:lea-rahimi.timeavtaler.0.0@oversikt.local\r\nDTSTAMP:20261201T070000Z\r\nDTSTART:20261203T080000Z\r\nDTEND:20261203T090000Z\r\nSUMMARY:Time på Barneavdelingen\\, Lykke sykehus\r\nDESCRIPTION:Gjelder: Lea Rahimi\\nFra Min oversikt.\r\nCATEGORIES:Time\r\nLOCATION:Barneavdelingen\\, Lykke sykehus\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:lea-rahimi.alvorlig-sykt-barn.ansvarsgruppe.tidspunkt@oversikt.local\r\nDTSTAMP:20261201T070000Z\r\nDTSTART:20261203T130000Z\r\nDTEND:20261203T140000Z\r\nSUMMARY:Ansvarsgruppemøte og individuell plan\r\nDESCRIPTION:Gjelder: Lea Rahimi\\nBarnekoordinatoren\\, kontaktlegen og barne\r\n hagen deltar.\\nFra Min oversikt.\r\nCATEGORIES:Møte\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:lea-rahimi.alvorlig-sykt-barn.ppt.frist@oversikt.local\r\nDTSTAMP:20261201T070000Z\r\nDTSTART:20261204T225900Z\r\nSUMMARY:Samtykke til sakkyndig vurdering fra PPT\r\nDESCRIPTION:Gjelder: Lea Rahimi\\nGir grunnlag for spesialpedagogisk hjelp o\r\n g tilrettelegging i barnehagen.\\nFra Min oversikt.\r\nCATEGORIES:Frist\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nTRIGGER:-P1D\r\nDESCRIPTION:Frist i morgen: Samtykke til sakkyndig vurdering fra PPT\r\nEND:VALARM\r\nEND:VEVENT\r\nBEGIN:VEVENT\r\nUID:lea-rahimi.timeavtaler.0.1@oversikt.local\r\nDTSTAMP:20261201T070000Z\r\nDTSTART:20261207T070000Z\r\nDTEND:20261207T080000Z\r\nSUMMARY:Time på Barneavdelingen\\, Lykke sykehus\r\nDESCRIPTION:Gjelder: Lea Rahimi\\nFra Min oversikt.\r\nCATEGORIES:Time\r\nLOCATION:Barneavdelingen\\, Lykke sykehus\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n"
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/IkkeInnlogget"
+          },
+          "403": {
+            "description": "Den innloggede har ingen tilgang til aktøren",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Feil"
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/IkkeFunnet"
           }
         }
       }
@@ -3509,40 +4273,11 @@
     }
   },
   "components": {
-    "parameters": {
-      "AktorId": {
-        "name": "aktorId",
-        "in": "path",
-        "required": true,
-        "description": "Party-URN, URL-kodet.",
-        "schema": {
-          "$ref": "#/components/schemas/AktorId"
-        }
-      }
-    },
-    "responses": {
-      "IkkeInnlogget": {
-        "description": "Ikke innlogget",
-        "content": {
-          "application/json": {
-            "schema": {
-              "$ref": "#/components/schemas/Feil"
-            }
-          }
-        }
-      },
-      "IkkeFunnet": {
-        "description": "Finnes ikke",
-        "content": {
-          "application/json": {
-            "schema": {
-              "$ref": "#/components/schemas/Feil"
-            }
-          }
-        }
-      }
-    },
     "schemas": {
+      "Icalendar": {
+        "type": "string",
+        "description": "iCalendar (RFC 5545) med CRLF-linjeskift og linjer brettet ved 75 oktetter. Én VEVENT per hendelse,\nUID `<id>@oversikt.local`, tider i UTC, heldagshendelser med VALUE=DATE og varsel dagen før frister.\n"
+      },
       "AktorId": {
         "type": "string",
         "description": "Party-URN som i Altinn/Dialogporten, f.eks. urn:altinn:person:identifier-no:12345678901 eller urn:altinn:organization:identifier-no:999999999.",
@@ -3776,6 +4511,11 @@
             "type": "string",
             "description": "Brukes når fristen ikke er en dato, f.eks. «Bør gjøres snarest»."
           },
+          "tidspunkt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Når steget er en avtale, et møte eller et besøk. Ikke det samme som frist. Blir en hendelse i kalenderen."
+          },
           "bruker": {
             "type": "array",
             "items": {
@@ -3932,6 +4672,13 @@
           "merknad": {
             "$ref": "#/components/schemas/Merknad"
           },
+          "punkter": {
+            "type": "array",
+            "description": "Kort statusliste på kortet, f.eks. hver ytelse eller bevilling med sin status.",
+            "items": {
+              "$ref": "#/components/schemas/Punkt"
+            }
+          },
           "kilde": {
             "$ref": "#/components/schemas/Kilde"
           },
@@ -3945,6 +4692,31 @@
           "data": {
             "type": "object",
             "description": "Validerer mot skjemaet til domene."
+          }
+        },
+        "additionalProperties": false
+      },
+      "Punkt": {
+        "type": "object",
+        "description": "Ett punkt i statuslisten på et opplysningskort.",
+        "required": [
+          "tekst",
+          "status"
+        ],
+        "properties": {
+          "tekst": {
+            "type": "string",
+            "description": "Kort, f.eks. «Grunnstønad avslått»."
+          },
+          "status": {
+            "$ref": "#/components/schemas/Status"
+          },
+          "frist": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "synligFor": {
+            "$ref": "#/components/schemas/SynligFor"
           }
         },
         "additionalProperties": false
@@ -4449,6 +5221,120 @@
         },
         "additionalProperties": false
       },
+      "Kalenderhendelse": {
+        "type": "object",
+        "description": "En frist, time, et møte eller en utbetaling, avledet av steg, dialoger og opplysninger. Filtrert etter rollen som resten av oversikten.",
+        "required": [
+          "id",
+          "aktor",
+          "aktorNavn",
+          "type",
+          "tittel",
+          "start",
+          "heldag"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Stabil og unik. Brukes som UID i iCalendar."
+          },
+          "aktor": {
+            "$ref": "#/components/schemas/AktorId"
+          },
+          "aktorNavn": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "frist",
+              "time",
+              "mote",
+              "utbetaling"
+            ]
+          },
+          "tittel": {
+            "type": "string"
+          },
+          "start": {
+            "type": "string",
+            "description": "date-time, eller date når heldag er sann."
+          },
+          "heldag": {
+            "type": "boolean"
+          },
+          "slutt": {
+            "type": "string",
+            "description": "Samme format som start. For heldag er det siste dag. Mangler den, varer en time eller et møte én time."
+          },
+          "sted": {
+            "type": "string"
+          },
+          "beskrivelse": {
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/Status"
+          },
+          "kilde": {
+            "$ref": "#/components/schemas/Kilde"
+          },
+          "handling": {
+            "$ref": "#/components/schemas/Handling"
+          },
+          "synligFor": {
+            "$ref": "#/components/schemas/SynligFor"
+          }
+        },
+        "if": {
+          "properties": {
+            "heldag": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "start": {
+              "type": "string",
+              "format": "date"
+            },
+            "slutt": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "start": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "slutt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "Kalender": {
+        "type": "object",
+        "required": [
+          "hendelser"
+        ],
+        "properties": {
+          "hendelser": {
+            "type": "array",
+            "description": "Sortert etter start.",
+            "items": {
+              "$ref": "#/components/schemas/Kalenderhendelse"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
       "Feil": {
         "type": "object",
         "required": [
@@ -4499,6 +5385,13 @@
       },
       "dodsbo.gjeld": {
         "title": "Gjeld",
+        "x-kalender": [
+          {
+            "start": "proklamaFrist",
+            "type": "frist",
+            "tittel": "Fristen i proklamaet går ut"
+          }
+        ],
         "type": "object",
         "required": [
           "poster"
@@ -4721,6 +5614,15 @@
       "helse.timeavtaler": {
         "title": "Timeavtaler",
         "description": "Kommende timer i spesialisthelsetjenesten, som på Helsenorge. Foreldre ser timene for barn under 12 år. Brukes i Opplysning.data når domene er «helse.timeavtaler».",
+        "x-kalender": [
+          {
+            "liste": "avtaler",
+            "start": "tidspunkt",
+            "sted": "sted",
+            "type": "time",
+            "tittel": "Time på {sted}"
+          }
+        ],
         "type": "object",
         "required": [
           "avtaler"
@@ -4798,6 +5700,14 @@
       "helse.ytelser": {
         "title": "Ytelser",
         "description": "Ytelser fra Nav knyttet til barnet, også de som utbetales til foreldrene. Brukes i Opplysning.data når domene er «helse.ytelser».",
+        "x-kalender": [
+          {
+            "liste": "ytelser",
+            "start": "klagefrist",
+            "type": "frist",
+            "tittel": "Klagefrist for vedtak fra Nav"
+          }
+        ],
         "type": "object",
         "required": [
           "ytelser"
@@ -4932,6 +5842,13 @@
       "helse.individuell-plan": {
         "title": "Individuell plan",
         "description": "Én felles plan for barnet på tvers av helse, kommune, barnehage og Nav, med mål og ansvarlige. Brukes i Opplysning.data når domene er «helse.individuell-plan».",
+        "x-kalender": [
+          {
+            "start": "nesteMote",
+            "type": "mote",
+            "tittel": "Møte om individuell plan"
+          }
+        ],
         "type": "object",
         "required": [
           "ansvarlig",
@@ -5043,6 +5960,13 @@
       },
       "pensjon.alderspensjon": {
         "title": "Alderspensjon",
+        "x-kalender": [
+          {
+            "start": "nesteUtbetaling",
+            "type": "utbetaling",
+            "tittel": "Utbetaling av alderspensjon"
+          }
+        ],
         "type": "object",
         "required": [
           "beregnet"
@@ -5065,6 +5989,11 @@
             "type": "integer",
             "minimum": 1,
             "maximum": 31
+          },
+          "nesteUtbetaling": {
+            "type": "string",
+            "format": "date",
+            "description": "Faller utbetalingsdagen på en helg eller helligdag, kommer pengene dagen før."
           },
           "fullmektigHarInnsyn": {
             "type": "boolean"
@@ -5266,6 +6195,14 @@
       },
       "skole.helsesamtale": {
         "title": "Samtale med skolehelsetjenesten",
+        "x-kalender": [
+          {
+            "start": "tidspunkt",
+            "sted": "sted",
+            "type": "time",
+            "tittel": "Samtale med helsesykepleier"
+          }
+        ],
         "type": "object",
         "required": [
           "tidspunkt",
@@ -5389,6 +6326,14 @@
       },
       "virksomhet.bevillinger": {
         "title": "Bevillinger",
+        "x-kalender": [
+          {
+            "liste": "bevillinger",
+            "start": "gyldigTil",
+            "type": "frist",
+            "tittel": "Bevilling for {type} går ut"
+          }
+        ],
         "type": "object",
         "required": [
           "bevillinger"
@@ -5452,6 +6397,70 @@
         },
         "additionalProperties": false,
         "description": "Ansatte Brukes i Opplysning.data når domene er «virksomhet.ansatte»."
+      }
+    },
+    "parameters": {
+      "AktorId": {
+        "name": "aktorId",
+        "in": "path",
+        "required": true,
+        "description": "Party-URN, URL-kodet.",
+        "schema": {
+          "$ref": "#/components/schemas/AktorId"
+        }
+      },
+      "Fra": {
+        "name": "fra",
+        "in": "query",
+        "description": "Første dag som tas med. Hendelser som starter før, utelates.",
+        "schema": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "Til": {
+        "name": "til",
+        "in": "query",
+        "description": "Siste dag som tas med.",
+        "schema": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "Kalenderformat": {
+        "name": "format",
+        "in": "query",
+        "description": "`ics` gir en iCalendar-fil i stedet for JSON. Samme som `Accept: text/calendar`.",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "json",
+            "ics"
+          ],
+          "default": "json"
+        }
+      }
+    },
+    "responses": {
+      "IkkeInnlogget": {
+        "description": "Ikke innlogget",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Feil"
+            }
+          }
+        }
+      },
+      "IkkeFunnet": {
+        "description": "Finnes ikke",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Feil"
+            }
+          }
+        }
       }
     }
   }
