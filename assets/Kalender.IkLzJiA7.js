@@ -1,0 +1,1 @@
+import{t as e}from"./Kalender.COI2Uvr_.js";export{e as KalenderSide};

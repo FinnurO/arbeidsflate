@@ -675,6 +675,20 @@
                           ]
                         }
                       ],
+                      "ikkeAktuelt": [
+                        {
+                          "tjenesteId": "skolefritidsordning",
+                          "tittel": "Skolefritidsordning (SFO)",
+                          "ansvarlig": "Lykke kommune",
+                          "grunn": "Kommunen må tilby SFO til elever på 1. til 4. trinn, og til elever med særlige behov til og med 7. trinn. Amir går på 7. trinn og har ikke registrert behov for tilrettelegging.",
+                          "kanBliAktuelt": false,
+                          "hjemmel": {
+                            "tekst": "opplæringslova § 4-5 første ledd",
+                            "uri": "https://lovdata.no/lov/2023-06-09-30/%C2%A74-5"
+                          },
+                          "livssituasjon": "barn-og-skole"
+                        }
+                      ],
                       "sammenhenger": [
                         {
                           "id": "lea-amir",
@@ -1056,6 +1070,20 @@
                         },
                         {
                           "dialogId": "01938a10-0000-7000-8000-00000000a005",
+                          "livssituasjon": "barn-og-skole"
+                        }
+                      ],
+                      "ikkeAktuelt": [
+                        {
+                          "tjenesteId": "skolefritidsordning",
+                          "tittel": "Skolefritidsordning (SFO)",
+                          "ansvarlig": "Lykke kommune",
+                          "grunn": "Kommunen må tilby SFO til elever på 1. til 4. trinn, og til elever med særlige behov til og med 7. trinn. Amir går på 7. trinn og har ikke registrert behov for tilrettelegging.",
+                          "kanBliAktuelt": false,
+                          "hjemmel": {
+                            "tekst": "opplæringslova § 4-5 første ledd",
+                            "uri": "https://lovdata.no/lov/2023-06-09-30/%C2%A74-5"
+                          },
                           "livssituasjon": "barn-og-skole"
                         }
                       ],
@@ -1471,6 +1499,20 @@
                           "dialogId": "01938a10-0000-7000-8000-00000000b003",
                           "livssituasjon": "starte-og-drive-bedrift",
                           "steg": "mva-melding"
+                        }
+                      ],
+                      "ikkeAktuelt": [
+                        {
+                          "tjenesteId": "ny-skjenkebevilling",
+                          "tittel": "Søke ny skjenkebevilling",
+                          "ansvarlig": "Lykke kommune",
+                          "grunn": "Bevillingen faller bort bare hvis virksomheten, alle aksjene eller en dominerende andel av dem blir overdratt. At dødsboets 20 prosent går til arvingene, gjør ikke det, så det holder å melde ny stedfortreder.",
+                          "kanBliAktuelt": true,
+                          "hjemmel": {
+                            "tekst": "alkoholloven § 1-10",
+                            "uri": "https://lovdata.no/lov/1989-06-02-27/%C2%A71-10"
+                          },
+                          "livssituasjon": "starte-og-drive-bedrift"
                         }
                       ],
                       "sammenhenger": [
@@ -1991,6 +2033,20 @@
                           "dialogId": "01938a10-0000-7000-8000-00000000c003",
                           "livssituasjon": "dodsfall-og-arv",
                           "steg": "formuesfullmakt"
+                        }
+                      ],
+                      "ikkeAktuelt": [
+                        {
+                          "tjenesteId": "barnepensjon",
+                          "tittel": "Barnepensjon",
+                          "ansvarlig": "Nav",
+                          "grunn": "Barnepensjon gis til barnet fyller 20 år. Rezas barn, Nora, Sara og Ali, er voksne. Amir og Lea er barnebarn og har ikke rett.",
+                          "kanBliAktuelt": false,
+                          "hjemmel": {
+                            "tekst": "folketrygdloven § 18-4 første ledd",
+                            "uri": "https://lovdata.no/lov/1997-02-28-19/%C2%A718-4"
+                          },
+                          "livssituasjon": "dodsfall-og-arv"
                         }
                       ],
                       "sammenhenger": [
@@ -2697,6 +2753,20 @@
                         },
                         {
                           "dialogId": "01938a10-0000-7000-8000-00000000d006",
+                          "livssituasjon": "alvorlig-sykt-barn"
+                        }
+                      ],
+                      "ikkeAktuelt": [
+                        {
+                          "tjenesteId": "kontantstotte",
+                          "tittel": "Kontantstøtte",
+                          "ansvarlig": "Nav",
+                          "grunn": "Kontantstøtte gis for barn mellom 12 og 20 måneder. Lea er 5 år.",
+                          "kanBliAktuelt": false,
+                          "hjemmel": {
+                            "tekst": "kontantstøtteloven § 2 første ledd",
+                            "uri": "https://lovdata.no/lov/1998-06-26-41/%C2%A72"
+                          },
                           "livssituasjon": "alvorlig-sykt-barn"
                         }
                       ],
@@ -4083,6 +4153,63 @@
                     "value": {
                       "status": "til-behandling",
                       "sammendrag": "Du trenger ikke søke. Når Amir har fått skoleplass på Lykke ungdomsskole, vurderer kommunen om han har rett til skyss. Du får svar her og i meldingene dine.",
+                      "utfall": "kanskje",
+                      "vilkar": [
+                        {
+                          "tekst": "Amir er elev i grunnskolen. Fra høsten 2027 går han på 8. trinn ved Lykke ungdomsskole.",
+                          "oppfylt": "ja",
+                          "opplysning": "Skoleplass på Lykke ungdomsskole fra 17. august 2027 (Lykke kommune)",
+                          "hjemmel": {
+                            "tekst": "opplæringslova § 4-1",
+                            "uri": "https://lovdata.no/lov/2023-06-09-30/%C2%A74-1"
+                          }
+                        },
+                        {
+                          "tekst": "Elever på 2. til 10. trinn har rett til gratis skyss hvis de bor mer enn 4 km fra skolen.",
+                          "oppfylt": "nei",
+                          "opplysning": "Gangavstanden er 3,6 km (beregnet av fylkeskommunen)",
+                          "alternativ": "skyssgrunn",
+                          "hjemmel": {
+                            "tekst": "opplæringslova § 4-1 første ledd",
+                            "uri": "https://lovdata.no/lov/2023-06-09-30/%C2%A74-1"
+                          }
+                        },
+                        {
+                          "tekst": "Elever har rett til gratis skyss hvis en del av skoleveien er særlig farlig eller vanskelig, uansett avstand.",
+                          "oppfylt": "ukjent",
+                          "alternativ": "skyssgrunn",
+                          "hjemmel": {
+                            "tekst": "opplæringslova § 4-1 andre ledd",
+                            "uri": "https://lovdata.no/lov/2023-06-09-30/%C2%A74-1"
+                          }
+                        },
+                        {
+                          "tekst": "Elever som trenger skyss på grunn av nedsatt funksjonsevne, skade eller sykdom, har rett til gratis skyss.",
+                          "oppfylt": "ukjent",
+                          "opplysning": "Behov på grunn av helse er ikke registrert",
+                          "alternativ": "skyssgrunn",
+                          "hjemmel": {
+                            "tekst": "opplæringslova § 4-1 tredje ledd",
+                            "uri": "https://lovdata.no/lov/2023-06-09-30/%C2%A74-1"
+                          }
+                        }
+                      ],
+                      "mangler": [
+                        {
+                          "opplysning": "Om skoleveien er særlig farlig eller vanskelig",
+                          "hvorfor": "Da har Amir rett til skyss selv om avstanden er under 4 km.",
+                          "hvordan": "Si fra til kommunen hvilken del av veien som er farlig, for eksempel en vei uten fortau. Kommunen vurderer skoleveien."
+                        },
+                        {
+                          "opplysning": "Om Amir trenger skyss på grunn av helse",
+                          "hvorfor": "Sykdom, skade eller nedsatt funksjonsevne gir rett til skyss uansett avstand.",
+                          "hvordan": "Send en erklæring fra lege eller annen fagperson. Det gjelder bare hvis Amir har et slikt behov."
+                        }
+                      ],
+                      "grunnlag": {
+                        "type": "veiledning",
+                        "regeleier": "Lykke kommune"
+                      },
                       "kjenteOpplysninger": [
                         {
                           "opplysning": "Adresse",
@@ -4223,6 +4350,56 @@
                     "value": {
                       "status": "venter",
                       "sammendrag": "Søknaden er mottatt. Nav venter på inntektsmelding fra Lykke Bistro AS før saken kan behandles. Behandlingstiden er normalt 8 uker etter at alt er kommet inn.",
+                      "utfall": "kanskje",
+                      "vilkar": [
+                        {
+                          "tekst": "Barnet er under 18 år og trenger kontinuerlig tilsyn og pleie på grunn av sykdom, og forelderen må derfor være borte fra jobb.",
+                          "oppfylt": "ja",
+                          "opplysning": "Lea er 5 år (Folkeregisteret). Legeerklæringen fra kontaktlegen beskriver behovet.",
+                          "hjemmel": {
+                            "tekst": "folketrygdloven § 9-10 første ledd",
+                            "uri": "https://lovdata.no/lov/1997-02-28-19/%C2%A79-10"
+                          }
+                        },
+                        {
+                          "tekst": "Det må legges fram en legeerklæring fra lege i spesialisthelsetjenesten.",
+                          "oppfylt": "ja",
+                          "opplysning": "Legeerklæring fra kontaktlegen ved Lykke sykehus, gyldig til 31. mai 2027",
+                          "hjemmel": {
+                            "tekst": "folketrygdloven § 9-16",
+                            "uri": "https://lovdata.no/lov/1997-02-28-19/%C2%A79-16"
+                          }
+                        },
+                        {
+                          "tekst": "Du må ha vært i arbeid i minst fire uker rett før fraværet.",
+                          "oppfylt": "ja",
+                          "opplysning": "Ansatt i Lykke Bistro AS, 100 prosent (a-ordningen)",
+                          "hjemmel": {
+                            "tekst": "folketrygdloven § 9-2",
+                            "uri": "https://lovdata.no/lov/1997-02-28-19/%C2%A79-2"
+                          }
+                        },
+                        {
+                          "tekst": "Du taper arbeidsinntekt når du er borte, og inntekten er minst halvparten av grunnbeløpet.",
+                          "oppfylt": "ukjent",
+                          "opplysning": "Arbeidsforhold og lønn i a-ordningen. Inntektsmeldingen er ikke sendt.",
+                          "hjemmel": {
+                            "tekst": "folketrygdloven § 9-3",
+                            "uri": "https://lovdata.no/lov/1997-02-28-19/%C2%A79-3"
+                          }
+                        }
+                      ],
+                      "mangler": [
+                        {
+                          "opplysning": "Inntektsmelding fra Lykke Bistro AS",
+                          "hvorfor": "Nav trenger den for å se hvilken inntekt du taper, og behandler ikke saken før den er kommet.",
+                          "hvordan": "Som daglig leder sender du den for selskapet fra lønnssystemet eller i Altinn. Ha arbeidsavtalen og lønnsslipper klare, fordi Nav kan be om dem når du er ansatt i eget AS."
+                        }
+                      ],
+                      "grunnlag": {
+                        "type": "veiledning",
+                        "regeleier": "Nav"
+                      },
                       "kjenteOpplysninger": [
                         {
                           "opplysning": "Legeerklæring",
@@ -4288,8 +4465,8 @@
                             "beskrivelse": "Én erklæring per barn."
                           },
                           {
-                            "tittel": "Arbeidstiden reduseres med minst 20 %",
-                            "beskrivelse": "Tid barnet er i barnehage eller skole trekkes fra."
+                            "tittel": "Du er borte fra arbeid og taper inntekt",
+                            "beskrivelse": "Pleiepengene kan graderes ned til 20 %. Tid barnet er i barnehage eller skole trekkes fra."
                           },
                           {
                             "tittel": "Inntektsmelding fra arbeidsgiver",
@@ -5447,6 +5624,151 @@
         },
         "additionalProperties": false
       },
+      "Utfall": {
+        "type": "string",
+        "description": "Hva vurderingen kom til. «kanskje» betyr at en opplysning mangler, ikke at et krav ikke er oppfylt.",
+        "enum": [
+          "oppfylt",
+          "ikke-oppfylt",
+          "kanskje",
+          "ikke-vurdert"
+        ]
+      },
+      "Rettsregel": {
+        "type": "object",
+        "description": "Regelen et vilkår eller en grunn bygger på.",
+        "required": [
+          "tekst"
+        ],
+        "properties": {
+          "tekst": {
+            "type": "string",
+            "examples": [
+              "folketrygdloven § 9-10"
+            ]
+          },
+          "uri": {
+            "type": "string",
+            "format": "uri",
+            "description": "Helst til paragrafen i Lovdata."
+          }
+        },
+        "additionalProperties": false
+      },
+      "Vilkar": {
+        "type": "object",
+        "description": "Ett inngangsvilkår for tjenesten og om aktøren oppfyller det.",
+        "required": [
+          "tekst",
+          "oppfylt"
+        ],
+        "properties": {
+          "tekst": {
+            "type": "string"
+          },
+          "oppfylt": {
+            "type": "string",
+            "enum": [
+              "ja",
+              "nei",
+              "ukjent"
+            ]
+          },
+          "opplysning": {
+            "type": "string",
+            "description": "Opplysningen vurderingen bygger på."
+          },
+          "alternativ": {
+            "type": "string",
+            "description": "Vilkår med samme verdi her er alternativer: det holder at ett av dem er oppfylt. Uten feltet må vilkåret oppfylles."
+          },
+          "hjemmel": {
+            "$ref": "#/components/schemas/Rettsregel"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Mangel": {
+        "type": "object",
+        "description": "En opplysning som trengs for å avgjøre et vilkår.",
+        "required": [
+          "opplysning"
+        ],
+        "properties": {
+          "opplysning": {
+            "type": "string"
+          },
+          "hvorfor": {
+            "type": "string"
+          },
+          "hvordan": {
+            "type": "string",
+            "description": "Hvordan aktøren kan skaffe eller oppgi opplysningen."
+          }
+        },
+        "additionalProperties": false
+      },
+      "Vurderingsgrunnlag": {
+        "type": "object",
+        "description": "Om vurderingen bare er veiledning eller bygger på et vedtak, og hvem som står bak regelen.",
+        "required": [
+          "type",
+          "regeleier"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "veiledning",
+              "vedtak"
+            ]
+          },
+          "regeleier": {
+            "type": "string",
+            "description": "Virksomheten som har laget eller eier regelen."
+          }
+        },
+        "additionalProperties": false
+      },
+      "IkkeAktuelt": {
+        "type": "object",
+        "description": "En tjeneste i livssituasjonen som ikke gjelder aktøren, med grunnen. Svar på «Hvorfor ser jeg ikke dette?».",
+        "required": [
+          "tjenesteId",
+          "tittel",
+          "ansvarlig",
+          "grunn",
+          "kanBliAktuelt"
+        ],
+        "properties": {
+          "tjenesteId": {
+            "type": "string"
+          },
+          "tittel": {
+            "type": "string"
+          },
+          "ansvarlig": {
+            "type": "string"
+          },
+          "grunn": {
+            "type": "string"
+          },
+          "kanBliAktuelt": {
+            "type": "boolean",
+            "description": "Om tjenesten kan bli aktuell senere, f.eks. når en opplysning endrer seg."
+          },
+          "hjemmel": {
+            "$ref": "#/components/schemas/Rettsregel"
+          },
+          "livssituasjon": {
+            "type": "string"
+          },
+          "synligFor": {
+            "$ref": "#/components/schemas/SynligFor"
+          }
+        },
+        "additionalProperties": false
+      },
       "Tjenestevurdering": {
         "type": "object",
         "description": "En tjeneste sett for én aktør: om den gjelder, hva som allerede er kjent og hva aktøren må gjøre.",
@@ -5469,6 +5791,24 @@
           "sammendrag": {
             "type": "string",
             "description": "F.eks. «Du trenger ikke søke»."
+          },
+          "utfall": {
+            "$ref": "#/components/schemas/Utfall"
+          },
+          "vilkar": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Vilkar"
+            }
+          },
+          "mangler": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Mangel"
+            }
+          },
+          "grunnlag": {
+            "$ref": "#/components/schemas/Vurderingsgrunnlag"
           },
           "kjenteOpplysninger": {
             "type": "array",
@@ -5770,6 +6110,12 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Sammenheng"
+            }
+          },
+          "ikkeAktuelt": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IkkeAktuelt"
             }
           },
           "involverte": {
