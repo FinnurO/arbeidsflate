@@ -1,19 +1,36 @@
 # Kildegrunnlag: offentlige og private arbeidsflater
 
-Faktagrunnlaget bak demoappene og kapittelet om samhandling i [arkitekturen](arkitektur.md). Hentet 8. desember 2026, eksemplene utvidet 10. desember 2026.
+Faktagrunnlaget bak demoappene og kapittelet om samhandling i [arkitekturen](arkitektur.md). Hentet 8. desember 2026, eksemplene utvidet 10. desember 2026 (Løvemammaene samme dag).
 «Lest» betyr at kilden er lest. «Søk» betyr at opplysningen bare kommer fra søkeresultater og bør sjekkes før den
 brukes utenfor demoen.
 
-## Tre private tjenester som eksempler
+## Private tjenester som eksempler
 
 | Tjeneste | Hva den er | Bruker offentlige data? | Sender til det offentlige? |
 |---|---|---|---|
 | [Etterlatt](https://kodebakeriet.no) fra Kodebakeriet AS (lest) | Veiviser for etterlatte. Du legger inn dødsdatoen, og appen regner ut frister for gravferd og skifte, gir oppgaver i fire faser, tekstmaler og påminnelser, og lar deg føre opp utlegg. Alt lagres lokalt på enheten. Begravelsesbyråer kan tilby den. | Nei. Lenker til offentlige sider. | Nei |
 | [Coord](https://coord.no/) fra Coord AS (lest) | Veiviser for foreldre og pårørende til barn med sykdom eller funksjonsnedsettelse: KI-chat om rettigheter, et personlig løp med neste steg, søknadshjelper (særlig hjelpestønad), håndbøker. | Nei. Bruker regelverket som innhold. | Nei. Hjelper brukeren å skrive søknaden. |
+| [Løvemammaene](https://lovemammaene.no/) (lest) | Frivillig organisasjon for foreldre til barn med kronisk sykdom eller funksjonsnedsettelse, stiftet 2019. Nettstedet er åpent uten innlogging og har [en oversikt over rundt 90 rettigheter og ordninger](https://lovemammaene.no/rettigheter/), fra pleiepenger og hjelpestønad til TT-kort, skoleskyss og klage. Medlemmer kan få hjelp på e-post og telefon til å kartlegge rettigheter og gå gjennom søknader og klager. | Nei. Forklarer regelverket med egne ord. | Nei. Familien sender selv, organisasjonen hjelper. |
 | [Wenche](https://wenche.cloud) (lest, åpen kildekode) | Gratis innsendingsverktøy for passive holdingselskaper og små AS: aksjonærregisteroppgave, skattemelding for AS og årsregnskap. | Ja. ID-porten, Enhetsregisteret, Maskinporten. | Ja. Via Altinn 3, kvitteringen havner i Altinn-innboksen. |
 
-Felles for de to første: de gjør en jobb det offentlige ikke gjør (veiledning, oversikt, tekstmaler), men brukeren må
+Felles for de tre første: de gjør en jobb det offentlige ikke gjør (veiledning, oversikt, tekstmaler), men brukeren må
 selv skrive inn det det offentlige allerede vet. Det er det samtykkemodellen i Oversikt-API-et skal løse.
+
+### Å dele en sak med noen som hjelper
+
+Løvemammaene viser en type privat flate demoappene ikke dekker: en organisasjon du ikke logger inn hos for å se din
+egen sak, men som hjelper deg med den. I dag betyr det at familien videresender vedtak, legeerklæringer og søknader på
+e-post. Det er helseopplysninger om et barn, og personvernerklæringen på nettstedet omtaler bare medlemsopplysninger
+og nyhetsbrev, ikke sakspapirer.
+
+Med samtykkemodellen kunne familien dele akkurat den ene saken. Et eksempel er pleiepengene til Lea: vurderingen med
+vilkårene, dialogen med Nav og fristen for inntektsmeldingen. Delingen kan bare leses, varer til saken er avgjort
+eller en klagefrist er ute, og kan trekkes tilbake. Organisasjonen trenger ikke egen innlogging mot det offentlige og
+lagrer ingenting selv. Omfanget i dag er livssituasjoner, domener og ansvarlige virksomheter. Å dele én sak krever et
+smalere omfang, for eksempel én tjeneste for én aktør. Det er ikke bygd ennå.
+
+Rettighetsoversikten deres er også et eksempel på det hovedoppgaven [Semantisk Minside](semantisk-minside.md) kalte
+en tredjepart: en tolkning av regelverket fra noen som står på familiens side, ikke på forvaltningens.
 
 Offentlig sammenheng (søk): [digital gravferdsmelding](https://www.statsforvalteren.no/nb/vestfold-og-telemark/gravplassmyndighet/digital-gravferdsmelding/)
 skal være i hele landet i løpet av 2026. [Digitalt dødsbo](https://www.regjeringen.no/no/aktuelt/digital-losning-skal-gjore-motet-med-det-offentlige-enklere-etter-dodsfall/id3037433/)
@@ -32,7 +49,7 @@ gang: skissen henter det det offentlige allerede vet, i stedet for at brukeren s
 | Familietavla | [Spond](https://www.spond.com/no/) (søk) og delte kalendere i Google, Outlook og iCloud | Spond samler treninger og kamper per lag. Familiekalenderen må fylles ut for hånd | Offentlige timer og frister kommer inn av seg selv, og appen sier fra når noe krasjer |
 | Lykke Sparebank | [DNB: Start aksjeselskap](https://www.dnb.no/starte-as) (søk) | Stifte AS i nettbanken sammen med Brønnøysundregistrene | Følger byggesaken og tilskuddene direkte fra kilden, i stedet for kopier |
 | Bokført | [Wenche](https://wenche.cloud/), [Fiken](https://fiken.no/) og [Tripletex](https://www.tripletex.no/) | Sender oppgaver og meldinger til det offentlige | Viser også fristene systemet ikke sender selv, som skjenkebevilling og inntektsmelding |
-| Følgesvenn | [Coord](https://coord.no/) | Rettigheter, et personlig løp og søknadshjelp. Familien skriver inn alt selv | Vet hvor dere er i løpet og fyller ut søknaden med det det offentlige vet |
+| Følgesvenn | [Coord](https://coord.no/) og [Løvemammaene](https://lovemammaene.no/rettigheter/) | Rettigheter, et personlig løp og søknadshjelp. Familien skriver inn alt selv eller sender sakspapirene | Vet hvor dere er i løpet og fyller ut søknaden med det det offentlige vet |
 | Etterpå | [Etterlatt fra Kodebakeriet](https://kodebakeriet.no/) (lest 8. desember, svarte ikke 10. desember) | Regner ut frister fra dødsdatoen du skriver inn, lagrer alt på telefonen | Henter fristene, arvingene og dødsboet fra kilden |
 
 ## Samhandling mellom offentlig og privat i dag

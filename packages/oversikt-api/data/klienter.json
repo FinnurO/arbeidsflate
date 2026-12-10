@@ -262,6 +262,11 @@
         "navn": "Coord",
         "url": "https://coord.no/",
         "hva": "Veiviser for foreldre til barn med sykdom eller funksjonsnedsettelse: rettigheter, et personlig løp og søknadshjelp. Familien skriver inn alt selv."
+      },
+      {
+        "navn": "Løvemammaene",
+        "url": "https://lovemammaene.no/rettigheter/",
+        "hva": "Foreldreorganisasjon med en åpen oversikt over rundt 90 rettigheter og ordninger, og hjelp til søknader og klager for medlemmer. Saken må familien sende selv."
       }
     ]
   },

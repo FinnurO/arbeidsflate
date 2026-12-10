@@ -167,7 +167,55 @@ export interface Kjentopplysning {
   kilde: string;
 }
 
-export interface Tjenestevurdering {
+export type Utfall = 'oppfylt' | 'ikke-oppfylt' | 'kanskje' | 'ikke-vurdert';
+
+/** Regelen et vilkår eller en grunn bygger på, helst med lenke til Lovdata. */
+export interface Rettsregel {
+  tekst: string;
+  uri?: string;
+}
+
+export interface Vilkar {
+  tekst: string;
+  oppfylt: 'ja' | 'nei' | 'ukjent';
+  opplysning?: string;
+  /** Vilkår med samme verdi er alternativer: det holder at ett av dem er oppfylt. */
+  alternativ?: string;
+  hjemmel?: Rettsregel;
+}
+
+export interface Mangel {
+  opplysning: string;
+  hvorfor?: string;
+  hvordan?: string;
+}
+
+export interface Vurderingsgrunnlag {
+  type: 'veiledning' | 'vedtak';
+  regeleier: string;
+}
+
+/** En tjeneste i livssituasjonen som ikke gjelder aktøren, med grunnen. */
+export interface IkkeAktuelt {
+  tjenesteId: string;
+  tittel: string;
+  ansvarlig: string;
+  grunn: string;
+  kanBliAktuelt: boolean;
+  hjemmel?: Rettsregel;
+  livssituasjon?: string;
+  synligFor?: Rolle[];
+}
+
+/** Felt som vurderingen og kilden til den har felles. */
+interface Vurderingsfelt {
+  utfall?: Utfall;
+  vilkar?: Vilkar[];
+  mangler?: Mangel[];
+  grunnlag?: Vurderingsgrunnlag;
+}
+
+export interface Tjenestevurdering extends Vurderingsfelt {
   aktor: Aktor;
   tjeneste: Tjeneste;
   status: Status;
@@ -238,6 +286,7 @@ export interface Oversikt {
   tjenesteforslag: Tjenesteforslag[];
   dialoger: Dialogreferanse[];
   sammenhenger: Sammenheng[];
+  ikkeAktuelt?: IkkeAktuelt[];
   involverte?: Involvert[];
   kildestatus?: Kildestatus[];
   hjelp?: Hjelp[];
@@ -401,9 +450,10 @@ export interface Aktorkilde {
   hjelp?: Hjelp[];
   lagresTil?: string;
   tjenestevurderinger?: Tjenestevurderingkilde[];
+  ikkeAktuelt?: IkkeAktuelt[];
 }
 
-export interface Tjenestevurderingkilde {
+export interface Tjenestevurderingkilde extends Vurderingsfelt {
   tjenesteId: string;
   status: Status;
   sammendrag: string;

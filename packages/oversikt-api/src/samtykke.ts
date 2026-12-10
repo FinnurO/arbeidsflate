@@ -110,7 +110,7 @@ const stegTillatt = (ansvarlig: string | undefined, omfang: Omfang) =>
   Boolean(ansvarlig && omfang.ansvarlige.some((navn) => ansvarlig.toLowerCase().includes(navn.toLowerCase())));
 
 /**
- * Avgrenser kildedataene for én aktør til omfanget. Livssituasjoner, tjenesteforslag og dialoger følger
+ * Avgrenser kildedataene for én aktør til omfanget. Livssituasjoner, tjenesteforslag, ikke aktuelle tjenester og dialoger følger
  * livssituasjonen, og når omfanget har ansvarlige, også avsenderen. Opplysninger følger domenet. Personer, hjelp og kildestatus følger med når klienten
  * får se minst én livssituasjon.
  */
@@ -155,6 +155,9 @@ export const avgrens = (
       omfang.domener ? domeneTillatt(opplysning.domene, omfang) : !omfang.ansvarlige && iLivssituasjon(opplysning),
     ),
     tjenesteforslag,
+    ikkeAktuelt: kilde.ikkeAktuelt?.filter(
+      (tjeneste) => iLivssituasjon(tjeneste) && stegTillatt(tjeneste.ansvarlig, omfang),
+    ),
     dialoger: kilde.dialoger.filter(
       (referanse) => iLivssituasjon(referanse) && stegTillatt(avsenderFor(referanse.dialogId), omfang),
     ),

@@ -187,8 +187,8 @@
         "beskrivelse": "Én erklæring per barn."
       },
       {
-        "tittel": "Arbeidstiden reduseres med minst 20 %",
-        "beskrivelse": "Tid barnet er i barnehage eller skole trekkes fra."
+        "tittel": "Du er borte fra arbeid og taper inntekt",
+        "beskrivelse": "Pleiepengene kan graderes ned til 20 %. Tid barnet er i barnehage eller skole trekkes fra."
       },
       {
         "tittel": "Inntektsmelding fra arbeidsgiver",
@@ -435,15 +435,15 @@
     "krav": [
       {
         "tittel": "Varig og alvorlig funksjonsnedsettelse",
-        "beskrivelse": "Som gjør at du ikke kan bruke vanlig kollektivtransport."
+        "beskrivelse": "Som gjør at du ikke kan bruke vanlig kollektivtransport. Høy alder alene gir ikke rett."
       },
       {
         "tittel": "Legeerklæring",
-        "beskrivelse": "Kan ikke være eldre enn 6 måneder."
+        "beskrivelse": "Om evnen til å bruke kollektivtransport. Fylkene har ulike krav til hvor gammel den kan være."
       },
       {
-        "tittel": "Søknaden sendes til bostedskommunen",
-        "beskrivelse": "Kommunen sender den videre til fylkeskommunen."
+        "tittel": "Fylkeskommunens egne regler",
+        "beskrivelse": "Ordningen er ikke lovfestet. Hvor søknaden sendes og hvem som får kort, varierer fra fylke til fylke."
       }
     ],
     "resultat": "Vedtak og TT-kort med et årlig beløp etter sone. Du betaler en egenandel per tur.",

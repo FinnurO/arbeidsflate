@@ -423,5 +423,84 @@
         "type": "venter"
       }
     }
+  ],
+  "tjenestevurderinger": [
+    {
+      "tjenesteId": "gravferdsstonad",
+      "status": "ikke-startet",
+      "sammendrag": "Den som betalte gravferden, kan søke. Stønaden blir trolig lav eller faller bort, fordi Nav trekker fra Rezas og Parvins bankinnskudd og aksjer. Søk senest 6 måneder etter gravferden.",
+      "utfall": "kanskje",
+      "vilkar": [
+        {
+          "tekst": "Avdøde var medlem av folketrygden.",
+          "oppfylt": "ja",
+          "opplysning": "Reza bodde i Lykke og hadde pensjon fra Nav",
+          "hjemmel": {
+            "tekst": "folketrygdloven § 7-2 første ledd",
+            "uri": "https://lovdata.no/lov/1997-02-28-19/%C2%A77-2"
+          }
+        },
+        {
+          "tekst": "Gravferden er gjennomført og har kostet penger. Den som har betalt, søker.",
+          "oppfylt": "ukjent",
+          "hjemmel": {
+            "tekst": "Nav: Gravferdsstønad",
+            "uri": "https://www.nav.no/gravferd"
+          }
+        },
+        {
+          "tekst": "Stønaden er behovsprøvd. Når avdøde var gift, trekkes Rezas og Parvins samlede finansformue fra, for eksempel bankinnskudd og aksjer, og utbetalinger fra forsikring på grunn av dødsfallet. Først trekkes det fra et fribeløp på størrelse med full stønad.",
+          "oppfylt": "ukjent",
+          "opplysning": "Reza hadde 3 bankkontoer, aksjer i Lykke Bistro AS og en livsforsikring. Formuen etter skattemeldingen for 2025 er ikke kjent.",
+          "hjemmel": {
+            "tekst": "folketrygdloven § 7-2 andre ledd bokstav b og tredje ledd",
+            "uri": "https://lovdata.no/lov/1997-02-28-19/%C2%A77-2"
+          }
+        },
+        {
+          "tekst": "Søknaden må sendes senest 6 måneder etter begravelsen, bisettelsen eller seremonien.",
+          "oppfylt": "ukjent",
+          "hjemmel": {
+            "tekst": "Nav: Gravferdsstønad, frist for å søke",
+            "uri": "https://www.nav.no/gravferd"
+          }
+        }
+      ],
+      "mangler": [
+        {
+          "opplysning": "Datoen for gravferden og hva den kostet",
+          "hvorfor": "Stønaden dekker bare faktiske utgifter, og fristen regnes fra gravferden.",
+          "hvordan": "Legg ved fakturaen fra begravelsesbyrået og kvittering for hvem som betalte."
+        },
+        {
+          "opplysning": "Rezas og Parvins finansformue i skattemeldingen for 2025",
+          "hvorfor": "Er den samlede formuen 61 796 kroner eller mer, er det ingen rett til stønad.",
+          "hvordan": "Nav kan hente skattemeldingen fra Skatteetaten. Du kan sjekke tallene selv i skattemeldingen."
+        },
+        {
+          "opplysning": "Om livsforsikringen er utbetalt, og til hvem",
+          "hvorfor": "Utbetalinger fra forsikring på grunn av dødsfallet kan redusere stønaden.",
+          "hvordan": "Spør Lykke Forsikring og oppgi svaret i søknaden."
+        }
+      ],
+      "grunnlag": {
+        "type": "veiledning",
+        "regeleier": "Nav"
+      }
+    }
+  ],
+  "ikkeAktuelt": [
+    {
+      "tjenesteId": "barnepensjon",
+      "tittel": "Barnepensjon",
+      "ansvarlig": "Nav",
+      "grunn": "Barnepensjon gis til barnet fyller 20 år. Rezas barn, Nora, Sara og Ali, er voksne. Amir og Lea er barnebarn og har ikke rett.",
+      "kanBliAktuelt": false,
+      "hjemmel": {
+        "tekst": "folketrygdloven § 18-4 første ledd",
+        "uri": "https://lovdata.no/lov/1997-02-28-19/%C2%A718-4"
+      },
+      "livssituasjon": "dodsfall-og-arv"
+    }
   ]
 }

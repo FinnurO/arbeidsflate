@@ -535,6 +535,63 @@
       "tjenesteId": "skoleskyss",
       "status": "til-behandling",
       "sammendrag": "Du trenger ikke søke. Når Amir har fått skoleplass på Lykke ungdomsskole, vurderer kommunen om han har rett til skyss. Du får svar her og i meldingene dine.",
+      "utfall": "kanskje",
+      "vilkar": [
+        {
+          "tekst": "Amir er elev i grunnskolen. Fra høsten 2027 går han på 8. trinn ved Lykke ungdomsskole.",
+          "oppfylt": "ja",
+          "opplysning": "Skoleplass på Lykke ungdomsskole fra 17. august 2027 (Lykke kommune)",
+          "hjemmel": {
+            "tekst": "opplæringslova § 4-1",
+            "uri": "https://lovdata.no/lov/2023-06-09-30/%C2%A74-1"
+          }
+        },
+        {
+          "tekst": "Elever på 2. til 10. trinn har rett til gratis skyss hvis de bor mer enn 4 km fra skolen.",
+          "oppfylt": "nei",
+          "opplysning": "Gangavstanden er 3,6 km (beregnet av fylkeskommunen)",
+          "alternativ": "skyssgrunn",
+          "hjemmel": {
+            "tekst": "opplæringslova § 4-1 første ledd",
+            "uri": "https://lovdata.no/lov/2023-06-09-30/%C2%A74-1"
+          }
+        },
+        {
+          "tekst": "Elever har rett til gratis skyss hvis en del av skoleveien er særlig farlig eller vanskelig, uansett avstand.",
+          "oppfylt": "ukjent",
+          "alternativ": "skyssgrunn",
+          "hjemmel": {
+            "tekst": "opplæringslova § 4-1 andre ledd",
+            "uri": "https://lovdata.no/lov/2023-06-09-30/%C2%A74-1"
+          }
+        },
+        {
+          "tekst": "Elever som trenger skyss på grunn av nedsatt funksjonsevne, skade eller sykdom, har rett til gratis skyss.",
+          "oppfylt": "ukjent",
+          "opplysning": "Behov på grunn av helse er ikke registrert",
+          "alternativ": "skyssgrunn",
+          "hjemmel": {
+            "tekst": "opplæringslova § 4-1 tredje ledd",
+            "uri": "https://lovdata.no/lov/2023-06-09-30/%C2%A74-1"
+          }
+        }
+      ],
+      "mangler": [
+        {
+          "opplysning": "Om skoleveien er særlig farlig eller vanskelig",
+          "hvorfor": "Da har Amir rett til skyss selv om avstanden er under 4 km.",
+          "hvordan": "Si fra til kommunen hvilken del av veien som er farlig, for eksempel en vei uten fortau. Kommunen vurderer skoleveien."
+        },
+        {
+          "opplysning": "Om Amir trenger skyss på grunn av helse",
+          "hvorfor": "Sykdom, skade eller nedsatt funksjonsevne gir rett til skyss uansett avstand.",
+          "hvordan": "Send en erklæring fra lege eller annen fagperson. Det gjelder bare hvis Amir har et slikt behov."
+        }
+      ],
+      "grunnlag": {
+        "type": "veiledning",
+        "regeleier": "Lykke kommune"
+      },
       "kjenteOpplysninger": [
         {
           "opplysning": "Adresse",
@@ -571,6 +628,20 @@
       "synligFor": [
         "foresatt"
       ]
+    }
+  ],
+  "ikkeAktuelt": [
+    {
+      "tjenesteId": "skolefritidsordning",
+      "tittel": "Skolefritidsordning (SFO)",
+      "ansvarlig": "Lykke kommune",
+      "grunn": "Kommunen må tilby SFO til elever på 1. til 4. trinn, og til elever med særlige behov til og med 7. trinn. Amir går på 7. trinn og har ikke registrert behov for tilrettelegging.",
+      "kanBliAktuelt": false,
+      "hjemmel": {
+        "tekst": "opplæringslova § 4-5 første ledd",
+        "uri": "https://lovdata.no/lov/2023-06-09-30/%C2%A74-5"
+      },
+      "livssituasjon": "barn-og-skole"
     }
   ]
 }

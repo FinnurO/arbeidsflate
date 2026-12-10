@@ -16,6 +16,7 @@ import {
   lagDomenetyper,
 } from '../src/sammenstill.ts';
 import { erInnenfor, hentSamtykker } from '../src/samtykke.ts';
+import { utfallAvVilkar } from '../src/vilkar.ts';
 
 const rot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const les = (sti) => JSON.parse(readFileSync(join(rot, sti), 'utf8'));
@@ -184,6 +185,23 @@ kildedata.aktorer.forEach((kilde, i) => {
   }
   for (const v of kilde.tjenestevurderinger ?? []) {
     if (!tjenesteIder.has(v.tjenesteId)) meld(hvor, `tjenestevurdering: ukjent tjeneste ${v.tjenesteId}`);
+    // Utfallet skal følge av vilkårene: ett «nei» gir ikke-oppfylt, ellers gir ett «ukjent» kanskje.
+    if (v.vilkar?.length && v.utfall && v.utfall !== 'ikke-vurdert') {
+      const ventet = utfallAvVilkar(v.vilkar);
+      if (v.utfall !== ventet)
+        meld(hvor, `tjenestevurdering ${v.tjenesteId}: utfall ${v.utfall}, vilkårene gir ${ventet}`);
+    }
+    if (v.utfall === 'kanskje' && !v.mangler?.length)
+      meld(hvor, `tjenestevurdering ${v.tjenesteId}: kanskje uten mangler`);
+  }
+  const livssituasjonIder = new Set(kilde.livssituasjoner.map((l) => l.id));
+  for (const i of kilde.ikkeAktuelt ?? []) {
+    if (i.livssituasjon && !livssituasjonIder.has(i.livssituasjon)) {
+      meld(hvor, `ikke aktuelt ${i.tjenesteId}: ukjent livssituasjon ${i.livssituasjon}`);
+    }
+    if (kilde.tjenesteforslag.some((f) => f.tjenesteId === i.tjenesteId)) {
+      meld(hvor, `ikke aktuelt ${i.tjenesteId}: er også foreslått`);
+    }
   }
   const handlinger = [
     ...steg.map((s) => s.handling),

@@ -77,6 +77,7 @@ const Dashbord = ({ oversikt }: { oversikt: Oversikt }) => {
   const { search } = useLocation();
   const navigate = useNavigate();
   const { tilgang, livssituasjoner, opplysninger, tjenesteforslag, dialoger, sammenhenger } = oversikt;
+  const ikkeAktuelt = oversikt.ikkeAktuelt ?? [];
   const { aktor, rolle } = tilgang;
   const { data: tilganger = [] } = useTilganger();
   // Noen steg gjelder den innloggedes egne saker (f.eks. foreldrenes pleiepenger), så de dialogene hentes også.
@@ -327,7 +328,7 @@ const Dashbord = ({ oversikt }: { oversikt: Oversikt }) => {
         <Flex as="aside" direction="col" spacing={6}>
           <KommendeDatoer aktorId={aktor.id} />
 
-          {tjenesteforslag.length > 0 && (
+          {(tjenesteforslag.length > 0 || ikkeAktuelt.length > 0) && (
             <Section spacing={3}>
               <Heading as="h2" size="md">
                 {t('oversikt.tjenester')}
@@ -349,6 +350,36 @@ const Dashbord = ({ oversikt }: { oversikt: Oversikt }) => {
                   />
                 ))}
               </List>
+              {ikkeAktuelt.length > 0 && (
+                <details className={styles.forklaring}>
+                  <summary>{t('oversikt.ikke_aktuelt.hvorfor', { antall: ikkeAktuelt.length })}</summary>
+                  <ul className={styles.ikkeAktuelt}>
+                    {ikkeAktuelt.map((tjeneste) => (
+                      <li key={tjeneste.tjenesteId}>
+                        <Typography size="sm">
+                          <strong>{tjeneste.tittel}</strong> · {tjeneste.ansvarlig}
+                        </Typography>
+                        <Typography size="sm">{tjeneste.grunn}</Typography>
+                        <Typography variant="subtle" size="xs">
+                          {t(tjeneste.kanBliAktuelt ? 'oversikt.ikke_aktuelt.senere' : 'oversikt.ikke_aktuelt.aldri')}
+                          {tjeneste.hjemmel && (
+                            <>
+                              {' · '}
+                              {tjeneste.hjemmel.uri ? (
+                                <a href={tjeneste.hjemmel.uri} target="_blank" rel="noreferrer">
+                                  {tjeneste.hjemmel.tekst}
+                                </a>
+                              ) : (
+                                tjeneste.hjemmel.tekst
+                              )}
+                            </>
+                          )}
+                        </Typography>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
             </Section>
           )}
 

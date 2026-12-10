@@ -405,5 +405,19 @@
         "mal": "flate:lykke-sparebank"
       }
     }
+  ],
+  "ikkeAktuelt": [
+    {
+      "tjenesteId": "ny-skjenkebevilling",
+      "tittel": "Søke ny skjenkebevilling",
+      "ansvarlig": "Lykke kommune",
+      "grunn": "Bevillingen faller bort bare hvis virksomheten, alle aksjene eller en dominerende andel av dem blir overdratt. At dødsboets 20 prosent går til arvingene, gjør ikke det, så det holder å melde ny stedfortreder.",
+      "kanBliAktuelt": true,
+      "hjemmel": {
+        "tekst": "alkoholloven § 1-10",
+        "uri": "https://lovdata.no/lov/1989-06-02-27/%C2%A71-10"
+      },
+      "livssituasjon": "starte-og-drive-bedrift"
+    }
   ]
 }

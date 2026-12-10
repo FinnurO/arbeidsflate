@@ -149,6 +149,7 @@ export const hentOversikt = (
         .map((opplysning) => tilpassTekst(opplysning, rolle)),
       tjenesteforslag: kilde.tjenesteforslag.filter((forslag) => erSynlig(forslag, rolle)),
       dialoger: kilde.dialoger.filter((dialog) => erSynlig(dialog, rolle)),
+      ikkeAktuelt: synlige(kilde.ikkeAktuelt, rolle),
       // Sammenhengene på tvers av aktører er Min oversikts egne og deles ikke med klienter.
       sammenhenger: kontekst.klient
         ? []

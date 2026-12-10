@@ -67,10 +67,10 @@ de som trenger rettighetsinformasjon mest, ofte er de siste som tar i bruk ny te
 | Utgangspunkt | Rettigheter du ikke vet om | Livssituasjoner med steg, frister og tjenester |
 | Hvem det gjelder | Den som er logget inn | Familien: barn, foreldre med fullmakt, bedriften og dødsboet |
 | Opplysningene | Hentes ved innlogging og slettes ved utlogging | Sammenstilles i Oversikt-API-et, med `lagresTil` |
-| Regelverket | Omformet, åpent, med lenke til Lovdata | `tjenestevurdering` er skrevet for hånd i demoen |
+| Regelverket | Omformet, åpent, med lenke til Lovdata | `tjenestevurdering` er skrevet for hånd i demoen, med vilkår og lenke til Lovdata |
 | Relevans | Andel oppfylte inngangskrav og begrunnelse | `tjenesteforslag` med begrunnelse og `tjenestevurdering` med status og sammendrag |
-| Usikkerhet | «Kanskje» når opplysninger mangler | Uttrykkes bare i fritekst |
-| Det som ikke gjelder deg | Tones ned og forklares | Vises ikke |
+| Usikkerhet | «Kanskje» når opplysninger mangler | `utfall` «kanskje» med en liste over det som mangler |
+| Det som ikke gjelder deg | Tones ned og forklares | Forklares under «Hvorfor ser jeg ikke flere tjenester?» |
 | Private aktører | Leverer regler inn, får aldri data ut | Får data ut med samtykke, kan dele private avtaler inn |
 | Samtykke | Ett samtykke ved første innlogging | Per klient, aktør, formål, omfang og tid, kan trekkes tilbake |
 | Kalender | Minside hadde en kalender, uten hendelser ved lansering | Frister, timer og møter fra alle kilder, med iCalendar |
@@ -115,7 +115,8 @@ Forslagene er ordnet etter hvor mye de gir for hvor lite arbeid.
 5. **Et tredje samtykkemønster: regler inn, data blir hjemme.** I dag finnes «ut» (private får data) og «inn» (private
    deler avtaler til Min oversikt). Legg til at en privat aktør eller en organisasjon kan publisere en regelpakke som
    Min oversikt kjører for brukeren, uten at opplysningene forlater Min oversikt. Følgesvenn eller en
-   pasientforening kunne da vise hva familien kan ha rett til uten å få vite noe om Lea. Valget av regelpakke må
+   foreldreorganisasjon som [Løvemammaene](https://lovemammaene.no/rettigheter/), som allerede har en god oversikt over
+   rettighetene, kunne da vise hva familien kan ha rett til uten å få vite noe om Lea. Valget av regelpakke må
    behandles som sensitivt, slik oppgaven påpeker (s. 89, 94).
 6. **«Hva om» med egne tall.** La brukeren endre en opplysning for å se hva som skjer, uten å skrive tilbake til
    kilden, og med tydelig merking av hva som er egne tall. Familien Rahimi Berg kunne for eksempel sett hva det betyr
@@ -132,9 +133,30 @@ Forslagene er ordnet etter hvor mye de gir for hvor lite arbeid.
     tjenester (s. 122). Fullmakt hjelper noe, slik Nora hjelper Parvin. Men det offentlige bør også kunne bruke de
     samme vurderingene til å ta kontakt, når det har hjemmel til det.
 
-Forslag 1 til 4 er endringer i kontrakten og dataene og kan gjøres i demoen nå. Forslag 5 og 6 krever regler som kan
+Forslag 1 til 4 er bygd i demoen, se [under](#forslag-1-til-4-i-demoen). Forslag 5 og 6 krever regler som kan
 kjøres, som er punkt 5 i [hullene som må tettes](arkitektur.md#hull-som-må-tettes). Forslag 7 til 10 er krav til en
 virkelig løsning.
+
+## Forslag 1 til 4 i demoen
+
+Fra 11. desember 2026 har `Tjenestevurdering` et `utfall` (`oppfylt`, `ikke-oppfylt`, `kanskje` eller
+`ikke-vurdert`), en liste med `vilkar` og en liste med `mangler`. Hvert vilkår sier om det er oppfylt, hvilken
+opplysning det bygger på, og hvilken regel det kommer fra, med lenke til Lovdata. Vilkår som er alternativer, som
+avstand, farlig skolevei og helse for skoleskyss, har samme verdi i `alternativ`, og da holder det at ett av dem er
+oppfylt. `grunnlag` sier om vurderingen er veiledning eller bygger på et vedtak, og hvem som avgjør saken. Oversikten
+for hver aktør har en liste `ikkeAktuelt` med tjenester som ikke gjelder, med grunnen og om de kan bli aktuelle senere.
+Validatoren sjekker at utfallet følger av vilkårene, og at «kanskje» alltid har en liste over det som mangler.
+
+Ti vurderinger har vilkår. Ni av dem ender i «kanskje», som i oppgaven: det er sjelden at alle opplysningene finnes.
+Bostøtte for Parvin er et eksempel på problemet oppgaven fant. Inntektsgrensen ligger i beregningen, og det avgjørende
+er om delen hennes hos Nora og Jonas blir en egen bolig.
+
+Hjemlene er hentet fra Lovdata, nav.no og Husbanken 10. og 11. desember 2026. Arbeidet avdekket tre feil i demodataene,
+som nå er rettet. Krav om at pleiepengene må redusere arbeidstiden med minst 20 prosent står ikke i loven. Kravet om at
+legeerklæringen for TT-kort ikke kan være eldre enn seks måneder, gjelder ikke alle fylker. Og Husbankens tilskudd til
+aldersvennlig oppgradering gjelder også leid bolig. Parvin kan ikke søke fordi hun ikke har flyttet inn ennå, ikke fordi
+hun ikke eier huset. TT-ordningen er ikke lovfestet, så vurderingen viser til Troms fylkeskommunes retningslinjer som
+eksempel.
 
 ## Kilde
 

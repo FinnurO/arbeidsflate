@@ -227,7 +227,7 @@ hver av dem ser bare sitt utsnitt. Under [/flater](https://finnuro.github.io/arb
 | Familietavla | Privat | Samtykke | Datoer fra det offentlige, og deler private avtaler tilbake | [Spond](https://www.spond.com/no/), delte kalendere |
 | Lykke Sparebank | Privat | Samtykke | Bedriften og ombyggingen av huset | [DNB: Start aksjeselskap](https://www.dnb.no/starte-as) |
 | Bokført | Privat | Samtykke | Frister og oppgaver for bedriften | [Wenche](https://wenche.cloud/), [Fiken](https://fiken.no/), [Tripletex](https://www.tripletex.no/) |
-| Følgesvenn | Privat | Samtykke | Det Lea har rett til som alvorlig sykt barn | [Coord](https://coord.no/) |
+| Følgesvenn | Privat | Samtykke | Det Lea har rett til som alvorlig sykt barn | [Coord](https://coord.no/), [Løvemammaene](https://lovemammaene.no/rettigheter/) |
 | Etterpå | Privat | Samtykke | Dødsboet og oppgjøret | [Etterlatt fra Kodebakeriet](https://kodebakeriet.no/) |
 
 Hva hver av dem gjør i dag, og hva skissen legger til, står i [kildegrunnlaget](kilder-samhandling.md#hver-demoapp-og-det-som-finnes-i-dag).
@@ -298,7 +298,7 @@ akkurat det den trenger.
 | Opplysninger | JSON-filer | API-er hos kildene |
 | Tjenester | `tjenester.json`, skrevet for hånd | Tjenestekatalogen i Felles datakatalog |
 | Dialoger | Mockede dialoger i Arbeidsflate | Dialogporten |
-| Tjenestevurdering | Skrevet for hånd | Fagsystemet eller regler som kode |
+| Tjenestevurdering | Skrevet for hånd, med vilkår, hjemler og det som mangler | Fagsystemet eller regler som kode |
 | Sammenhenger | Skrevet for hånd | Utledet av relasjoner i registrene |
 | Klienter og samtykke | `klienter.json`, `samtykker.json` og nettleserens lager | Maskinporten, Altinn samtykke og tokens med `authorization_details` |
 | Andre flater | Demoapper under `/flater` | Helsenorge, nav.no, kommunens flater og private tjenester |

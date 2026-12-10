@@ -196,7 +196,7 @@
             {
               "id": "husbanken",
               "tittel": "Tilskudd til aldersvennlig oppgradering",
-              "beskrivelse": "Ikke aktuelt for Parvin. Tilskuddet fra Husbanken gjelder oppgradering av egen bolig, og Parvin eier ikke huset hun skal bo i.",
+              "beskrivelse": "Ikke aktuelt for Parvin nå. Tilskuddet fra Husbanken gjelder en bolig hun eier eller leier og bor fast i, og hun har ikke flyttet inn ennå.",
               "status": "ikke-aktuelt",
               "ansvarlig": "Husbanken",
               "tjenesteId": "husbanken-aldersvennlig",
@@ -324,7 +324,9 @@
             "andel": "1/2"
           }
         ],
-        "heftelser": ["Pant til Lykke Sparebank"]
+        "heftelser": [
+          "Pant til Lykke Sparebank"
+        ]
       }
     },
     {
@@ -351,7 +353,11 @@
       "data": {
         "status": "nabovarsel-sendt",
         "soknadstype": "rammetillatelse",
-        "tiltak": ["tilbygg", "fasadeendring", "rampe"],
+        "tiltak": [
+          "tilbygg",
+          "fasadeendring",
+          "rampe"
+        ],
         "ansvarligSoker": "Lyng Arkitekter AS",
         "nabovarselSendt": "2026-11-23",
         "nabovarselfrist": "2026-12-07T23:59:00+01:00",
@@ -591,6 +597,55 @@
       "tjenesteId": "tilskudd-tilpasning",
       "status": "krever-handling",
       "sammendrag": "Dere kan søke. Kommunen vurderer behovet og husstandens økonomi. Søk innen 15. desember, så er dere med når pengene for 2027 fordeles i januar.",
+      "utfall": "kanskje",
+      "vilkar": [
+        {
+          "tekst": "Noen i husstanden trenger en tilpasset bolig nå eller senere. Det gjelder også eldre som trenger å tilpasse boligen for å kunne bo hjemme.",
+          "oppfylt": "ja",
+          "opplysning": "Ergoterapeuten kartla Leas behov 8. oktober. Parvin flytter inn.",
+          "hjemmel": {
+            "tekst": "bustøttelova § 15 første og andre ledd",
+            "uri": "https://lovdata.no/lov/2012-08-24-64/%C2%A715"
+          }
+        },
+        {
+          "tekst": "Tilpasningen er nødvendig.",
+          "oppfylt": "ja",
+          "opplysning": "Bad og soverom på bakkeplan og rampe, anbefalt av ergoterapeuten",
+          "hjemmel": {
+            "tekst": "bustøttelova § 15 første ledd",
+            "uri": "https://lovdata.no/lov/2012-08-24-64/%C2%A715"
+          }
+        },
+        {
+          "tekst": "Kommunen kan se på husstandens inntekt og formue.",
+          "oppfylt": "ukjent",
+          "opplysning": "Inntekt og formue hentes fra skattemeldingen for 2025",
+          "hjemmel": {
+            "tekst": "bustøttelova § 15 andre ledd",
+            "uri": "https://lovdata.no/lov/2012-08-24-64/%C2%A715"
+          }
+        },
+        {
+          "tekst": "Arbeidet er ikke startet.",
+          "oppfylt": "ja",
+          "opplysning": "Byggestart er ikke planlagt før vedtakene er kommet",
+          "hjemmel": {
+            "tekst": "Kommunens retningslinjer for tilskuddet. Står ikke i loven."
+          }
+        }
+      ],
+      "mangler": [
+        {
+          "opplysning": "Kommunens vurdering av økonomien",
+          "hvorfor": "Tilskuddet kan være behovsprøvd, og det avgjør hvor mye dere får.",
+          "hvordan": "Søk innen 15. desember. Legg ved tegninger og kostnadsoverslag fra Lyng Arkitekter. Kommunen henter inntekt og formue fra Skatteetaten."
+        }
+      ],
+      "grunnlag": {
+        "type": "veiledning",
+        "regeleier": "Lykke kommune"
+      },
       "kjenteOpplysninger": [
         {
           "opplysning": "Eiere",
@@ -630,6 +685,56 @@
       "tjenesteId": "nav-tilskudd-ombygging",
       "status": "under-arbeid",
       "sammendrag": "Ergoterapeuten fyller ut søknaden for Lea og sender den til Nav hjelpemiddelsentral før jul. Tilskuddet kan gis i stedet for rampe eller løfteplattform og inngå i én finansieringsplan med kommunen og banken.",
+      "utfall": "kanskje",
+      "vilkar": [
+        {
+          "tekst": "Lea er medlem av folketrygden og bor i Norge.",
+          "oppfylt": "ja",
+          "opplysning": "Folkeregisteret",
+          "hjemmel": {
+            "tekst": "folketrygdloven § 10-3",
+            "uri": "https://lovdata.no/lov/1997-02-28-19/%C2%A710-3"
+          }
+        },
+        {
+          "tekst": "Funksjonsevnen i hverdagen er vesentlig og varig nedsatt. Nav regner det som varig når det varer mer enn to år.",
+          "oppfylt": "ja",
+          "opplysning": "Lea følges av spesialisthelsetjenesten over lang tid, og ergoterapeuten mener behovet varer mer enn 2 år",
+          "hjemmel": {
+            "tekst": "folketrygdloven § 10-6 første ledd",
+            "uri": "https://lovdata.no/lov/1997-02-28-19/%C2%A710-6"
+          }
+        },
+        {
+          "tekst": "Lea fyller vilkårene for trappeheis, løfteplattform eller rampe fra Nav. Tilskuddet gis i stedet for hjelpemidlet, ikke i tillegg.",
+          "oppfylt": "ukjent",
+          "opplysning": "Ergoterapeuten fyller ut søknaden",
+          "hjemmel": {
+            "tekst": "forskrift om stønad til hjelpemidler mv. § 2",
+            "uri": "https://lovdata.no/forskrift/1997-04-15-318/%C2%A72"
+          }
+        },
+        {
+          "tekst": "Arbeidet starter ikke før Nav har gjort vedtak.",
+          "oppfylt": "ja",
+          "opplysning": "Byggestart er ikke planlagt før vedtakene er kommet",
+          "hjemmel": {
+            "tekst": "Nav: Tilskudd til ombygging",
+            "uri": "https://www.nav.no/tilskudd-til-ombygging"
+          }
+        }
+      ],
+      "mangler": [
+        {
+          "opplysning": "Søknaden fra ergoterapeuten med tegninger og kostnadsoverslag",
+          "hvorfor": "Nav hjelpemiddelsentral vurderer om Lea har rett til hjelpemidlet som tilskuddet erstatter.",
+          "hvordan": "Ergoterapeuten sender søknaden før jul. Gi henne tegningene og kostnadsoverslaget fra Lyng Arkitekter."
+        }
+      ],
+      "grunnlag": {
+        "type": "veiledning",
+        "regeleier": "Nav"
+      },
       "kjenteOpplysninger": [
         {
           "opplysning": "Varig behov",
@@ -657,7 +762,41 @@
     {
       "tjenesteId": "husbanken-aldersvennlig",
       "status": "ikke-aktuelt",
-      "sammendrag": "Parvin kan ikke søke. Tilskuddet gjelder aldersvennlig oppgradering av egen bolig, og Parvin skal bo i et hus hun ikke eier.",
+      "sammendrag": "Parvin kan ikke søke nå. Tilskuddet gjelder en bolig hun eier eller leier og bor fast i, og hun har ikke flyttet inn ennå. Når hun bor her og leier sin del, kan hun søke om nye tiltak som ikke er startet.",
+      "utfall": "ikke-oppfylt",
+      "vilkar": [
+        {
+          "tekst": "Søkeren er 62 år eller eldre.",
+          "oppfylt": "ja",
+          "opplysning": "Parvin er 78 år. Du og Jonas er under 62 år.",
+          "hjemmel": {
+            "tekst": "forskrift om tilskudd til aldersvennlig oppgradering av egen bolig § 3",
+            "uri": "https://lovdata.no/forskrift/2026-09-10-1780/%C2%A73"
+          }
+        },
+        {
+          "tekst": "Boligen er søkerens egen bolig. Det betyr en eid eller leid helårsbolig som søkeren bor fast i.",
+          "oppfylt": "nei",
+          "opplysning": "Parvin bor i Lykkeveien 3 og flytter først når ombyggingen er ferdig. Hun eier ikke Lykkeveien 12 og har ingen leieavtale.",
+          "hjemmel": {
+            "tekst": "forskrift om tilskudd til aldersvennlig oppgradering av egen bolig § 3",
+            "uri": "https://lovdata.no/forskrift/2026-09-10-1780/%C2%A73"
+          }
+        },
+        {
+          "tekst": "Tiltaket er ikke startet eller gjennomført.",
+          "oppfylt": "ja",
+          "opplysning": "Byggestart er ikke planlagt før vedtakene er kommet",
+          "hjemmel": {
+            "tekst": "forskrift om tilskudd til aldersvennlig oppgradering av egen bolig § 4",
+            "uri": "https://lovdata.no/forskrift/2026-09-10-1780/%C2%A74"
+          }
+        }
+      ],
+      "grunnlag": {
+        "type": "veiledning",
+        "regeleier": "Husbanken"
+      },
       "kjenteOpplysninger": [
         {
           "opplysning": "Eiere av Lykkeveien 12",
@@ -674,6 +813,20 @@
         "tekst": "Tilskuddet er 25 prosent av kostnaden, inntil 75 000 kroner, og gis ikke til tiltak som er påbegynt.",
         "alvorlighet": "info"
       }
+    }
+  ],
+  "ikkeAktuelt": [
+    {
+      "tjenesteId": "tilskudd-etablering",
+      "tittel": "Tilskudd til etablering i egen bolig",
+      "ansvarlig": "Lykke kommune",
+      "grunn": "Tilskuddet er for vanskeligstilte på boligmarkedet som ikke klarer å skaffe seg egen bolig. Du og Jonas eier allerede huset og finansierer ombyggingen med lån i egen bank.",
+      "kanBliAktuelt": false,
+      "hjemmel": {
+        "tekst": "bustøttelova § 14",
+        "uri": "https://lovdata.no/lov/2012-08-24-64/%C2%A714"
+      },
+      "livssituasjon": "ombygging"
     }
   ]
 }

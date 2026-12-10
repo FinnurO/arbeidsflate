@@ -601,6 +601,56 @@
       "tjenesteId": "pleiepenger",
       "status": "venter",
       "sammendrag": "Søknaden er mottatt. Nav venter på inntektsmelding fra Lykke Bistro AS før saken kan behandles. Behandlingstiden er normalt 8 uker etter at alt er kommet inn.",
+      "utfall": "kanskje",
+      "vilkar": [
+        {
+          "tekst": "Barnet er under 18 år og trenger kontinuerlig tilsyn og pleie på grunn av sykdom, og forelderen må derfor være borte fra jobb.",
+          "oppfylt": "ja",
+          "opplysning": "Lea er 5 år (Folkeregisteret). Legeerklæringen fra kontaktlegen beskriver behovet.",
+          "hjemmel": {
+            "tekst": "folketrygdloven § 9-10 første ledd",
+            "uri": "https://lovdata.no/lov/1997-02-28-19/%C2%A79-10"
+          }
+        },
+        {
+          "tekst": "Det må legges fram en legeerklæring fra lege i spesialisthelsetjenesten.",
+          "oppfylt": "ja",
+          "opplysning": "Legeerklæring fra kontaktlegen ved Lykke sykehus, gyldig til 31. mai 2027",
+          "hjemmel": {
+            "tekst": "folketrygdloven § 9-16",
+            "uri": "https://lovdata.no/lov/1997-02-28-19/%C2%A79-16"
+          }
+        },
+        {
+          "tekst": "Du må ha vært i arbeid i minst fire uker rett før fraværet.",
+          "oppfylt": "ja",
+          "opplysning": "Ansatt i Lykke Bistro AS, 100 prosent (a-ordningen)",
+          "hjemmel": {
+            "tekst": "folketrygdloven § 9-2",
+            "uri": "https://lovdata.no/lov/1997-02-28-19/%C2%A79-2"
+          }
+        },
+        {
+          "tekst": "Du taper arbeidsinntekt når du er borte, og inntekten er minst halvparten av grunnbeløpet.",
+          "oppfylt": "ukjent",
+          "opplysning": "Arbeidsforhold og lønn i a-ordningen. Inntektsmeldingen er ikke sendt.",
+          "hjemmel": {
+            "tekst": "folketrygdloven § 9-3",
+            "uri": "https://lovdata.no/lov/1997-02-28-19/%C2%A79-3"
+          }
+        }
+      ],
+      "mangler": [
+        {
+          "opplysning": "Inntektsmelding fra Lykke Bistro AS",
+          "hvorfor": "Nav trenger den for å se hvilken inntekt du taper, og behandler ikke saken før den er kommet.",
+          "hvordan": "Som daglig leder sender du den for selskapet fra lønnssystemet eller i Altinn. Ha arbeidsavtalen og lønnsslipper klare, fordi Nav kan be om dem når du er ansatt i eget AS."
+        }
+      ],
+      "grunnlag": {
+        "type": "veiledning",
+        "regeleier": "Nav"
+      },
       "kjenteOpplysninger": [
         {
           "opplysning": "Legeerklæring",
@@ -640,6 +690,80 @@
           "primar": true
         }
       ]
+    },
+    {
+      "tjenesteId": "opplaringspenger",
+      "status": "ikke-startet",
+      "sammendrag": "Dere kan trolig få opplæringspenger for dagene på foreldrekurset i januar. Det som mangler, er en legeerklæring om at kurset er nødvendig, og datoene for kurset.",
+      "utfall": "kanskje",
+      "vilkar": [
+        {
+          "tekst": "Barnet har en funksjonshemning eller en langvarig sykdom.",
+          "oppfylt": "ja",
+          "opplysning": "Lea følges av barneavdelingen ved Lykke sykehus over lang tid",
+          "hjemmel": {
+            "tekst": "folketrygdloven § 9-14",
+            "uri": "https://lovdata.no/lov/1997-02-28-19/%C2%A79-14"
+          }
+        },
+        {
+          "tekst": "Opplæringen skjer ved en godkjent helseinstitusjon, eller er et foreldrekurs ved et offentlig spesialpedagogisk kompetansesenter.",
+          "oppfylt": "ja",
+          "opplysning": "Foreldrekurset holdes av Lykke sykehus i januar",
+          "hjemmel": {
+            "tekst": "folketrygdloven § 9-14",
+            "uri": "https://lovdata.no/lov/1997-02-28-19/%C2%A79-14"
+          }
+        },
+        {
+          "tekst": "Det må legges fram en legeerklæring om at opplæringen er nødvendig.",
+          "oppfylt": "ukjent",
+          "opplysning": "Legeerklæringen dere har, er brukt til pleiepenger og omsorgsdager. Den sier ikke noe om kurset.",
+          "hjemmel": {
+            "tekst": "folketrygdloven § 9-16",
+            "uri": "https://lovdata.no/lov/1997-02-28-19/%C2%A79-16"
+          }
+        },
+        {
+          "tekst": "Den som går på kurset, har vært i arbeid i minst fire uker og taper arbeidsinntekt.",
+          "oppfylt": "ukjent",
+          "opplysning": "Nora er ansatt i Lykke Bistro AS (a-ordningen). Det er ikke bestemt hvem av dere som skal på kurset.",
+          "hjemmel": {
+            "tekst": "folketrygdloven §§ 9-2 og 9-3",
+            "uri": "https://lovdata.no/lov/1997-02-28-19/%C2%A79-2"
+          }
+        }
+      ],
+      "mangler": [
+        {
+          "opplysning": "Legeerklæring om at kurset er nødvendig",
+          "hvorfor": "Det er et vilkår for opplæringspenger.",
+          "hvordan": "Be kontaktlegen ved Lykke sykehus skrive den, for eksempel når dere er der 3. desember."
+        },
+        {
+          "opplysning": "Datoene for kurset og hvem av dere som går",
+          "hvorfor": "Nav gir opplæringspenger bare for dagene du er borte fra jobb.",
+          "hvordan": "Få bekreftelse på kursdagene fra sykehuset og legg den ved søknaden."
+        }
+      ],
+      "grunnlag": {
+        "type": "veiledning",
+        "regeleier": "Nav"
+      }
+    }
+  ],
+  "ikkeAktuelt": [
+    {
+      "tjenesteId": "kontantstotte",
+      "tittel": "Kontantstøtte",
+      "ansvarlig": "Nav",
+      "grunn": "Kontantstøtte gis for barn mellom 12 og 20 måneder. Lea er 5 år.",
+      "kanBliAktuelt": false,
+      "hjemmel": {
+        "tekst": "kontantstøtteloven § 2 første ledd",
+        "uri": "https://lovdata.no/lov/1998-06-26-41/%C2%A72"
+      },
+      "livssituasjon": "alvorlig-sykt-barn"
     }
   ]
 }

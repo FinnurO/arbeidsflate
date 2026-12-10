@@ -15,7 +15,8 @@ import {
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate, useParams } from 'react-router';
-import type { Katalogfelt } from '../../../../oversikt-api/src/typer.ts';
+import type { Katalogfelt, Utfall, Vilkar } from '../../../../oversikt-api/src/typer.ts';
+import { gruppesvar, vilkarsgrupper } from '../../../../oversikt-api/src/vilkar.ts';
 import { useTjeneste, useTjenestevurdering } from '../../api/oversikt.ts';
 import { usePageTitle } from '../../hooks/usePageTitle.ts';
 import { aktorSti, medMock, statusBadge } from './felles.ts';
@@ -27,6 +28,19 @@ const dekningsfarge: Record<Katalogfelt['dekning'], 'success' | 'warning' | 'dan
   sjelden: 'warning',
   nei: 'danger',
   'utenfor-katalogen': 'neutral',
+};
+
+const utfallsfarge: Record<Utfall, 'success' | 'warning' | 'danger' | 'neutral'> = {
+  oppfylt: 'success',
+  kanskje: 'warning',
+  'ikke-oppfylt': 'danger',
+  'ikke-vurdert': 'neutral',
+};
+
+const vilkarsfarge: Record<Vilkar['oppfylt'], 'success' | 'warning' | 'danger'> = {
+  ja: 'success',
+  ukjent: 'warning',
+  nei: 'danger',
 };
 
 /** En tjeneste slik innbyggeren ser den, og hvilke av feltene som finnes i tjenestekatalogen i dag. */
@@ -135,6 +149,96 @@ export const TjenesteSide = () => {
                 <Badge {...statusBadge(vurdering.status, t)} />
               </Flex>
               <Typography>{vurdering.sammendrag}</Typography>
+              {vurdering.utfall && (
+                <Flex align="center" spacing="sm" className={styles.wrap}>
+                  <Badge
+                    label={t(`oversikt.utfall.${vurdering.utfall}`)}
+                    color={utfallsfarge[vurdering.utfall]}
+                    variant="base"
+                    size="sm"
+                  />
+                  {vurdering.vilkar?.length ? (
+                    <Typography size="sm">
+                      {t('oversikt.vilkar.telling', {
+                        oppfylt: vilkarsgrupper(vurdering.vilkar).filter((gruppe) => gruppesvar(gruppe) === 'ja')
+                          .length,
+                        antall: vilkarsgrupper(vurdering.vilkar).length,
+                      })}
+                    </Typography>
+                  ) : null}
+                </Flex>
+              )}
+              {vurdering.grunnlag && (
+                <Typography variant="subtle" size="sm">
+                  {t(`oversikt.grunnlag.${vurdering.grunnlag.type}`, { eier: vurdering.grunnlag.regeleier })}
+                </Typography>
+              )}
+              {vurdering.vilkar?.length ? (
+                <>
+                  <Heading as="h3" size="sm">
+                    {t('oversikt.vilkar.tittel')}
+                  </Heading>
+                  <table className={`ds-table ${styles.tabell}`} data-border="true">
+                    <thead>
+                      <tr>
+                        <th>{t('oversikt.vilkar.vilkar')}</th>
+                        <th>{t('oversikt.vilkar.oppfylt')}</th>
+                        <th>{t('oversikt.vilkar.bygger_pa')}</th>
+                        <th>{t('oversikt.vilkar.hjemmel')}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {vurdering.vilkar.map((vilkar) => (
+                        <tr key={vilkar.tekst}>
+                          <td>
+                            {vilkar.tekst}
+                            {vilkar.alternativ && (
+                              <Typography variant="subtle" size="xs">
+                                {t('oversikt.vilkar.alternativ')}
+                              </Typography>
+                            )}
+                          </td>
+                          <td>
+                            <Badge
+                              label={t(`oversikt.vilkar.svar.${vilkar.oppfylt}`)}
+                              color={vilkarsfarge[vilkar.oppfylt]}
+                              variant="tinted"
+                              size="sm"
+                            />
+                          </td>
+                          <td>{vilkar.opplysning}</td>
+                          <td>
+                            {vilkar.hjemmel?.uri ? (
+                              <a href={vilkar.hjemmel.uri} target="_blank" rel="noreferrer">
+                                {vilkar.hjemmel.tekst}
+                              </a>
+                            ) : (
+                              vilkar.hjemmel?.tekst
+                            )}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </>
+              ) : null}
+              {vurdering.mangler?.length ? (
+                <>
+                  <Heading as="h3" size="sm">
+                    {t('oversikt.mangler.tittel')}
+                  </Heading>
+                  <List>
+                    {vurdering.mangler.map((mangel) => (
+                      <ListItem
+                        key={mangel.opplysning}
+                        id={mangel.opplysning}
+                        title={mangel.opplysning}
+                        description={[mangel.hvorfor, mangel.hvordan].filter(Boolean).join(' ')}
+                      />
+                    ))}
+                  </List>
+                </>
+              ) : null}
               {vurdering.kjenteOpplysninger?.length ? (
                 <>
                   <Heading as="h3" size="sm">

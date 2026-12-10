@@ -549,6 +549,43 @@
       "tjenesteId": "trygghetsalarm",
       "status": "til-behandling",
       "sammendrag": "Søknaden er mottatt. Kommunen tar den med på vurderingsbesøket 10. desember, og alarmen kan normalt være på plass innen to uker etter vedtak.",
+      "utfall": "kanskje",
+      "vilkar": [
+        {
+          "tekst": "Kommunen skal sørge for nødvendige helse- og omsorgstjenester til dem som oppholder seg i kommunen.",
+          "oppfylt": "ja",
+          "opplysning": "Parvin bor i Lykkeveien 3 i Lykke (Folkeregisteret)",
+          "hjemmel": {
+            "tekst": "helse- og omsorgstjenesteloven § 3-1 første ledd",
+            "uri": "https://lovdata.no/lov/2011-06-24-30/%C2%A73-1"
+          }
+        },
+        {
+          "tekst": "Hun har behov for alarmen som en nødvendig tjeneste. Kommunen vurderer behovet på samme måte som for helsetjenester i hjemmet og praktisk bistand.",
+          "oppfylt": "ukjent",
+          "opplysning": "Hun bor alene og har falt én gang på badet. Behovet vurderes på besøket 10. desember.",
+          "hjemmel": {
+            "tekst": "pasient- og brukerrettighetsloven § 2-1 andre ledd og helse- og omsorgstjenesteloven § 3-2 første ledd nr. 6 bokstav a og b",
+            "uri": "https://lovdata.no/lov/1999-07-02-63/%C2%A72-1"
+          }
+        }
+      ],
+      "mangler": [
+        {
+          "opplysning": "Kommunens vurdering av behovet",
+          "hvorfor": "Kommunen avgjør om alarmen er en nødvendig tjeneste. Det avgjør også om hun må betale egenandel.",
+          "hvordan": "Vær med på vurderingsbesøket 10. desember. Fortell om fallet på badet og om at hun glemmer legemidlene."
+        },
+        {
+          "opplysning": "Planen om å flytte til deg og Jonas",
+          "hvorfor": "Behovet for alarm endrer seg når hun ikke lenger bor alene.",
+          "hvordan": "Si fra om flytteplanen på vurderingsbesøket."
+        }
+      ],
+      "grunnlag": {
+        "type": "veiledning",
+        "regeleier": "Lykke kommune"
+      },
       "kjenteOpplysninger": [
         {
           "opplysning": "Adresse",
@@ -580,6 +617,56 @@
       "tjenesteId": "tt-kort",
       "status": "utkast",
       "sammendrag": "Parvin ser ut til å fylle vilkårene. Legeerklæringen er klar, og søknaden er fylt ut med det det offentlige allerede vet. Lykke kommune sender den videre til fylkeskommunen.",
+      "utfall": "kanskje",
+      "vilkar": [
+        {
+          "tekst": "Hun har en varig funksjonsnedsettelse som gjør at hun ikke kan bruke vanlig kollektivtransport. Høy alder alene gir ikke rett.",
+          "oppfylt": "ukjent",
+          "opplysning": "Hun kan ikke ta buss alene. Fylkeskommunen vurderer legeerklæringen.",
+          "hjemmel": {
+            "tekst": "Fylkeskommunale retningslinjer for TT-ordningen. Ordningen er ikke lovfestet. Eksempel: Troms fylkeskommune, punkt 2.1 og 2.2",
+            "uri": "https://www.tromsfylke.no/_f/p1/i7bdd244f-6647-4eca-8f05-69082c96ea43/reviderte-retningslinjer-tt-pr-01012026.pdf"
+          }
+        },
+        {
+          "tekst": "Hun kjører ikke bil selv.",
+          "oppfylt": "ja",
+          "opplysning": "Parvin har sluttet å kjøre bil",
+          "hjemmel": {
+            "tekst": "Fylkeskommunale retningslinjer for TT-ordningen. Eksempel: Troms fylkeskommune, punkt 2.2",
+            "uri": "https://www.tromsfylke.no/_f/p1/i7bdd244f-6647-4eca-8f05-69082c96ea43/reviderte-retningslinjer-tt-pr-01012026.pdf"
+          }
+        },
+        {
+          "tekst": "Det må ligge ved en legeerklæring om evnen til å bruke kollektivtransport.",
+          "oppfylt": "ja",
+          "opplysning": "Legeerklæring fra fastlege Erik Holm 12. november 2026",
+          "hjemmel": {
+            "tekst": "Fylkeskommunale retningslinjer for TT-ordningen. Eksempel: Troms fylkeskommune, punkt 2.3",
+            "uri": "https://www.tromsfylke.no/_f/p1/i7bdd244f-6647-4eca-8f05-69082c96ea43/reviderte-retningslinjer-tt-pr-01012026.pdf"
+          }
+        },
+        {
+          "tekst": "Hun har folkeregistrert adresse i fylket.",
+          "oppfylt": "ja",
+          "opplysning": "Lykkeveien 3, Lykke (Folkeregisteret)",
+          "hjemmel": {
+            "tekst": "Fylkeskommunale retningslinjer for TT-ordningen. Eksempel: Troms fylkeskommune, punkt 2.1",
+            "uri": "https://www.tromsfylke.no/_f/p1/i7bdd244f-6647-4eca-8f05-69082c96ea43/reviderte-retningslinjer-tt-pr-01012026.pdf"
+          }
+        }
+      ],
+      "mangler": [
+        {
+          "opplysning": "Hvilke reiser hun trenger kortet til",
+          "hvorfor": "Søknaden kan ikke sendes uten.",
+          "hvordan": "Fyll det inn i søknaden, for eksempel reiser til dagsenter, butikk, kirke eller besøk."
+        }
+      ],
+      "grunnlag": {
+        "type": "veiledning",
+        "regeleier": "fylkeskommunen"
+      },
       "kjenteOpplysninger": [
         {
           "opplysning": "Adresse",
@@ -609,6 +696,97 @@
           "primar": true
         }
       ]
+    },
+    {
+      "tjenesteId": "bostotte",
+      "status": "ikke-startet",
+      "sammendrag": "Parvin kan kanskje få bostøtte nå som hun er alene. Det avhenger av pensjonen hennes, av hvem som betaler boutgiftene, og av om hun får en egen bolig når hun flytter til dere.",
+      "utfall": "kanskje",
+      "vilkar": [
+        {
+          "tekst": "Søkeren er over 18 år.",
+          "oppfylt": "ja",
+          "opplysning": "Parvin er 78 år (Folkeregisteret)",
+          "hjemmel": {
+            "tekst": "bustøttelova § 3 bokstav a",
+            "uri": "https://lovdata.no/lov/2012-08-24-64/%C2%A73"
+          }
+        },
+        {
+          "tekst": "Søkeren betaler boutgiftene i en selvstendig bolig med egen inngang, eget bad og toalett og mulighet til å lage mat.",
+          "oppfylt": "ukjent",
+          "opplysning": "Boligen hun bor i, eies av dødsboet og skal selges. Den nye delen hos deg og Jonas er ikke bygd ennå.",
+          "hjemmel": {
+            "tekst": "bustøttelova § 3 bokstav b og § 5",
+            "uri": "https://lovdata.no/lov/2012-08-24-64/%C2%A75"
+          }
+        },
+        {
+          "tekst": "Søkeren bor selv i boligen.",
+          "oppfylt": "ja",
+          "opplysning": "Hun bor i Lykkeveien 3 (Folkeregisteret)",
+          "hjemmel": {
+            "tekst": "bustøttelova § 3 bokstav c",
+            "uri": "https://lovdata.no/lov/2012-08-24-64/%C2%A73"
+          }
+        },
+        {
+          "tekst": "Husstandens inntekt og formue er lav nok sammenlignet med boutgiftene. Enslige alderspensjonister har egne, høyere inntektsgrenser.",
+          "oppfylt": "ukjent",
+          "opplysning": "Alderspensjonen er beregnet på nytt med gjenlevenderett. Beløpet og arven fra Reza er ikke kjent.",
+          "hjemmel": {
+            "tekst": "bustøttelova § 6 og forskrift om bustøtte § 4",
+            "uri": "https://lovdata.no/forskrift/2012-11-29-1283/%C2%A74"
+          }
+        }
+      ],
+      "mangler": [
+        {
+          "opplysning": "Hvem som betaler boutgiftene i Lykkeveien 3 nå",
+          "hvorfor": "Bare den som betaler boutgiftene, kan få bostøtte.",
+          "hvordan": "Se på kontoutskriftene hvem som betaler lån, strøm og kommunale avgifter etter dødsfallet."
+        },
+        {
+          "opplysning": "Om Parvins del hos deg og Jonas blir en egen bolig, og om hun skal betale husleie",
+          "hvorfor": "Bor hun på samme adresse som dere uten egen boenhet, regnes dere som én husstand. Da teller deres inntekt også, og hun får trolig ikke bostøtte.",
+          "hvordan": "Spør arkitekten om delen får egen inngang, eget bad og kjøkken og eget bruksenhetsnummer. Lag en skriftlig leieavtale hvis hun skal betale husleie."
+        },
+        {
+          "opplysning": "Parvins inntekt og formue etter dødsfallet",
+          "hvorfor": "Bostøtten regnes ut fra inntekten og formuen i husstanden.",
+          "hvordan": "Husbanken henter inntekt fra a-ordningen hver måned. Annen inntekt og formue, som arven, oppgir dere i søknaden."
+        }
+      ],
+      "grunnlag": {
+        "type": "veiledning",
+        "regeleier": "Husbanken"
+      }
+    }
+  ],
+  "ikkeAktuelt": [
+    {
+      "tjenesteId": "omstillingsstonad",
+      "tittel": "Omstillingsstønad til gjenlevende",
+      "ansvarlig": "Nav",
+      "grunn": "Retten til omstillingsstønad faller bort når den gjenlevende fyller 67 år eller tar ut alderspensjon. Parvin er 78 år og får alderspensjon med gjenlevenderett i stedet.",
+      "kanBliAktuelt": false,
+      "hjemmel": {
+        "tekst": "folketrygdloven § 17-11 første ledd bokstav a",
+        "uri": "https://lovdata.no/lov/1997-02-28-19/%C2%A717-11"
+      },
+      "livssituasjon": "etter-dodsfall"
+    },
+    {
+      "tjenesteId": "husbanken-aldersvennlig",
+      "tittel": "Tilskudd til aldersvennlig oppgradering",
+      "ansvarlig": "Husbanken",
+      "grunn": "Tilskuddet gjelder en eid eller leid bolig søkeren bor fast i. Parvin skal flytte fra Lykkeveien 3, og hun bor ikke i Lykkeveien 12 ennå.",
+      "kanBliAktuelt": true,
+      "hjemmel": {
+        "tekst": "forskrift om tilskudd til aldersvennlig oppgradering av egen bolig § 3",
+        "uri": "https://lovdata.no/forskrift/2026-09-10-1780/%C2%A73"
+      },
+      "livssituasjon": "hjelp-i-hverdagen"
     }
   ]
 }
