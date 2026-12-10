@@ -4,7 +4,7 @@
     "title": "Oversikt-API",
     "version": "0.1.0",
     "summary": "Felles API for «Min oversikt»-dashbord på tvers av livssituasjoner.",
-    "description": "Ett API som alle dashbordene leser, uansett livssituasjon. Kjernen er domeneuavhengig:\naktører, livssituasjoner med faser og steg, opplysninger med kilde, tjenesteforslag og\nsammenhenger. Domenespesifikke opplysninger ligger i `Opplysning.data` og beskrives av\negne JSON Schema-filer som slås opp via `GET /domener`.\n\nOppgaver og meldinger er dialoger i Dialogporten. Dette API-et peker bare til dem med\n`Dialogreferanse` og knytter dem til livssituasjon og steg.\n\nAlt filtreres etter den innloggedes rolle overfor aktøren (`Rolle`), slik at for eksempel\nen foresatt og barnet selv ser ulike utsnitt av samme data.\n\nStatus: konsept. Eksempeldata for familien Rahimi Berg ligger i `data/`.\n"
+    "description": "Ett API som alle dashbordene leser, uansett livssituasjon. Kjernen er domeneuavhengig:\naktører, livssituasjoner med faser og steg, opplysninger med kilde, tjenesteforslag og\nsammenhenger. Domenespesifikke opplysninger ligger i `Opplysning.data` og beskrives av\negne JSON Schema-filer som slås opp via `GET /domener`.\n\nOppgaver og meldinger er dialoger i Dialogporten. Dette API-et peker bare til dem med\n`Dialogreferanse` og knytter dem til livssituasjon og steg.\n\nAlt filtreres etter den innloggedes rolle overfor aktøren (`Rolle`), slik at for eksempel\nen foresatt og barnet selv ser ulike utsnitt av samme data.\n\n**Klienter og samtykke.** Min oversikt er bare én av flatene som leser API-et. Andre offentlige flater\n(en helseportal, Nav, kommunen) og private flater (en bank, et regnskapssystem, en familieapp) er\nklienter. Klienten oppgis i et tilgangstoken (`client_id` fra ID-porten eller Maskinporten). I mocken\nbrukes headeren `X-Oversikt-Klient`. Uten klient er det Min oversikt selv som spør.\n\n- En offentlig klient (`grunnlag: hjemmel`) ser det hjemmelen dekker: bestemte domener, og bare\n  steg der etaten selv er ansvarlig.\n- En privat klient (`grunnlag: samtykke`) ser bare det den innloggede har samtykket til, for én aktør\n  om gangen, og bare så lenge samtykket gjelder. Uten samtykke svarer API-et 403 med\n  `kode: mangler-samtykke`, og klienten sender brukeren til samtykkesiden i Min oversikt.\n- Avgrensningen skjer før rollefiltreringen, så en klient ser aldri mer enn den innloggede.\n- Sammenhengene på tvers av aktører er Min oversikts egne og deles ikke med klienter.\n- Samtykker med `retning: inn` går motsatt vei: Min oversikt henter private hendelser fra klienten og\n  viser dem bare for den innloggede. Ingen etat får dem.\n\nStatus: konsept. Eksempeldata for familien Rahimi Berg ligger i `data/`.\n"
   },
   "servers": [
     {
@@ -27,6 +27,9 @@
     },
     {
       "name": "Domener"
+    },
+    {
+      "name": "Samtykke"
     }
   ],
   "paths": {
@@ -37,7 +40,12 @@
         ],
         "operationId": "hentTilganger",
         "summary": "Aktørene den innloggede kan se oversikten for",
-        "description": "Den innloggede selv kommer alltid først, med rollen `selv`.",
+        "description": "Den innloggede selv kommer alltid først, med rollen `selv`. En klient får bare aktørene den har\nhjemmel eller samtykke for.\n",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Klient"
+          }
+        ],
         "responses": {
           "200": {
             "description": "Tilganger",
@@ -149,7 +157,7 @@
                             "system": "Altinn og Helsenorge fullmakter"
                           }
                         },
-                        "antallKreverHandling": 1
+                        "antallKreverHandling": 0
                       },
                       {
                         "aktor": {
@@ -169,6 +177,25 @@
                           }
                         },
                         "antallKreverHandling": 2
+                      },
+                      {
+                        "aktor": {
+                          "id": "urn:altinn:eiendom:identifier-no:lykkeveien-12",
+                          "type": "eiendom",
+                          "navn": "Lykkeveien 12",
+                          "initialer": "L12",
+                          "beskrivelse": "Gnr. 45 bnr. 112 i Lykke kommune · Huset ditt og Jonas' · Bygges om for Lea og Parvin"
+                        },
+                        "rolle": "eier",
+                        "rolletekst": "Bygge om huset · Du er eier",
+                        "hjemmel": {
+                          "beskrivelse": "Du og Jonas er hjemmelshavere",
+                          "kilde": {
+                            "virksomhet": "Kartverket",
+                            "system": "Grunnboken"
+                          }
+                        },
+                        "antallKreverHandling": 1
                       }
                     ]
                   },
@@ -217,6 +244,9 @@
         "parameters": [
           {
             "$ref": "#/components/parameters/AktorId"
+          },
+          {
+            "$ref": "#/components/parameters/Klient"
           }
         ],
         "responses": {
@@ -1146,6 +1176,18 @@
                                   "tittel": "Registrere i Merverdiavgiftsregisteret",
                                   "status": "utfort",
                                   "ansvarlig": "Skatteetaten"
+                                },
+                                {
+                                  "id": "systembruker",
+                                  "tittel": "Gi regnskapssystemet tilgang",
+                                  "beskrivelse": "Bokført har en systembruker med tilgangspakkene for a-melding og merverdiavgift. Du ser og kan fjerne tilgangen i Altinn.",
+                                  "status": "utfort",
+                                  "ansvarlig": "Altinn",
+                                  "handling": {
+                                    "tittel": "Se tilgangen i Altinn",
+                                    "type": "lenke",
+                                    "mal": "#"
+                                  }
                                 }
                               ]
                             },
@@ -1221,6 +1263,38 @@
                                     "tittel": "Se utkastet",
                                     "type": "dialog",
                                     "mal": "01938a10-0000-7000-8000-00000000b003"
+                                  }
+                                },
+                                {
+                                  "id": "a-melding-desember",
+                                  "tittel": "A-melding for desember",
+                                  "beskrivelse": "Lønnen for desember kjøres i Bokført. A-meldingen sendes med systembrukeren, og kvitteringen kommer i Altinn.",
+                                  "status": "ikke-startet",
+                                  "ansvarlig": "Bokført (regnskapssystem)",
+                                  "frist": "2027-01-05",
+                                  "bruker": [
+                                    {
+                                      "opplysning": "Ansatte og arbeidsforhold",
+                                      "kilde": "a-ordningen"
+                                    }
+                                  ],
+                                  "handling": {
+                                    "tittel": "Åpne i Bokført",
+                                    "type": "lenke",
+                                    "mal": "flate:bokfort"
+                                  }
+                                },
+                                {
+                                  "id": "mva-melding-6-termin",
+                                  "tittel": "Mva-melding for november og desember (6. termin)",
+                                  "beskrivelse": "Bokført klargjør meldingen fra regnskapet og sender den med systembrukeren. Kvitteringen kommer i Altinn.",
+                                  "status": "ikke-startet",
+                                  "ansvarlig": "Bokført (regnskapssystem)",
+                                  "frist": "2027-02-10",
+                                  "handling": {
+                                    "tittel": "Åpne i Bokført",
+                                    "type": "lenke",
+                                    "mal": "flate:bokfort"
                                   }
                                 },
                                 {
@@ -1495,6 +1569,34 @@
                           "initialer": "RF",
                           "type": "organisasjon",
                           "beskrivelse": "Bare skatt og mva"
+                        },
+                        {
+                          "gruppe": "Systemer og bank",
+                          "navn": "Bokført",
+                          "initialer": "BF",
+                          "type": "organisasjon",
+                          "beskrivelse": "Regnskapssystem. Sender a-melding og mva-melding med en systembruker.",
+                          "tilstand": {
+                            "tekst": "Systembruker med tilgang til a-melding og mva",
+                            "type": "info"
+                          },
+                          "handling": {
+                            "tittel": "Åpne i Bokført",
+                            "type": "lenke",
+                            "mal": "flate:bokfort"
+                          }
+                        },
+                        {
+                          "gruppe": "Systemer og bank",
+                          "navn": "Lykke Sparebank",
+                          "initialer": "LS",
+                          "type": "organisasjon",
+                          "beskrivelse": "Bedriftskonto. Lønn og mva betales herfra.",
+                          "handling": {
+                            "tittel": "Åpne i banken",
+                            "type": "lenke",
+                            "mal": "flate:lykke-sparebank"
+                          }
                         }
                       ]
                     }
@@ -1723,7 +1825,7 @@
                             "mal": "#"
                           },
                           "merknad": {
-                            "tekst": "Parvin bor i boligen. Som gjenlevende ektefelle kan hun kreve å overta den i skiftet.",
+                            "tekst": "Parvin bor i boligen, men skal flytte til Nora og overtar den ikke. Arvingene er enige om å selge den etter skiftet.",
                             "alvorlighet": "info"
                           }
                         },
@@ -1962,8 +2064,8 @@
                           "id": "parvin-dodsbo",
                           "fra": "urn:altinn:person:identifier-no:parvin-rahimi",
                           "til": "urn:altinn:organization:identifier-no:dodsbo-reza-rahimi",
-                          "tittel": "Moren din bor i boligen som er en del av dødsboet",
-                          "beskrivelse": "Parvin er arving og har signert for privat skifte gjennom deg. Som gjenlevende ektefelle kan hun kreve å overta boligen hun bor i. Det må avtales med Sara og Ali før skiftet.",
+                          "tittel": "Boligen moren din bor i, skal selges",
+                          "beskrivelse": "Parvin er arving og har signert for privat skifte gjennom deg. Hun kunne krevd å overta boligen hun bor i, men skal flytte til deg og Jonas. Boligen selges derfor i skiftet, og det må avtales med Sara og Ali.",
                           "kilder": [
                             {
                               "virksomhet": "Kartverket",
@@ -1978,6 +2080,35 @@
                               "tittel": "Se dødsboet",
                               "type": "aktor",
                               "mal": "urn:altinn:organization:identifier-no:dodsbo-reza-rahimi"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "dodsbo-bolig",
+                          "fra": "urn:altinn:organization:identifier-no:dodsbo-reza-rahimi",
+                          "til": "urn:altinn:eiendom:identifier-no:lykkeveien-12",
+                          "tittel": "Parvins bolig selges når hun flytter til dere",
+                          "beskrivelse": "Parvin overtar ikke boligen i Lykkeveien 3, og arvingene selger den når skifteattesten er klar. Vil Parvin bruke sin del av arven på ombyggingen, bør det avtales skriftlig med Sara og Ali.",
+                          "kilder": [
+                            {
+                              "virksomhet": "Kartverket",
+                              "system": "grunnboken"
+                            },
+                            {
+                              "virksomhet": "Lykke tingrett"
+                            }
+                          ],
+                          "handlinger": [
+                            {
+                              "tittel": "Se dødsboet",
+                              "type": "aktor",
+                              "mal": "urn:altinn:organization:identifier-no:dodsbo-reza-rahimi",
+                              "primar": true
+                            },
+                            {
+                              "tittel": "Se ombyggingen",
+                              "type": "aktor",
+                              "mal": "urn:altinn:eiendom:identifier-no:lykkeveien-12"
                             }
                           ]
                         }
@@ -2216,6 +2347,19 @@
                                     "tittel": "Søk på Helsenorge",
                                     "type": "lenke",
                                     "mal": "https://www.helsenorge.no/pasientreiser/"
+                                  }
+                                },
+                                {
+                                  "id": "tilpasning-hjemme",
+                                  "tittel": "Tilpasning av huset",
+                                  "beskrivelse": "Ergoterapeuten har kartlagt at Lea trenger bad og soverom på bakkeplan og rampe til inngangen. Hun søker Nav om tilskudd til ombygging, og ombyggingen følges opp under huset.",
+                                  "status": "under-arbeid",
+                                  "ansvarlig": "Nav hjelpemiddelsentral, via ergoterapeuten i Lykke kommune",
+                                  "tjenesteId": "nav-tilskudd-ombygging",
+                                  "handling": {
+                                    "tittel": "Se ombyggingen",
+                                    "type": "aktor",
+                                    "mal": "urn:altinn:eiendom:identifier-no:lykkeveien-12"
                                   }
                                 }
                               ]
@@ -2606,6 +2750,35 @@
                               "mal": "urn:altinn:person:identifier-no:amir-rahimi"
                             }
                           ]
+                        },
+                        {
+                          "id": "lea-bolig",
+                          "fra": "urn:altinn:person:identifier-no:lea-rahimi",
+                          "til": "urn:altinn:eiendom:identifier-no:lykkeveien-12",
+                          "tittel": "Huset må tilpasses for Lea",
+                          "beskrivelse": "Ergoterapeuten har kartlagt at Lea trenger bad og soverom på bakkeplan og rampe til inngangen. Nav kan gi tilskudd til ombygging i stedet for rampe, og kommunen kan gi tilskudd til tilpasning. Arbeidet kan ikke starte før vedtakene er kommet.",
+                          "kilder": [
+                            {
+                              "virksomhet": "Lykke kommune",
+                              "system": "ergoterapitjenesten"
+                            },
+                            {
+                              "virksomhet": "Nav hjelpemiddelsentral"
+                            }
+                          ],
+                          "handlinger": [
+                            {
+                              "tittel": "Se ombyggingen",
+                              "type": "aktor",
+                              "mal": "urn:altinn:eiendom:identifier-no:lykkeveien-12",
+                              "primar": true
+                            },
+                            {
+                              "tittel": "Om tilskudd til ombygging",
+                              "type": "tjeneste",
+                              "mal": "nav-tilskudd-ombygging"
+                            }
+                          ]
                         }
                       ],
                       "involverte": [
@@ -2640,6 +2813,17 @@
                           "navn": "Siri Dahl",
                           "initialer": "SD",
                           "beskrivelse": "Pedagogisk leder, Lykke barnehage"
+                        },
+                        {
+                          "gruppe": "Teamet rundt Lea",
+                          "navn": "Hanne Vik",
+                          "initialer": "HV",
+                          "beskrivelse": "Ergoterapeut, Lykke kommune. Søker hjelpemidler og tilskudd til ombygging.",
+                          "handling": {
+                            "tittel": "Send melding",
+                            "type": "lenke",
+                            "mal": "#"
+                          }
                         },
                         {
                           "gruppe": "Foreldre",
@@ -2839,8 +3023,8 @@
                         "id": "parvin-dodsbo",
                         "fra": "urn:altinn:person:identifier-no:parvin-rahimi",
                         "til": "urn:altinn:organization:identifier-no:dodsbo-reza-rahimi",
-                        "tittel": "Moren din bor i boligen som er en del av dødsboet",
-                        "beskrivelse": "Parvin er arving og har signert for privat skifte gjennom deg. Som gjenlevende ektefelle kan hun kreve å overta boligen hun bor i. Det må avtales med Sara og Ali før skiftet.",
+                        "tittel": "Boligen moren din bor i, skal selges",
+                        "beskrivelse": "Parvin er arving og har signert for privat skifte gjennom deg. Hun kunne krevd å overta boligen hun bor i, men skal flytte til deg og Jonas. Boligen selges derfor i skiftet, og det må avtales med Sara og Ali.",
                         "kilder": [
                           {
                             "virksomhet": "Kartverket",
@@ -2877,6 +3061,93 @@
                             "primar": true
                           }
                         ]
+                      },
+                      {
+                        "id": "lea-bolig",
+                        "fra": "urn:altinn:person:identifier-no:lea-rahimi",
+                        "til": "urn:altinn:eiendom:identifier-no:lykkeveien-12",
+                        "tittel": "Huset må tilpasses for Lea",
+                        "beskrivelse": "Ergoterapeuten har kartlagt at Lea trenger bad og soverom på bakkeplan og rampe til inngangen. Nav kan gi tilskudd til ombygging i stedet for rampe, og kommunen kan gi tilskudd til tilpasning. Arbeidet kan ikke starte før vedtakene er kommet.",
+                        "kilder": [
+                          {
+                            "virksomhet": "Lykke kommune",
+                            "system": "ergoterapitjenesten"
+                          },
+                          {
+                            "virksomhet": "Nav hjelpemiddelsentral"
+                          }
+                        ],
+                        "handlinger": [
+                          {
+                            "tittel": "Se ombyggingen",
+                            "type": "aktor",
+                            "mal": "urn:altinn:eiendom:identifier-no:lykkeveien-12",
+                            "primar": true
+                          },
+                          {
+                            "tittel": "Om tilskudd til ombygging",
+                            "type": "tjeneste",
+                            "mal": "nav-tilskudd-ombygging"
+                          }
+                        ]
+                      },
+                      {
+                        "id": "parvin-bolig",
+                        "fra": "urn:altinn:person:identifier-no:parvin-rahimi",
+                        "til": "urn:altinn:eiendom:identifier-no:lykkeveien-12",
+                        "tittel": "Moren din skal flytte inn hos dere",
+                        "beskrivelse": "Parvin får en egen del på bakkeplan når huset er bygd om. Husbankens tilskudd til aldersvennlig oppgradering gjelder bare egen bolig, så hun kan ikke søke det. Når hun flytter, må hun melde flytting, og kommunen må vurdere hjemmetjenestene på nytt.",
+                        "kilder": [
+                          {
+                            "virksomhet": "Kartverket",
+                            "system": "grunnboken"
+                          },
+                          {
+                            "virksomhet": "Lykke kommune"
+                          }
+                        ],
+                        "handlinger": [
+                          {
+                            "tittel": "Se ombyggingen",
+                            "type": "aktor",
+                            "mal": "urn:altinn:eiendom:identifier-no:lykkeveien-12",
+                            "primar": true
+                          },
+                          {
+                            "tittel": "Gå til Parvins oversikt",
+                            "type": "aktor",
+                            "mal": "urn:altinn:person:identifier-no:parvin-rahimi"
+                          }
+                        ]
+                      },
+                      {
+                        "id": "dodsbo-bolig",
+                        "fra": "urn:altinn:organization:identifier-no:dodsbo-reza-rahimi",
+                        "til": "urn:altinn:eiendom:identifier-no:lykkeveien-12",
+                        "tittel": "Parvins bolig selges når hun flytter til dere",
+                        "beskrivelse": "Parvin overtar ikke boligen i Lykkeveien 3, og arvingene selger den når skifteattesten er klar. Vil Parvin bruke sin del av arven på ombyggingen, bør det avtales skriftlig med Sara og Ali.",
+                        "kilder": [
+                          {
+                            "virksomhet": "Kartverket",
+                            "system": "grunnboken"
+                          },
+                          {
+                            "virksomhet": "Lykke tingrett"
+                          }
+                        ],
+                        "handlinger": [
+                          {
+                            "tittel": "Se dødsboet",
+                            "type": "aktor",
+                            "mal": "urn:altinn:organization:identifier-no:dodsbo-reza-rahimi",
+                            "primar": true
+                          },
+                          {
+                            "tittel": "Se ombyggingen",
+                            "type": "aktor",
+                            "mal": "urn:altinn:eiendom:identifier-no:lykkeveien-12"
+                          }
+                        ]
                       }
                     ]
                   }
@@ -2899,6 +3170,9 @@
         "summary": "Frister, timer, møter og utbetalinger for alle aktørene den innloggede kan handle for",
         "description": "Hendelsene avledes av steg med `frist` eller `tidspunkt`, dialoger med frist som oversikten viser,\nog datofelt i `Opplysning.data` som domeneskjemaet har merket med `x-kalender`. Alt filtreres etter\nrollen, slik at kalenderen aldri viser noe oversikten ikke viser.\n\nMed `format=ics` eller `Accept: text/calendar` kommer svaret som en iCalendar-fil (RFC 5545).\n",
         "parameters": [
+          {
+            "$ref": "#/components/parameters/Klient"
+          },
           {
             "$ref": "#/components/parameters/Fra"
           },
@@ -2941,6 +3215,20 @@
                           "id": "amir-rahimi.barn-og-skole.utviklingssamtale.frist",
                           "type": "frist",
                           "start": "2026-12-01T23:59:00+01:00",
+                          "heldag": false
+                        },
+                        {
+                          "aktor": "urn:altinn:eiendom:identifier-no:lykkeveien-12",
+                          "aktorNavn": "Lykkeveien 12",
+                          "tittel": "Ergoterapeuten ser på tegningene for Parvin",
+                          "beskrivelse": "Ergoterapeuten og arkitekten går gjennom Parvins del av huset, så bad og inngang passer for henne også. Parvin og du kan være med.",
+                          "status": "under-arbeid",
+                          "kilde": {
+                            "virksomhet": "Lykke kommune, ergoterapeut"
+                          },
+                          "id": "lykkeveien-12.ombygging.ergoterapeut-parvin.tidspunkt",
+                          "type": "mote",
+                          "start": "2026-12-02T13:00:00+01:00",
                           "heldag": false
                         },
                         {
@@ -3099,6 +3387,25 @@
                           }
                         },
                         {
+                          "aktor": "urn:altinn:eiendom:identifier-no:lykkeveien-12",
+                          "aktorNavn": "Lykkeveien 12",
+                          "tittel": "Nabovarsel",
+                          "beskrivelse": "Arkitekten sendte nabovarsel til 7 naboer 23. november. Naboene har 2 uker på å komme med merknader. Ingen merknader så langt.",
+                          "status": "venter",
+                          "kilde": {
+                            "virksomhet": "Lyng Arkitekter AS, ansvarlig søker"
+                          },
+                          "handling": {
+                            "tittel": "Se kvitteringen",
+                            "type": "dialog",
+                            "mal": "01938a10-0000-7000-8000-00000000f001"
+                          },
+                          "id": "lykkeveien-12.ombygging.nabovarsel.frist",
+                          "type": "frist",
+                          "start": "2026-12-07T23:59:00+01:00",
+                          "heldag": false
+                        },
+                        {
                           "aktor": "urn:altinn:person:identifier-no:lea-rahimi",
                           "aktorNavn": "Lea Rahimi",
                           "id": "lea-rahimi.timeavtaler.0.2",
@@ -3196,6 +3503,45 @@
                           }
                         },
                         {
+                          "aktor": "urn:altinn:eiendom:identifier-no:lykkeveien-12",
+                          "aktorNavn": "Lykkeveien 12",
+                          "tittel": "Finansieringsplan og byggelån",
+                          "beskrivelse": "Banken setter opp en plan med tilskuddene fra kommunen og Nav og et byggelån, som gjøres om til vanlig lån når huset er ferdig.",
+                          "status": "under-arbeid",
+                          "kilde": {
+                            "virksomhet": "Lykke Sparebank"
+                          },
+                          "handling": {
+                            "tittel": "Åpne i banken",
+                            "type": "lenke",
+                            "mal": "flate:lykke-sparebank"
+                          },
+                          "id": "lykkeveien-12.ombygging.finansiering.tidspunkt",
+                          "type": "mote",
+                          "start": "2026-12-14T10:00:00+01:00",
+                          "heldag": false
+                        },
+                        {
+                          "aktor": "urn:altinn:eiendom:identifier-no:lykkeveien-12",
+                          "aktorNavn": "Lykkeveien 12",
+                          "tittel": "Tilskudd til tilpasning av bolig",
+                          "beskrivelse": "Kommunen gir behovsprøvd tilskudd til å tilpasse boligen. Pengene for 2027 fordeles i januar, så søk innen 15. desember.",
+                          "status": "krever-handling",
+                          "kilde": {
+                            "virksomhet": "Lykke kommune, tildelingskontoret"
+                          },
+                          "handling": {
+                            "tittel": "Søk om tilskudd",
+                            "type": "tjeneste",
+                            "mal": "tilskudd-tilpasning",
+                            "primar": true
+                          },
+                          "id": "lykkeveien-12.ombygging.tilskudd-tilpasning.frist",
+                          "type": "frist",
+                          "start": "2026-12-15",
+                          "heldag": true
+                        },
+                        {
                           "aktor": "urn:altinn:person:identifier-no:parvin-rahimi",
                           "aktorNavn": "Parvin Rahimi",
                           "id": "parvin-rahimi.alderspensjon.0",
@@ -3233,6 +3579,44 @@
                           "heldag": true
                         },
                         {
+                          "aktor": "urn:altinn:organization:identifier-no:lykke-bistro",
+                          "aktorNavn": "Lykke Bistro AS",
+                          "tittel": "A-melding for desember",
+                          "beskrivelse": "Lønnen for desember kjøres i Bokført. A-meldingen sendes med systembrukeren, og kvitteringen kommer i Altinn.",
+                          "status": "ikke-startet",
+                          "kilde": {
+                            "virksomhet": "Bokført (regnskapssystem)"
+                          },
+                          "handling": {
+                            "tittel": "Åpne i Bokført",
+                            "type": "lenke",
+                            "mal": "flate:bokfort"
+                          },
+                          "id": "lykke-bistro.starte-og-drive-bedrift.a-melding-desember.frist",
+                          "type": "frist",
+                          "start": "2027-01-05",
+                          "heldag": true
+                        },
+                        {
+                          "aktor": "urn:altinn:organization:identifier-no:lykke-bistro",
+                          "aktorNavn": "Lykke Bistro AS",
+                          "tittel": "Mva-melding for november og desember (6. termin)",
+                          "beskrivelse": "Bokført klargjør meldingen fra regnskapet og sender den med systembrukeren. Kvitteringen kommer i Altinn.",
+                          "status": "ikke-startet",
+                          "kilde": {
+                            "virksomhet": "Bokført (regnskapssystem)"
+                          },
+                          "handling": {
+                            "tittel": "Åpne i Bokført",
+                            "type": "lenke",
+                            "mal": "flate:bokfort"
+                          },
+                          "id": "lykke-bistro.starte-og-drive-bedrift.mva-melding-6-termin.frist",
+                          "type": "frist",
+                          "start": "2027-02-10",
+                          "heldag": true
+                        },
+                        {
                           "aktor": "urn:altinn:person:identifier-no:amir-rahimi",
                           "aktorNavn": "Amir Rahimi",
                           "tittel": "Velg fremmedspråk eller fordypning",
@@ -3251,6 +3635,26 @@
                           "type": "frist",
                           "start": "2027-03-01",
                           "heldag": true
+                        },
+                        {
+                          "aktor": "urn:altinn:eiendom:identifier-no:lykkeveien-12",
+                          "aktorNavn": "Lykkeveien 12",
+                          "id": "lykkeveien-12.byggesak.1",
+                          "type": "frist",
+                          "tittel": "Kommunens frist for å behandle byggesøknaden",
+                          "start": "2027-03-02",
+                          "heldag": true,
+                          "beskrivelse": "Regnet fra 2026-12-08, når søknaden er planlagt sendt.",
+                          "kilde": {
+                            "virksomhet": "Direktoratet for byggkvalitet",
+                            "system": "Fellestjenester BYGG",
+                            "hentet": "2026-11-26T07:00:00+01:00"
+                          },
+                          "handling": {
+                            "tittel": "Se nabovarselet",
+                            "type": "dialog",
+                            "mal": "01938a10-0000-7000-8000-00000000f001"
+                          }
                         },
                         {
                           "aktor": "urn:altinn:organization:identifier-no:dodsbo-reza-rahimi",
@@ -3290,6 +3694,26 @@
                           "type": "frist",
                           "start": "2027-05-02",
                           "heldag": true
+                        },
+                        {
+                          "aktor": "urn:altinn:person:identifier-no:parvin-rahimi",
+                          "aktorNavn": "Parvin Rahimi",
+                          "id": "parvin-rahimi.tt-kort.0",
+                          "type": "frist",
+                          "tittel": "Legeerklæringen til TT-søknaden blir for gammel",
+                          "start": "2027-05-12",
+                          "heldag": true,
+                          "beskrivelse": "Erklæringen kan ikke være eldre enn 6 måneder. Send søknaden før denne dagen.",
+                          "kilde": {
+                            "virksomhet": "Lykke fylkeskommune",
+                            "system": "TT-ordningen",
+                            "hentet": "2026-11-26T07:00:00+01:00"
+                          },
+                          "handling": {
+                            "tittel": "Fortsett søknaden",
+                            "type": "tjeneste",
+                            "mal": "tt-kort"
+                          }
                         },
                         {
                           "aktor": "urn:altinn:organization:identifier-no:lykke-bistro",
@@ -3405,6 +3829,9 @@
         "parameters": [
           {
             "$ref": "#/components/parameters/AktorId"
+          },
+          {
+            "$ref": "#/components/parameters/Klient"
           },
           {
             "$ref": "#/components/parameters/Fra"
@@ -3629,6 +4056,9 @@
         "parameters": [
           {
             "$ref": "#/components/parameters/AktorId"
+          },
+          {
+            "$ref": "#/components/parameters/Klient"
           },
           {
             "name": "tjenesteId",
@@ -4084,6 +4514,127 @@
         }
       }
     },
+    "/klienter": {
+      "get": {
+        "tags": [
+          "Samtykke"
+        ],
+        "operationId": "hentKlienter",
+        "summary": "Flatene som kan bruke API-et, med grunnlag og største omfang",
+        "responses": {
+          "200": {
+            "description": "Klienter",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Klient"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/samtykker": {
+      "get": {
+        "tags": [
+          "Samtykke"
+        ],
+        "operationId": "hentSamtykker",
+        "summary": "Samtykkene den innloggede har gitt, også de som er trukket eller har gått ut",
+        "description": "Min oversikt får alle samtykkene. En klient som sender X-Oversikt-Klient, får bare sine egne, så den kan vise hva den har fått lov til og når det utløper.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Klient"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Samtykker, nyeste først",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Samtykkevisning"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/IkkeInnlogget"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Samtykke"
+        ],
+        "operationId": "giSamtykke",
+        "summary": "Gir en privat klient samtykke for én aktør",
+        "description": "Bare Min oversikt kan gi samtykke, etter at den innloggede har sett hva klienten ber om. Omfanget kan\nikke være større enn klientens, og den innloggede må kunne handle for aktøren.\n",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Samtykkeforesporsel"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Samtykket er gitt",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Samtykke"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Ugyldig"
+          },
+          "403": {
+            "$ref": "#/components/responses/IngenTilgang"
+          }
+        }
+      }
+    },
+    "/samtykker/{samtykkeId}": {
+      "delete": {
+        "tags": [
+          "Samtykke"
+        ],
+        "operationId": "trekkSamtykke",
+        "summary": "Trekker et samtykke tilbake",
+        "description": "Samtykket slettes ikke, men får `trukket`, slik at historikken vises.",
+        "parameters": [
+          {
+            "name": "samtykkeId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Trukket"
+          },
+          "404": {
+            "$ref": "#/components/responses/IkkeFunnet"
+          }
+        }
+      }
+    },
     "/domener": {
       "get": {
         "tags": [
@@ -4106,6 +4657,24 @@
                   "alle": {
                     "summary": "Alle domenetyper",
                     "value": [
+                      {
+                        "id": "bolig.eiendom",
+                        "domene": "bolig",
+                        "tittel": "Eiendom",
+                        "skjema": "#/components/schemas/bolig.eiendom"
+                      },
+                      {
+                        "id": "bolig.byggesak",
+                        "domene": "bolig",
+                        "tittel": "Byggesak",
+                        "skjema": "#/components/schemas/bolig.byggesak"
+                      },
+                      {
+                        "id": "bolig.stotte",
+                        "domene": "bolig",
+                        "tittel": "Støtte til ombygging",
+                        "skjema": "#/components/schemas/bolig.stotte"
+                      },
                       {
                         "id": "dodsbo.bankkontoer",
                         "domene": "dodsbo",
@@ -4239,6 +4808,12 @@
                         "skjema": "#/components/schemas/skole.skoleplass"
                       },
                       {
+                        "id": "transport.tt-kort",
+                        "domene": "transport",
+                        "tittel": "TT-kort",
+                        "skjema": "#/components/schemas/transport.tt-kort"
+                      },
+                      {
                         "id": "virksomhet.roller",
                         "domene": "virksomhet",
                         "tittel": "Roller",
@@ -4280,8 +4855,8 @@
       },
       "AktorId": {
         "type": "string",
-        "description": "Party-URN som i Altinn/Dialogporten, f.eks. urn:altinn:person:identifier-no:12345678901 eller urn:altinn:organization:identifier-no:999999999.",
-        "pattern": "^urn:altinn:(person|organization):"
+        "description": "Party-URN som i Altinn/Dialogporten, f.eks. urn:altinn:person:identifier-no:12345678901 eller urn:altinn:organization:identifier-no:999999999. Eiendommer har urn:altinn:eiendom:…",
+        "pattern": "^urn:altinn:(person|organization|eiendom):"
       },
       "Rolle": {
         "type": "string",
@@ -4293,7 +4868,8 @@
           "styreleder",
           "regnskapsforer",
           "arving",
-          "fullmektig"
+          "fullmektig",
+          "eier"
         ]
       },
       "Kilde": {
@@ -4356,7 +4932,8 @@
             "enum": [
               "person",
               "organisasjon",
-              "dodsbo"
+              "dodsbo",
+              "eiendom"
             ]
           },
           "navn": {
@@ -5221,6 +5798,267 @@
         },
         "additionalProperties": false
       },
+      "Omfang": {
+        "type": "object",
+        "description": "Hva en klient får se. Livssituasjoner er Livssituasjon.type. Domener er hele domener («helse») eller enkelttyper («helse.timeavtaler»). Ansvarlige avgrenser stegene til dem der Steg.ansvarlig inneholder et av navnene, slik at en etat ser sine egne steg. Kalenderen avledes av det samme utvalget.",
+        "properties": {
+          "livssituasjoner": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "domener": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "ansvarlige": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "kalender": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Klient": {
+        "type": "object",
+        "description": "En flate som bruker Oversikt-API-et. Offentlige klienter har hjemmel innenfor omfanget sitt. Private klienter får bare det innbyggeren har samtykket til.",
+        "required": [
+          "id",
+          "navn",
+          "type",
+          "grunnlag",
+          "virksomhet",
+          "beskrivelse",
+          "omfang"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "navn": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "offentlig",
+              "privat"
+            ]
+          },
+          "grunnlag": {
+            "type": "string",
+            "enum": [
+              "hjemmel",
+              "samtykke"
+            ]
+          },
+          "virksomhet": {
+            "$ref": "#/components/schemas/Kilde"
+          },
+          "beskrivelse": {
+            "type": "string"
+          },
+          "hjemmel": {
+            "type": "string",
+            "description": "For grunnlag hjemmel: hva hjemmelen er."
+          },
+          "omfang": {
+            "$ref": "#/components/schemas/Omfang",
+            "description": "Det meste klienten kan få: hele hjemmelen, eller det den kan be om samtykke til."
+          },
+          "deler": {
+            "type": "object",
+            "description": "Klienten deler private hendelser som Min oversikt kan vise for brukeren (samtykke med retning inn).",
+            "required": [
+              "hendelser"
+            ],
+            "properties": {
+              "hendelser": {
+                "type": "string",
+                "description": "Endepunktet som gir Kalenderhendelse[] med privat satt."
+              }
+            },
+            "additionalProperties": false
+          },
+          "eksempler": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Virkelige tjenester av samme slag. Bare til forklaring i demoen."
+          }
+        },
+        "additionalProperties": false
+      },
+      "Samtykke": {
+        "type": "object",
+        "description": "Et samtykke den innloggede har gitt. Retning ut: klienten henter fra Oversikt-API-et. Retning inn: Min oversikt henter private hendelser fra klienten og viser dem bare for den innloggede.",
+        "required": [
+          "id",
+          "klient",
+          "retning",
+          "gittAv",
+          "aktor",
+          "omfang",
+          "formal",
+          "gitt"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "klient": {
+            "type": "string"
+          },
+          "retning": {
+            "type": "string",
+            "enum": [
+              "ut",
+              "inn"
+            ]
+          },
+          "gittAv": {
+            "$ref": "#/components/schemas/AktorId"
+          },
+          "aktor": {
+            "$ref": "#/components/schemas/AktorId"
+          },
+          "omfang": {
+            "$ref": "#/components/schemas/Omfang"
+          },
+          "formal": {
+            "type": "string"
+          },
+          "gitt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "utloper": {
+            "type": "string",
+            "format": "date"
+          },
+          "trukket": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Samtykkevisning": {
+        "type": "object",
+        "description": "Et samtykke med klienten, aktørnavnet og status, slik GET /samtykker gir det.",
+        "required": [
+          "id",
+          "klient",
+          "retning",
+          "gittAv",
+          "aktor",
+          "omfang",
+          "formal",
+          "gitt",
+          "klientinfo",
+          "aktorNavn",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "klient": {
+            "type": "string"
+          },
+          "retning": {
+            "type": "string",
+            "enum": [
+              "ut",
+              "inn"
+            ]
+          },
+          "gittAv": {
+            "$ref": "#/components/schemas/AktorId"
+          },
+          "aktor": {
+            "$ref": "#/components/schemas/AktorId"
+          },
+          "omfang": {
+            "$ref": "#/components/schemas/Omfang"
+          },
+          "formal": {
+            "type": "string"
+          },
+          "gitt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "utloper": {
+            "type": "string",
+            "format": "date"
+          },
+          "trukket": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "klientinfo": {
+            "$ref": "#/components/schemas/Klient"
+          },
+          "aktorNavn": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "aktiv",
+              "trukket",
+              "utlopt"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "Samtykkeforesporsel": {
+        "type": "object",
+        "description": "Body i POST /samtykker.",
+        "required": [
+          "klient",
+          "aktor",
+          "omfang",
+          "formal"
+        ],
+        "properties": {
+          "klient": {
+            "type": "string"
+          },
+          "retning": {
+            "type": "string",
+            "enum": [
+              "ut",
+              "inn"
+            ]
+          },
+          "aktor": {
+            "$ref": "#/components/schemas/AktorId"
+          },
+          "omfang": {
+            "$ref": "#/components/schemas/Omfang"
+          },
+          "formal": {
+            "type": "string"
+          },
+          "utloper": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "additionalProperties": false
+      },
       "Kalenderhendelse": {
         "type": "object",
         "description": "En frist, time, et møte eller en utbetaling, avledet av steg, dialoger og opplysninger. Filtrert etter rollen som resten av oversikten.",
@@ -5284,6 +6122,23 @@
           },
           "synligFor": {
             "$ref": "#/components/schemas/SynligFor"
+          },
+          "privat": {
+            "type": "object",
+            "description": "Satt når hendelsen kommer fra en privat kilde den innloggede har koblet til. Vises bare for den innloggede og deles aldri med etater.",
+            "required": [
+              "klient"
+            ],
+            "properties": {
+              "klient": {
+                "type": "string"
+              },
+              "gjelder": {
+                "type": "string",
+                "description": "Hvem i familien hendelsen gjelder, som tekst."
+              }
+            },
+            "additionalProperties": false
           }
         },
         "if": {
@@ -5343,8 +6198,269 @@
         "properties": {
           "melding": {
             "type": "string"
+          },
+          "kode": {
+            "type": "string",
+            "enum": [
+              "mangler-samtykke",
+              "utenfor-omfang",
+              "ukjent-klient"
+            ],
+            "description": "Satt når en klient blir avvist. Ved mangler-samtykke kan klienten sende brukeren til samtykkesiden."
           }
         }
+      },
+      "bolig.eiendom": {
+        "title": "Eiendom",
+        "description": "Eiendommen slik den står i matrikkelen og grunnboken. Brukes i Opplysning.data når domene er «bolig.eiendom».",
+        "type": "object",
+        "required": [
+          "kommune",
+          "gardsnummer",
+          "bruksnummer",
+          "hjemmelshavere"
+        ],
+        "properties": {
+          "adresse": {
+            "type": "string"
+          },
+          "kommune": {
+            "type": "string"
+          },
+          "gardsnummer": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "bruksnummer": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "bygningstype": {
+            "type": "string",
+            "enum": [
+              "enebolig",
+              "tomannsbolig",
+              "rekkehus",
+              "leilighet",
+              "fritidsbolig"
+            ]
+          },
+          "byggear": {
+            "type": "integer",
+            "minimum": 1600
+          },
+          "bruksareal": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Bruksareal (BRA) i m²."
+          },
+          "tomteareal": {
+            "type": "number",
+            "minimum": 0,
+            "description": "I m²."
+          },
+          "hjemmelshavere": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "navn",
+                "andel"
+              ],
+              "properties": {
+                "navn": {
+                  "type": "string"
+                },
+                "aktorId": {
+                  "type": "string"
+                },
+                "andel": {
+                  "type": "string",
+                  "pattern": "^[0-9]+/[0-9]+$",
+                  "description": "F.eks. «1/2»."
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "heftelser": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "bolig.byggesak": {
+        "title": "Byggesak",
+        "description": "Nabovarsel og byggesøknad, som sendes fra ansvarlig søker gjennom Fellestjenester BYGG. Kommunen har 12 uker på en søknad om rammetillatelse, og 3 uker på igangsettingstillatelse og ferdigattest (plan- og bygningsloven § 21-7). Brukes i Opplysning.data når domene er «bolig.byggesak».",
+        "x-kalender": [
+          {
+            "start": "nabovarselfrist",
+            "type": "frist",
+            "tittel": "Fristen for merknader fra naboene går ut"
+          },
+          {
+            "start": "saksbehandlingsfrist",
+            "type": "frist",
+            "tittel": "Kommunens frist for å behandle byggesøknaden",
+            "beskrivelse": "Regnet fra {planlagtInnsendt}, når søknaden er planlagt sendt."
+          }
+        ],
+        "type": "object",
+        "required": [
+          "status",
+          "soknadstype",
+          "ansvarligSoker"
+        ],
+        "properties": {
+          "saksnummer": {
+            "type": "string",
+            "description": "Kommunens saksnummer. Kommer når søknaden er mottatt."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "prosjektering",
+              "nabovarsel-sendt",
+              "soknad-sendt",
+              "til-behandling",
+              "rammetillatelse",
+              "igangsettingstillatelse",
+              "ferdigattest"
+            ]
+          },
+          "soknadstype": {
+            "type": "string",
+            "enum": [
+              "ett-trinn",
+              "rammetillatelse",
+              "uten-ansvarsrett"
+            ]
+          },
+          "tiltak": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "F.eks. «tilbygg»."
+          },
+          "ansvarligSoker": {
+            "type": "string",
+            "description": "Foretaket med ansvarsrett som søker (§ 20-3)."
+          },
+          "nabovarselSendt": {
+            "type": "string",
+            "format": "date"
+          },
+          "nabovarselfrist": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Naboene har minst 2 uker på å komme med merknader (§ 21-3)."
+          },
+          "antallNaboer": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "merknader": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "planlagtInnsendt": {
+            "type": "string",
+            "format": "date"
+          },
+          "saksbehandlingsfrist": {
+            "type": "string",
+            "format": "date",
+            "description": "Settes på nytt når kommunen har bekreftet at søknaden er komplett."
+          }
+        },
+        "additionalProperties": false
+      },
+      "bolig.stotte": {
+        "title": "Støtte til ombygging",
+        "description": "Støtteordningene som kan inngå i finansieringsplanen, med status. De fleste krever at man søker før arbeidet starter. Brukes i Opplysning.data når domene er «bolig.stotte».",
+        "x-kalender": [
+          {
+            "liste": "ordninger",
+            "start": "soknadsfrist",
+            "type": "frist",
+            "tittel": "Søknadsfrist: {tittel}"
+          }
+        ],
+        "type": "object",
+        "required": [
+          "ordninger"
+        ],
+        "properties": {
+          "ordninger": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "ordning",
+                "tittel",
+                "giver",
+                "status"
+              ],
+              "properties": {
+                "ordning": {
+                  "type": "string",
+                  "enum": [
+                    "kommune-utredning-prosjektering",
+                    "kommune-tilpasning",
+                    "kommune-startlan",
+                    "nav-tilskudd-ombygging",
+                    "enova",
+                    "husbanken-aldersvennlig"
+                  ]
+                },
+                "tittel": {
+                  "type": "string"
+                },
+                "giver": {
+                  "type": "string"
+                },
+                "gjelder": {
+                  "type": "string",
+                  "description": "Hvem støtten er for, f.eks. «Lea»."
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ikke-sokt",
+                    "under-arbeid",
+                    "sokt",
+                    "innvilget",
+                    "avslatt",
+                    "ikke-aktuelt"
+                  ]
+                },
+                "belop": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "Innvilget beløp i kroner."
+                },
+                "soknadsfrist": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "vedtak": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "ikkeStartFor": {
+                  "type": "boolean",
+                  "description": "Sann når arbeidet ikke kan starte før vedtaket er kommet."
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
       },
       "dodsbo.bankkontoer": {
         "title": "Bankkontoer",
@@ -6247,6 +7363,73 @@
         "additionalProperties": false,
         "description": "Skoleplass Brukes i Opplysning.data når domene er «skole.skoleplass»."
       },
+      "transport.tt-kort": {
+        "title": "TT-kort",
+        "description": "Søknad om og rett til tilrettelagt transport (TT). Fylkeskommunen bestemmer reglene. Søknaden sendes til bostedskommunen, som sender den videre. Legeerklæringen kan ikke være eldre enn 6 måneder. Brukes i Opplysning.data når domene er «transport.tt-kort».",
+        "x-kalender": [
+          {
+            "start": "legeerklaeringGyldigTil",
+            "type": "frist",
+            "tittel": "Legeerklæringen til TT-søknaden blir for gammel",
+            "beskrivelse": "Erklæringen kan ikke være eldre enn 6 måneder. Send søknaden før denne dagen."
+          }
+        ],
+        "type": "object",
+        "required": [
+          "status",
+          "fylkeskommune"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ikke-sokt",
+              "utkast",
+              "sendt-kommunen",
+              "til-behandling",
+              "innvilget",
+              "avslatt"
+            ]
+          },
+          "kommune": {
+            "type": "string",
+            "description": "Bostedskommunen som tar imot søknaden."
+          },
+          "fylkeskommune": {
+            "type": "string",
+            "description": "Fylkeskommunen som avgjør søknaden."
+          },
+          "legeerklaeringUtstedt": {
+            "type": "string",
+            "format": "date"
+          },
+          "legeerklaeringUtstedtAv": {
+            "type": "string"
+          },
+          "legeerklaeringGyldigTil": {
+            "type": "string",
+            "format": "date",
+            "description": "6 måneder etter at erklæringen ble skrevet."
+          },
+          "sone": {
+            "type": "string"
+          },
+          "arligBelop": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Kroner i året, etter sone."
+          },
+          "egenandelPerTur": {
+            "type": "number",
+            "minimum": 0
+          },
+          "gyldigTil": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "additionalProperties": false
+      },
       "virksomhet.roller": {
         "title": "Roller",
         "type": "object",
@@ -6400,6 +7583,14 @@
       }
     },
     "parameters": {
+      "Klient": {
+        "name": "X-Oversikt-Klient",
+        "in": "header",
+        "description": "Klienten som spør (mockens stedfortreder for `client_id` i tilgangstokenet). Utelates av Min oversikt.\nGjelder alle lesende endepunkter for aktører, oversikt, tjenestevurderinger og kalender.\n",
+        "schema": {
+          "type": "string"
+        }
+      },
       "AktorId": {
         "name": "aktorId",
         "in": "path",
@@ -6444,6 +7635,26 @@
     "responses": {
       "IkkeInnlogget": {
         "description": "Ikke innlogget",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Feil"
+            }
+          }
+        }
+      },
+      "Ugyldig": {
+        "description": "Ugyldig forespørsel",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Feil"
+            }
+          }
+        }
+      },
+      "IngenTilgang": {
+        "description": "Ingen tilgang, eller klienten mangler samtykke",
         "content": {
           "application/json": {
             "schema": {

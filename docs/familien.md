@@ -1,12 +1,12 @@
 # Familien Rahimi Berg
 
 Demoen er bygd rundt én familie. Alle personer, virksomheter og opplysninger er oppdiktet, men situasjonene, reglene
-og tjenestene er virkelige. Familien er valgt fordi én person, Nora, står i fem livssituasjoner på én gang, og de
+og tjenestene er virkelige. Familien er valgt fordi én person, Nora, står i seks livssituasjoner på én gang, og de
 påvirker hverandre. Det er da en samlet oversikt gjør mest nytte.
 
 Se også [arkitekturen](arkitektur.md) og [API-guiden](guide.md).
 
-![Aktørene i demoen: Nora, Jonas, Amir, Lea, Parvin, Reza og Lykke Bistro AS](personas/familien.svg)
+![Aktørene i demoen: Nora, Jonas, Amir, Lea, Parvin, Reza, Lykke Bistro AS og Lykkeveien 12](personas/familien.svg)
 
 ```mermaid
 flowchart TB
@@ -20,6 +20,7 @@ flowchart TB
   Lea["Lea, 5<br/>alvorlig syk"]
   Bistro["Lykke Bistro AS"]
   Dodsbo["Dødsboet etter Reza"]
+  Bolig["Lykkeveien 12<br/>bygges om"]
 
   Reza --- Parvin
   Reza -.-> Dodsbo
@@ -29,6 +30,10 @@ flowchart TB
   Nora & Jonas --> Bistro
   Dodsbo -. "eier 20 % av aksjene" .-> Bistro
   Nora -. "fullmakt" .-> Parvin
+  Nora & Jonas -- "eier" --> Bolig
+  Lea -. "tilpasning" .-> Bolig
+  Parvin -. "flytter inn" .-> Bolig
+  Dodsbo -. "Parvins bolig selges" .-> Bolig
 ```
 
 ## Hvem Nora handler for
@@ -41,6 +46,7 @@ flowchart TB
 | Lykke Bistro AS | `daglig-leder` | Enhetsregisteret | Starte og drive bedrift |
 | Parvin, 78 | `fullmektig` | Fullmakt i Altinn og på Helsenorge | Hjelp i hverdagen og Etter dødsfall |
 | Dødsboet etter Reza | `arving` | Formuesfullmakt fra tingretten | Dødsfall og arv |
+| Lykkeveien 12 | `eier` | Hjemmelshaver sammen med Jonas (Kartverket, grunnboken) | Bygge om huset |
 
 Rollene kommer fra registre som finnes i dag. Oversikten finner ikke på tilganger selv, den viser bare det rollen
 gir rett til å se.
@@ -53,8 +59,11 @@ gir rett til å se.
 | Reza → Lykke Bistro | Reza var stedfortreder for skjenkebevillingen. Bevillingen mangler nå stedfortreder. |
 | Dødsboet → Lykke Bistro | Dødsboet eier 20 % av aksjene, som må skiftes og meldes. |
 | Lea → Amir | Amir er søsken til et alvorlig sykt barn og har mistet bestefaren. Skolen kan følge ham opp hvis Nora sier ja. |
-| Parvin → Dødsboet | Parvin bor i boligen som er en del av dødsboet og kan kreve å overta den. |
+| Parvin → Dødsboet | Parvin bor i boligen som er en del av dødsboet. Hun kunne krevd å overta den, men flytter til Nora, så den selges. |
 | Parvin → Nora | Nora er pårørende for to. Kommunen kan vurdere pårørendestøtte samlet. |
+| Lea → Lykkeveien 12 | Lea trenger bad og soverom på bakkeplan og rampe. Nav og kommunen kan gi tilskudd, men bare hvis arbeidet ikke er startet. |
+| Parvin → Lykkeveien 12 | Parvin får en egen del av huset. Husbankens tilskudd gjelder bare egen bolig, så hun kan ikke søke det. |
+| Dødsboet → Lykkeveien 12 | Parvins bolig i dødsboet selges fordi hun flytter til Nora. |
 
 Hver av disse ville i dag vært en egen sak hos en egen etat. Ingen av etatene ser hele bildet, så det er Nora
 som må oppdage dem.
@@ -67,7 +76,7 @@ som må oppdage dem.
 
 **Situasjon.** Nora er 44 år, gift med Jonas og mor til Amir og Lea. Hun driver Lykke Bistro AS sammen med Jonas og
 er ansatt der. I oktober døde faren hennes, og i høst ble Lea alvorlig syk. Moren hennes, Parvin, klarer seg dårligere
-alene og har gitt Nora fullmakt.
+alene og har gitt Nora fullmakt. Nå skal Parvin flytte inn hos Nora og Jonas, og huset deres må bygges om.
 
 **Hva som er vanskelig i dag.**
 
@@ -180,6 +189,11 @@ fortsatt den som bestemmer.
 **Det oversikten ikke gjør.** Den tar ikke beslutninger for Parvin. Nora ser det fullmakten gir rett til, og alt
 Parvin kan se selv, kan hun fortsatt se selv.
 
+**Hun flytter til Nora.** Parvin skal ikke bo alene i huset etter Reza. Hun flytter inn hos Nora og Jonas når
+huset er bygd om, og overtar derfor ikke boligen i dødsboet. Oversikten viser det som følger av flyttingen:
+flyttemelding til Folkeregisteret, at hjemmetjenestene må vurderes på nytt, og TT-kortet som egen livssituasjon,
+med legeerklæringen fra fastlegen, søknaden som går gjennom kommunen til fylkeskommunen, og vedtaket.
+
 [Se Parvins oversikt i demoen](https://finnuro.github.io/arbeidsflate/oversikt/aktor/urn%3Aaltinn%3Aperson%3Aidentifier-no%3Aparvin-rahimi?mock=true&playwrightId=rahimi-berg)
 
 ## Reza Rahimi og dødsboet
@@ -201,7 +215,7 @@ avtaler som må sies opp, og hva som må meldes hvor. Mye av dette vet det offen
 - Konti, gjeld, eiendom, kjøretøy, pensjon og forsikring, skatt, aksjer og testament, hver med kilde.
 - Faste trekk på kontoene som kan sies opp.
 - Arvingene med signeringsstatus: «3 av 4 har signert».
-- At boligen er der Parvin bor, og at aksjene i restauranten må skiftes.
+- At boligen er der Parvin bor, at den skal selges fordi hun flytter til Nora, og at aksjene i restauranten må skiftes.
 - At opplysningene slettes 12 måneder etter dødsfallet, slik Digitalt dødsbo gjør.
 
 [Se dødsboet i demoen](https://finnuro.github.io/arbeidsflate/oversikt/aktor/urn%3Aaltinn%3Aorganization%3Aidentifier-no%3Adodsbo-reza-rahimi?mock=true&playwrightId=rahimi-berg)
@@ -222,8 +236,33 @@ omsetningsoppgave for alkohol), og nå kommer endringer som følger av det som s
 - At skjenkebevillingen mangler stedfortreder etter Rezas død, og hvordan det meldes.
 - At aksjeeierne må meldes på nytt når dødsboet er skiftet.
 - Hvem som ser oversikten, og hva regnskapsføreren ser.
+- At regnskapssystemet Bokført sender a-melding og mva-melding med en systembruker, og at kvitteringen kommer i Altinn.
+- Banken og regnskapssystemet som involverte, med lenke til dem.
 
 [Se restauranten i demoen](https://finnuro.github.io/arbeidsflate/oversikt/aktor/urn%3Aaltinn%3Aorganization%3Aidentifier-no%3Alykke-bistro?mock=true&playwrightId=rahimi-berg)
+
+## Lykkeveien 12, huset som bygges om
+
+![Personakort: Lykkeveien 12, huset som bygges om](personas/lykkeveien-12.svg)
+
+**Situasjon.** Nora og Jonas eier en enebolig fra 1978 i Lykkeveien 12 (gnr. 45 bnr. 112 i Lykke kommune). Huset må
+bygges om både for Lea, som trenger bad og soverom på bakkeplan og rampe til inngangen, og for Parvin, som får en egen
+del på bakkeplan. Nora ser huset fordi hun er eier i grunnboken, med rollen `eier`. Amir og Lea har ingen tilgang.
+
+**Hva som er vanskelig i dag.** En ombygging for et sykt barn og en eldre forelder berører kommunen (ergoterapeut,
+byggesak, tilskudd til utredning og tilpasning), Nav hjelpemiddelsentral, Enova, Husbanken, arkitekten og banken.
+Mange av ordningene krever at man søker før arbeidet starter, og det er lett å starte for tidlig og miste støtten.
+
+**Hva oversikten gir.**
+
+- Livssituasjonen «Bygge om huset» med fasene Planlegge, Søke om tillatelse og støtte, Bygge og Ferdig.
+- Nabovarselet med merknadsfristen 7. desember, og byggesøknaden med kommunens saksbehandlingsfrist.
+- Støtteordningene på ett kort: hva som er innvilget, hva som må søkes, og hvorfor Husbankens tilskudd ikke gjelder
+  Parvin, som ikke eier huset.
+- Banken som et privat steg i samme løp, med finansieringsplan og byggelån, og lenke til bankens egen flate.
+- Ergoterapeuten, arkitekten, byggesaksavdelingen, Nav og banken som involverte.
+
+[Se huset i demoen](https://finnuro.github.io/arbeidsflate/oversikt/aktor/urn%3Aaltinn%3Aeiendom%3Aidentifier-no%3Alykkeveien-12?mock=true&playwrightId=rahimi-berg)
 
 ## Sara og Ali Rahimi
 

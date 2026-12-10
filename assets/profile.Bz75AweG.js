@@ -1,1 +1,0 @@
-import{i as e,t}from"./arbeidsflateData.DygFPNvM.js";var n=e(t(`rahimi-berg`));export{n as profile};

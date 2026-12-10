@@ -213,6 +213,68 @@ flowchart LR
 `pnpm --filter oversikt-api validate` sjekker at kontrakten, dataene, domenetypene, kryssreferansene og alle
 API-svarene stemmer. Redigeringsappen og API-referansen finner nye domener selv.
 
+## Andre arbeidsflater og samtykke
+
+Min oversikt er én flate av mange. Familien møter det offentlige på Helsenorge, hos Nav og i kommunen, og bruker
+private tjenester som banken, regnskapsprogrammet og en familiekalender. Alle kan hente fra det samme API-et, men
+hver av dem ser bare sitt utsnitt. Under [/flater](https://finnuro.github.io/arbeidsflate/flater) ligger åtte små demoapper som viser hvordan.
+
+| Flate | Type | Grunnlag | Ser |
+|---|---|---|---|
+| Helseportalen | Offentlig | Hjemmel | Timer, behandlingsforløp og helseopplysninger |
+| Nav | Offentlig | Hjemmel | Egne saker, ytelser og pensjon |
+| Lykke kommune | Offentlig | Hjemmel | Kommunale vedtak, skole, TT-kort og bolig |
+| Familietavla | Privat | Samtykke | Datoer fra det offentlige, og deler private avtaler tilbake |
+| Lykke Sparebank | Privat | Samtykke | Bedriften og ombyggingen av huset |
+| Bokført | Privat | Samtykke | Frister og oppgaver for bedriften |
+| Følgesvenn | Privat | Samtykke | Det Lea har rett til som alvorlig sykt barn |
+| Etterpå | Privat | Samtykke | Dødsboet og oppgjøret |
+
+### Offentlige flater: hjemmel og omfang
+
+En offentlig flate er registrert som klient med en hjemmel og et fast **omfang**: hvilke livssituasjoner,
+opplysningsdomener og ansvarlige den får se. Nav får stegene der Nav er ansvarlig og opplysningene om ytelser og
+pensjon, men ikke skolen eller timene på sykehuset. Klienten sender `X-Oversikt-Klient` (i virkeligheten `client_id`
+i tokenet), og API-et avgrenser svaret før det sendes. Sammenhengene mellom livssituasjonene deles aldri med
+klienter, fordi de sier mer om familien enn hver kilde gjør alene.
+
+### Private flater: samtykke gitt i Min oversikt
+
+En privat flate får ingenting før brukeren har samtykket. Uten samtykke svarer API-et 403 med koden
+`mangler-samtykke`, og flaten sender brukeren til Min oversikt. Der står hva som deles, hvorfor, hvor lenge og på
+vegne av hvem, og samtykket gis eller trekkes tilbake der, aldri i den private flaten selv. Et samtykke kan aldri gi
+mer enn brukeren selv har tilgang til, og det utløper av seg selv. Under «Deling og samtykke» ser brukeren alle
+flatene som har tilgang, med hjemmel eller samtykke, og historikken.
+
+### Den andre veien: private data inn i Min oversikt
+
+Samtykke kan også gå inn. Familietavla og banken deler private avtaler (fotballtrening, bankmøte, jobbreise) til
+Min oversikt, som viser dem i kalenderen merket «Privat · bare du ser dette». De blir aldri en del av kildedataene,
+og ingen etat ser dem. Slik kan familien ha én kalender for logistikken uten at det offentlige får vite mer.
+
+### Ikke enveis, men asymmetrisk
+
+Private kan hente og vise offentlige data, men bare med samtykke og innenfor et avgrenset omfang. Det offentlige
+henter også data fra private, men med hjemmel: arbeidsgivere sender a-meldingen, banker sender
+tredjepartsopplysninger til skattemeldingen. Det offentlige skal ikke bruke samtykke for å hente mer enn loven gir
+rett til. Det som deles fra private til Min oversikt, deles med brukeren, ikke med etatene.
+
+Prinsippene og kildene er samlet i [kildegrunnlaget for samhandling](kilder-samhandling.md):
+
+1. Private henter data om innbyggeren bare med samtykke som er avgrenset til formål, opplysninger og tid, og som
+   gis og trekkes tilbake i en offentlig flate.
+2. Det offentlige henter data fra private med hjemmel, ikke med samtykke.
+3. Innbyggeren ser alltid hvem som har tilgang til hva, og kan trekke det tilbake.
+4. Private flater henter det de trenger og kopierer ikke mer enn nødvendig.
+5. Vedtak, frister og kvitteringer eies av kilden. Private flater viser og hjelper, men kilden har siste ord.
+
+### Slik henger det sammen med eksisterende løsninger
+
+Samtykket i demoen er en forenkling. I virkeligheten bør det bygge på samtykkeløsningen i Altinn (som brukes for
+lånesøknader i dag), Maskinporten for klientene og tokens avgrenset med `authorization_details`. Omfanget bør
+beskrives med de samme livssituasjonene og domenene som tjenestekatalogen bruker, så en privat aktør kan be om
+akkurat det den trenger.
+
 ## Personvern og tilgang
 
 - **Hjemmel først.** Hver tilgang har en hjemmel med kilde. Oversikten viser ikke noe rollen ikke gir rett til.
@@ -236,6 +298,8 @@ API-svarene stemmer. Redigeringsappen og API-referansen finner nye domener selv.
 | Dialoger | Mockede dialoger i Arbeidsflate | Dialogporten |
 | Tjenestevurdering | Skrevet for hånd | Fagsystemet eller regler som kode |
 | Sammenhenger | Skrevet for hånd | Utledet av relasjoner i registrene |
+| Klienter og samtykke | `klienter.json`, `samtykker.json` og nettleserens lager | Maskinporten, Altinn samtykke og tokens med `authorization_details` |
+| Andre flater | Demoapper under `/flater` | Helsenorge, nav.no, kommunens flater og private tjenester |
 
 ## Hull som må tettes
 

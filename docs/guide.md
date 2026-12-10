@@ -189,7 +189,8 @@ at feltene finnes og er datoer.
 
 Merket i dag: `helse.timeavtaler`, `helse.individuell-plan` (neste møte), `helse.ytelser` (klagefrist),
 `skole.helsesamtale`, `dodsbo.gjeld` (proklamafrist), `virksomhet.bevillinger` (gyldig til) og
-`pensjon.alderspensjon` (neste utbetaling).
+`pensjon.alderspensjon` (neste utbetaling), `bolig.byggesak` (merknadsfrist for nabovarsel og kommunens
+saksbehandlingsfrist), `bolig.stotte` (søknadsfrister) og `transport.tt-kort` (når legeerklæringen blir for gammel).
 
 **Synlighet:** kalenderen filtreres etter rollen akkurat som oversikten. Nora ser ikke Amirs samtale med
 helsesykepleier, Amir ser den. Hendelsen beholder `synligFor`.
@@ -207,6 +208,8 @@ iCalendar-fil (RFC 5545) som kan legges inn i en vanlig kalender, med varsel dag
 | `dodsbo` | `bankkontoer`, `gjeld`, `eiendom`, `kjoretoy`, `pensjon-forsikring`, `skatt`, `aksjer`, `testament` |
 | `helse` | `timeavtaler`, `legeerklaering`, `ytelser`, `kommunale-vedtak`, `individuell-plan`, `legemidler`, `pasientreiser` |
 | `pensjon` | `alderspensjon` |
+| `bolig` | `eiendom`, `byggesak`, `stotte` |
+| `transport` | `tt-kort` |
 
 Domenet `helse` ble lagt til for livssituasjonen «Alvorlig sykt barn» uten endringer i dashbordet. To små ting ble
 lagt til i kjernen samtidig: statusen `avslatt`, fordi et avslag i Dialogporten bare er en avsluttet dialog, og
