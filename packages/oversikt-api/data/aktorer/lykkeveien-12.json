@@ -1,0 +1,679 @@
+{
+  "aktor": {
+    "id": "urn:altinn:eiendom:identifier-no:lykkeveien-12",
+    "type": "eiendom",
+    "navn": "Lykkeveien 12",
+    "initialer": "L12",
+    "beskrivelse": "Gnr. 45 bnr. 112 i Lykke kommune · Huset ditt og Jonas' · Bygges om for Lea og Parvin"
+  },
+  "livssituasjoner": [
+    {
+      "id": "ombygging",
+      "type": "bygge-om-bolig",
+      "tittel": "Bygge om huset",
+      "aktivFase": "soke",
+      "forklaring": "Lea trenger bad og soverom på bakkeplan og rampe til inngangen, og Parvin skal flytte inn i en egen del på bakkeplan. Du og Jonas står som eiere i grunnboken. Stegene samler det kommunen, Nav, Enova og Husbanken kan gi, og det banken og arkitekten gjør. De fleste støtteordningene krever at dere søker før arbeidet starter.",
+      "faser": [
+        {
+          "id": "planlegge",
+          "tittel": "Planlegge",
+          "beskrivelse": "Kartlegge behovene og tegne ombyggingen.",
+          "steg": [
+            {
+              "id": "ergoterapeut-lea",
+              "tittel": "Kartlegging med ergoterapeuten for Lea",
+              "beskrivelse": "Ergoterapeuten var hjemme hos dere 8. oktober og anbefalte bad og soverom på bakkeplan, rampe til inngangen og bredere dører.",
+              "status": "utfort",
+              "ansvarlig": "Lykke kommune, ergoterapeut",
+              "bruker": [
+                {
+                  "opplysning": "At Lea følges av spesialisthelsetjenesten",
+                  "kilde": "Lykke sykehus"
+                }
+              ]
+            },
+            {
+              "id": "tilskudd-utredning",
+              "tittel": "Tilskudd til utredning og prosjektering",
+              "beskrivelse": "Kommunen ga 25 000 kroner til arkitekt og prosjektering 29. oktober.",
+              "status": "utfort",
+              "ansvarlig": "Lykke kommune, tildelingskontoret",
+              "tjenesteId": "tilskudd-utredning-prosjektering"
+            },
+            {
+              "id": "energiradgivning",
+              "tittel": "Energirådgivning",
+              "beskrivelse": "Rådgiveren anbefalte væske-til-vann-varmepumpe, etterisolering og nye vinduer i den nye delen. Enova ga støtte til rådgivningen.",
+              "status": "utfort",
+              "ansvarlig": "Enova, med Lykke Energiråd AS",
+              "tjenesteId": "enova-stotte"
+            },
+            {
+              "id": "prosjektering",
+              "tittel": "Arkitekt og ansvarlig søker",
+              "beskrivelse": "Lyng Arkitekter AS har tegnet tilbygget og har ansvarsrett som ansvarlig søker. Tegningene ble ferdige 18. november, med en egen del for Parvin.",
+              "status": "utfort",
+              "ansvarlig": "Lyng Arkitekter AS, ansvarlig søker"
+            },
+            {
+              "id": "ergoterapeut-parvin",
+              "tittel": "Ergoterapeuten ser på tegningene for Parvin",
+              "beskrivelse": "Ergoterapeuten og arkitekten går gjennom Parvins del av huset, så bad og inngang passer for henne også. Parvin og du kan være med.",
+              "status": "under-arbeid",
+              "ansvarlig": "Lykke kommune, ergoterapeut",
+              "fristtekst": "Befaring onsdag 2. desember kl. 13.00",
+              "tidspunkt": "2026-12-02T13:00:00+01:00"
+            }
+          ]
+        },
+        {
+          "id": "soke",
+          "tittel": "Søke om tillatelse og støtte",
+          "beskrivelse": "Byggesøknaden og støtten må være på plass før arbeidet starter.",
+          "steg": [
+            {
+              "id": "nabovarsel",
+              "tittel": "Nabovarsel",
+              "beskrivelse": "Arkitekten sendte nabovarsel til 7 naboer 23. november. Naboene har 2 uker på å komme med merknader. Ingen merknader så langt.",
+              "status": "venter",
+              "ansvarlig": "Lyng Arkitekter AS, ansvarlig søker",
+              "frist": "2026-12-07",
+              "dialogId": "01938a10-0000-7000-8000-00000000f001",
+              "bruker": [
+                {
+                  "opplysning": "Naboer og eiendomsgrenser",
+                  "kilde": "Kartverket, matrikkelen"
+                }
+              ],
+              "handling": {
+                "tittel": "Se kvitteringen",
+                "type": "dialog",
+                "mal": "01938a10-0000-7000-8000-00000000f001"
+              }
+            },
+            {
+              "id": "byggesoknad",
+              "tittel": "Søknad om rammetillatelse",
+              "beskrivelse": "Arkitekten sender søknaden med ansvarsrett gjennom Fellestjenester BYGG når merknadsfristen er ute. Kommunen har 12 uker på å behandle den.",
+              "status": "utkast",
+              "ansvarlig": "Lykke kommune, byggesak",
+              "fristtekst": "Sendes tirsdag 8. desember",
+              "tjenesteId": "byggesoknad",
+              "bruker": [
+                {
+                  "opplysning": "Eiendom og hjemmelshavere",
+                  "kilde": "Kartverket"
+                },
+                {
+                  "opplysning": "Reguleringsplan",
+                  "kilde": "Lykke kommune"
+                },
+                {
+                  "opplysning": "Nabovarselet",
+                  "kilde": "Fellestjenester BYGG"
+                }
+              ],
+              "handling": {
+                "tittel": "Om byggesøknaden",
+                "type": "tjeneste",
+                "mal": "byggesoknad"
+              }
+            },
+            {
+              "id": "nav-ombygging",
+              "tittel": "Tilskudd til ombygging for Lea",
+              "beskrivelse": "Ergoterapeuten søker for Lea. Nav kan gi tilskudd til å bygge om bad og inngang i stedet for rampe eller løfteplattform, fordi Lea vil trenge det i mer enn 2 år. Ikke start arbeidet før vedtaket er kommet.",
+              "status": "under-arbeid",
+              "ansvarlig": "Nav hjelpemiddelsentral",
+              "fristtekst": "Ergoterapeuten sender søknaden før jul",
+              "tjenesteId": "nav-tilskudd-ombygging",
+              "bruker": [
+                {
+                  "opplysning": "Ergoterapeutens kartlegging",
+                  "kilde": "Lykke kommune"
+                },
+                {
+                  "opplysning": "Tegninger og kostnadsoverslag",
+                  "kilde": "Lyng Arkitekter AS"
+                }
+              ],
+              "handling": {
+                "tittel": "Om tilskuddet",
+                "type": "tjeneste",
+                "mal": "nav-tilskudd-ombygging"
+              }
+            },
+            {
+              "id": "tilskudd-tilpasning",
+              "tittel": "Tilskudd til tilpasning av bolig",
+              "beskrivelse": "Kommunen gir behovsprøvd tilskudd til å tilpasse boligen. Pengene for 2027 fordeles i januar, så søk innen 15. desember.",
+              "status": "krever-handling",
+              "ansvarlig": "Lykke kommune, tildelingskontoret",
+              "frist": "2026-12-15",
+              "tjenesteId": "tilskudd-tilpasning",
+              "bruker": [
+                {
+                  "opplysning": "Inntekt og formue",
+                  "kilde": "Skatteetaten"
+                },
+                {
+                  "opplysning": "Ergoterapeutens kartlegging",
+                  "kilde": "Lykke kommune"
+                },
+                {
+                  "opplysning": "Tegninger og kostnadsoverslag",
+                  "kilde": "Lyng Arkitekter AS"
+                }
+              ],
+              "handling": {
+                "tittel": "Søk om tilskudd",
+                "type": "tjeneste",
+                "mal": "tilskudd-tilpasning",
+                "primar": true
+              }
+            },
+            {
+              "id": "startlan",
+              "tittel": "Startlån",
+              "beskrivelse": "Ikke aktuelt. Dere kan låne i egen bank, og startlån er for dem som ikke får vanlig lån.",
+              "status": "ikke-aktuelt",
+              "ansvarlig": "Lykke kommune"
+            },
+            {
+              "id": "enova",
+              "tittel": "Støtte fra Enova",
+              "beskrivelse": "Til væske-til-vann-varmepumpe, etterisolering og vinduer i den nye delen. Søk før dere bestiller noe. Fakturaene må være datert etter vedtaket.",
+              "status": "ikke-startet",
+              "ansvarlig": "Enova",
+              "fristtekst": "Før arbeidet starter",
+              "tjenesteId": "enova-stotte",
+              "handling": {
+                "tittel": "Søk på enova.no",
+                "type": "lenke",
+                "mal": "https://www.enova.no/privat/"
+              }
+            },
+            {
+              "id": "husbanken",
+              "tittel": "Tilskudd til aldersvennlig oppgradering",
+              "beskrivelse": "Ikke aktuelt for Parvin. Tilskuddet fra Husbanken gjelder oppgradering av egen bolig, og Parvin eier ikke huset hun skal bo i.",
+              "status": "ikke-aktuelt",
+              "ansvarlig": "Husbanken",
+              "tjenesteId": "husbanken-aldersvennlig",
+              "handling": {
+                "tittel": "Hvorfor ikke?",
+                "type": "tjeneste",
+                "mal": "husbanken-aldersvennlig"
+              }
+            },
+            {
+              "id": "finansiering",
+              "tittel": "Finansieringsplan og byggelån",
+              "beskrivelse": "Banken setter opp en plan med tilskuddene fra kommunen og Nav og et byggelån, som gjøres om til vanlig lån når huset er ferdig.",
+              "status": "under-arbeid",
+              "ansvarlig": "Lykke Sparebank",
+              "fristtekst": "Møte med rådgiveren mandag 14. desember kl. 10.00",
+              "tidspunkt": "2026-12-14T10:00:00+01:00",
+              "bruker": [
+                {
+                  "opplysning": "Inntekt og formue, med samtykket ditt",
+                  "kilde": "Skatteetaten"
+                }
+              ],
+              "handling": {
+                "tittel": "Åpne i banken",
+                "type": "lenke",
+                "mal": "flate:lykke-sparebank"
+              }
+            }
+          ]
+        },
+        {
+          "id": "bygge",
+          "tittel": "Bygge",
+          "beskrivelse": "Planlagt byggestart i april 2027, når tillatelsene og vedtakene om støtte er kommet.",
+          "steg": [
+            {
+              "id": "igangsettingstillatelse",
+              "tittel": "Igangsettingstillatelse",
+              "beskrivelse": "Arkitekten søker når rammetillatelsen er gitt og entreprenøren er valgt. Kommunen har 3 uker.",
+              "status": "senere",
+              "ansvarlig": "Lykke kommune, byggesak",
+              "tjenesteId": "byggesoknad"
+            },
+            {
+              "id": "byggestart",
+              "tittel": "Byggestart",
+              "beskrivelse": "Ikke start før dere har vedtak fra Nav, kommunen og Enova. Støtte til tiltak som er påbegynt, blir som regel avslått.",
+              "status": "senere",
+              "ansvarlig": "Lyng Arkitekter AS og entreprenøren"
+            }
+          ]
+        },
+        {
+          "id": "ferdig",
+          "tittel": "Ferdig",
+          "steg": [
+            {
+              "id": "ferdigattest",
+              "tittel": "Ferdigattest",
+              "beskrivelse": "Kommunen har 3 uker etter at ansvarlig søker har sendt dokumentasjonen.",
+              "status": "senere",
+              "ansvarlig": "Lykke kommune, byggesak"
+            },
+            {
+              "id": "enova-dokumentasjon",
+              "tittel": "Dokumentasjon til Enova",
+              "beskrivelse": "Send fakturaer og dokumentasjon innen 6 måneder, så Enova kan betale ut støtten.",
+              "status": "senere",
+              "ansvarlig": "Enova",
+              "tjenesteId": "enova-stotte"
+            },
+            {
+              "id": "innflytting",
+              "tittel": "Parvin flytter inn",
+              "beskrivelse": "Når Parvin flytter, må hun melde flytting til Folkeregisteret, og kommunen vurderer hjemmetjenestene på nytt.",
+              "status": "senere",
+              "ansvarlig": "Skatteetaten, Folkeregisteret",
+              "handling": {
+                "tittel": "Se Parvins oversikt",
+                "type": "aktor",
+                "mal": "urn:altinn:person:identifier-no:parvin-rahimi"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "opplysninger": [
+    {
+      "id": "eiendom",
+      "domene": "bolig.eiendom",
+      "tittel": "Eiendommen",
+      "hovedverdi": "Gnr. 45 bnr. 112 i Lykke",
+      "beskrivelse": "Enebolig fra 1978, 142 m² på en tomt på 780 m². Du og Jonas eier halvparten hver.",
+      "handling": {
+        "tittel": "Se i Kartverkets eiendomsregister",
+        "type": "lenke",
+        "mal": "#"
+      },
+      "kilde": {
+        "virksomhet": "Kartverket",
+        "system": "matrikkelen og grunnboken",
+        "hentet": "2026-11-26T07:00:00+01:00"
+      },
+      "livssituasjon": "ombygging",
+      "data": {
+        "adresse": "Lykkeveien 12",
+        "kommune": "Lykke",
+        "gardsnummer": 45,
+        "bruksnummer": 112,
+        "bygningstype": "enebolig",
+        "byggear": 1978,
+        "bruksareal": 142,
+        "tomteareal": 780,
+        "hjemmelshavere": [
+          {
+            "navn": "Nora Rahimi",
+            "aktorId": "urn:altinn:person:identifier-no:nora-rahimi",
+            "andel": "1/2"
+          },
+          {
+            "navn": "Jonas Berg",
+            "andel": "1/2"
+          }
+        ],
+        "heftelser": ["Pant til Lykke Sparebank"]
+      }
+    },
+    {
+      "id": "byggesak",
+      "domene": "bolig.byggesak",
+      "tittel": "Byggesak",
+      "hovedverdi": "Nabovarsel sendt, frist 7. desember",
+      "beskrivelse": "Tilbygg med bad og soverom for Lea og en egen del for Parvin, alt på bakkeplan. Søknaden om rammetillatelse sendes 8. desember.",
+      "merknad": {
+        "tekst": "Søknaden kan ikke sendes før merknadsfristen er ute, med mindre alle naboene har sagt seg enige.",
+        "alvorlighet": "info"
+      },
+      "handling": {
+        "tittel": "Se nabovarselet",
+        "type": "dialog",
+        "mal": "01938a10-0000-7000-8000-00000000f001"
+      },
+      "kilde": {
+        "virksomhet": "Direktoratet for byggkvalitet",
+        "system": "Fellestjenester BYGG",
+        "hentet": "2026-11-26T07:00:00+01:00"
+      },
+      "livssituasjon": "ombygging",
+      "data": {
+        "status": "nabovarsel-sendt",
+        "soknadstype": "rammetillatelse",
+        "tiltak": ["tilbygg", "fasadeendring", "rampe"],
+        "ansvarligSoker": "Lyng Arkitekter AS",
+        "nabovarselSendt": "2026-11-23",
+        "nabovarselfrist": "2026-12-07T23:59:00+01:00",
+        "antallNaboer": 7,
+        "merknader": 0,
+        "planlagtInnsendt": "2026-12-08",
+        "saksbehandlingsfrist": "2027-03-02"
+      }
+    },
+    {
+      "id": "stotte",
+      "domene": "bolig.stotte",
+      "tittel": "Støtte til ombyggingen",
+      "hovedverdi": "1 innvilget, 3 å søke",
+      "beskrivelse": "Alt må være søkt før arbeidet starter. Banken bruker vedtakene i finansieringsplanen.",
+      "punkter": [
+        {
+          "tekst": "Utredning og prosjektering, 25 000 kr",
+          "status": "utfort"
+        },
+        {
+          "tekst": "Tilskudd til tilpasning fra kommunen",
+          "status": "krever-handling",
+          "frist": "2026-12-15T23:59:00+01:00"
+        },
+        {
+          "tekst": "Tilskudd til ombygging for Lea fra Nav",
+          "status": "under-arbeid"
+        },
+        {
+          "tekst": "Enova",
+          "status": "ikke-startet"
+        },
+        {
+          "tekst": "Aldersvennlig oppgradering, Husbanken",
+          "status": "ikke-aktuelt"
+        }
+      ],
+      "kilde": {
+        "virksomhet": "Lykke kommune, Nav, Enova og Husbanken",
+        "hentet": "2026-11-26T07:00:00+01:00"
+      },
+      "livssituasjon": "ombygging",
+      "data": {
+        "ordninger": [
+          {
+            "ordning": "kommune-utredning-prosjektering",
+            "tittel": "Tilskudd til utredning og prosjektering",
+            "giver": "Lykke kommune",
+            "gjelder": "Lea",
+            "status": "innvilget",
+            "belop": 25000,
+            "vedtak": "2026-10-29"
+          },
+          {
+            "ordning": "kommune-tilpasning",
+            "tittel": "Tilskudd til tilpasning av bolig",
+            "giver": "Lykke kommune",
+            "gjelder": "Lea og Parvin",
+            "status": "ikke-sokt",
+            "soknadsfrist": "2026-12-15",
+            "ikkeStartFor": true
+          },
+          {
+            "ordning": "nav-tilskudd-ombygging",
+            "tittel": "Tilskudd til ombygging",
+            "giver": "Nav hjelpemiddelsentral",
+            "gjelder": "Lea",
+            "status": "under-arbeid",
+            "ikkeStartFor": true
+          },
+          {
+            "ordning": "enova",
+            "tittel": "Støtte til energitiltak",
+            "giver": "Enova",
+            "status": "ikke-sokt",
+            "ikkeStartFor": true
+          },
+          {
+            "ordning": "husbanken-aldersvennlig",
+            "tittel": "Tilskudd til aldersvennlig oppgradering",
+            "giver": "Husbanken",
+            "gjelder": "Parvin",
+            "status": "ikke-aktuelt"
+          },
+          {
+            "ordning": "kommune-startlan",
+            "tittel": "Startlån",
+            "giver": "Lykke kommune",
+            "status": "ikke-aktuelt"
+          }
+        ]
+      }
+    }
+  ],
+  "tjenesteforslag": [
+    {
+      "tjenesteId": "hjelpemidler",
+      "tittel": "Hjelpemidler på badet for Parvin",
+      "ansvarlig": "Nav hjelpemiddelsentral",
+      "begrunnelse": "Ergoterapeuten kan søke om hjelpemidler til Parvins nye bad når tegningene er klare",
+      "livssituasjon": "ombygging"
+    },
+    {
+      "tjenesteId": "enova-stotte",
+      "tittel": "Støtte fra Enova",
+      "ansvarlig": "Enova",
+      "begrunnelse": "Fordi energirådgivningen anbefaler varmepumpe og etterisolering",
+      "livssituasjon": "ombygging"
+    }
+  ],
+  "dialoger": [],
+  "involverte": [
+    {
+      "gruppe": "Eiere",
+      "navn": "Nora Rahimi",
+      "initialer": "NR",
+      "beskrivelse": "Eier halvparten",
+      "erDeg": true
+    },
+    {
+      "gruppe": "Eiere",
+      "navn": "Jonas Berg",
+      "initialer": "JB",
+      "beskrivelse": "Eier halvparten. Ser den samme oversikten."
+    },
+    {
+      "gruppe": "Skal bo i huset",
+      "navn": "Parvin Rahimi",
+      "initialer": "PR",
+      "beskrivelse": "Moren din. Får en egen del på bakkeplan.",
+      "handling": {
+        "tittel": "Se Parvins oversikt",
+        "type": "aktor",
+        "mal": "urn:altinn:person:identifier-no:parvin-rahimi"
+      }
+    },
+    {
+      "gruppe": "Med på ombyggingen",
+      "navn": "Lyng Arkitekter AS",
+      "initialer": "LA",
+      "type": "organisasjon",
+      "beskrivelse": "Arkitekt og ansvarlig søker",
+      "tilstand": {
+        "tekst": "Sender byggesøknaden 8. desember",
+        "type": "venter"
+      },
+      "handling": {
+        "tittel": "Send melding",
+        "type": "lenke",
+        "mal": "#"
+      }
+    },
+    {
+      "gruppe": "Med på ombyggingen",
+      "navn": "Hanne Vik",
+      "initialer": "HV",
+      "beskrivelse": "Ergoterapeut, Lykke kommune. Søker hjelpemidler og tilskudd for Lea.",
+      "tilstand": {
+        "tekst": "Befaring onsdag 2. desember",
+        "type": "info"
+      },
+      "handling": {
+        "tittel": "Send melding",
+        "type": "lenke",
+        "mal": "#"
+      }
+    },
+    {
+      "gruppe": "Med på ombyggingen",
+      "navn": "Byggesak, Lykke kommune",
+      "initialer": "BS",
+      "type": "organisasjon",
+      "beskrivelse": "Saksbehandleren får saken når byggesøknaden er mottatt"
+    },
+    {
+      "gruppe": "Med på ombyggingen",
+      "navn": "Nav hjelpemiddelsentral",
+      "initialer": "NH",
+      "type": "organisasjon",
+      "beskrivelse": "Fatter vedtak om tilskudd til ombygging for Lea"
+    },
+    {
+      "gruppe": "Med på ombyggingen",
+      "navn": "Lykke Sparebank",
+      "initialer": "LS",
+      "type": "organisasjon",
+      "beskrivelse": "Finansieringsplan og byggelån",
+      "tilstand": {
+        "tekst": "Møte mandag 14. desember",
+        "type": "info"
+      },
+      "handling": {
+        "tittel": "Åpne i banken",
+        "type": "lenke",
+        "mal": "flate:lykke-sparebank"
+      }
+    }
+  ],
+  "kildestatus": [
+    {
+      "kilde": {
+        "virksomhet": "Nav hjelpemiddelsentral"
+      },
+      "melding": "Status for søknaden om tilskudd til ombygging vises ikke akkurat nå. Spør ergoterapeuten hvis du lurer på noe.",
+      "handling": {
+        "tittel": "Prøv igjen",
+        "type": "lenke",
+        "mal": "#"
+      }
+    }
+  ],
+  "hjelp": [
+    {
+      "tittel": "Usikker på hvilken støtte dere kan få?",
+      "handlinger": [
+        {
+          "tittel": "Spør ergoterapeuten",
+          "type": "lenke",
+          "mal": "#"
+        },
+        {
+          "tittel": "Tilskudd til ombygging på nav.no",
+          "type": "lenke",
+          "mal": "https://www.nav.no/tilskudd-til-ombygging"
+        },
+        {
+          "tittel": "Enova for privatpersoner",
+          "type": "lenke",
+          "mal": "https://www.enova.no/privat/"
+        }
+      ]
+    }
+  ],
+  "tjenestevurderinger": [
+    {
+      "tjenesteId": "tilskudd-tilpasning",
+      "status": "krever-handling",
+      "sammendrag": "Dere kan søke. Kommunen vurderer behovet og husstandens økonomi. Søk innen 15. desember, så er dere med når pengene for 2027 fordeles i januar.",
+      "kjenteOpplysninger": [
+        {
+          "opplysning": "Eiere",
+          "verdi": "Nora Rahimi og Jonas Berg, 1/2 hver",
+          "kilde": "Kartverket"
+        },
+        {
+          "opplysning": "Behov",
+          "verdi": "Kartlagt av ergoterapeuten 8. oktober",
+          "kilde": "Lykke kommune"
+        },
+        {
+          "opplysning": "Inntekt og formue",
+          "verdi": "Hentes fra skattemeldingen for 2025",
+          "kilde": "Skatteetaten"
+        },
+        {
+          "opplysning": "Husstand",
+          "verdi": "4 personer, 5 når Parvin flytter inn",
+          "kilde": "Folkeregisteret"
+        }
+      ],
+      "merknad": {
+        "tekst": "Tilskuddet gis ikke til arbeid som er startet. Vent med å bygge til dere har vedtaket.",
+        "alvorlighet": "advarsel"
+      },
+      "handlinger": [
+        {
+          "tittel": "Søk om tilskudd",
+          "type": "lenke",
+          "mal": "#",
+          "primar": true
+        }
+      ]
+    },
+    {
+      "tjenesteId": "nav-tilskudd-ombygging",
+      "status": "under-arbeid",
+      "sammendrag": "Ergoterapeuten fyller ut søknaden for Lea og sender den til Nav hjelpemiddelsentral før jul. Tilskuddet kan gis i stedet for rampe eller løfteplattform og inngå i én finansieringsplan med kommunen og banken.",
+      "kjenteOpplysninger": [
+        {
+          "opplysning": "Varig behov",
+          "verdi": "Lea følges av spesialisthelsetjenesten over lang tid",
+          "kilde": "Lykke sykehus"
+        },
+        {
+          "opplysning": "Kartlegging",
+          "verdi": "Bad og soverom på bakkeplan, rampe",
+          "kilde": "Lykke kommune, ergoterapeut"
+        }
+      ],
+      "merknad": {
+        "tekst": "Arbeidet skal ikke starte før vedtaket foreligger.",
+        "alvorlighet": "advarsel"
+      },
+      "handlinger": [
+        {
+          "tittel": "Les på nav.no",
+          "type": "lenke",
+          "mal": "https://www.nav.no/tilskudd-til-ombygging"
+        }
+      ]
+    },
+    {
+      "tjenesteId": "husbanken-aldersvennlig",
+      "status": "ikke-aktuelt",
+      "sammendrag": "Parvin kan ikke søke. Tilskuddet gjelder aldersvennlig oppgradering av egen bolig, og Parvin skal bo i et hus hun ikke eier.",
+      "kjenteOpplysninger": [
+        {
+          "opplysning": "Eiere av Lykkeveien 12",
+          "verdi": "Nora Rahimi og Jonas Berg",
+          "kilde": "Kartverket"
+        },
+        {
+          "opplysning": "Parvins bolig i dag",
+          "verdi": "Lykkeveien 3, i dødsboet etter Reza, skal selges",
+          "kilde": "Kartverket"
+        }
+      ],
+      "merknad": {
+        "tekst": "Tilskuddet er 25 prosent av kostnaden, inntil 75 000 kroner, og gis ikke til tiltak som er påbegynt.",
+        "alvorlighet": "info"
+      }
+    }
+  ]
+}

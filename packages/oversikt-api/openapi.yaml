@@ -15,6 +15,21 @@ info:
     Alt filtreres etter den innloggedes rolle overfor aktøren (`Rolle`), slik at for eksempel
     en foresatt og barnet selv ser ulike utsnitt av samme data.
 
+    **Klienter og samtykke.** Min oversikt er bare én av flatene som leser API-et. Andre offentlige flater
+    (en helseportal, Nav, kommunen) og private flater (en bank, et regnskapssystem, en familieapp) er
+    klienter. Klienten oppgis i et tilgangstoken (`client_id` fra ID-porten eller Maskinporten). I mocken
+    brukes headeren `X-Oversikt-Klient`. Uten klient er det Min oversikt selv som spør.
+
+    - En offentlig klient (`grunnlag: hjemmel`) ser det hjemmelen dekker: bestemte domener, og bare
+      steg der etaten selv er ansvarlig.
+    - En privat klient (`grunnlag: samtykke`) ser bare det den innloggede har samtykket til, for én aktør
+      om gangen, og bare så lenge samtykket gjelder. Uten samtykke svarer API-et 403 med
+      `kode: mangler-samtykke`, og klienten sender brukeren til samtykkesiden i Min oversikt.
+    - Avgrensningen skjer før rollefiltreringen, så en klient ser aldri mer enn den innloggede.
+    - Sammenhengene på tvers av aktører er Min oversikts egne og deles ikke med klienter.
+    - Samtykker med `retning: inn` går motsatt vei: Min oversikt henter private hendelser fra klienten og
+      viser dem bare for den innloggede. Ingen etat får dem.
+
     Status: konsept. Eksempeldata for familien Rahimi Berg ligger i `data/`.
 servers:
   - url: /api/oversikt/v1
@@ -25,13 +40,18 @@ tags:
   - name: Kalender
   - name: Tjenester
   - name: Domener
+  - name: Samtykke
 paths:
   /aktorer:
     get:
       tags: [Aktører]
       operationId: hentTilganger
       summary: Aktørene den innloggede kan se oversikten for
-      description: Den innloggede selv kommer alltid først, med rollen `selv`.
+      description: |
+        Den innloggede selv kommer alltid først, med rollen `selv`. En klient får bare aktørene den har
+        hjemmel eller samtykke for.
+      parameters:
+        - $ref: '#/components/parameters/Klient'
       responses:
         '200':
           description: Tilganger
@@ -50,6 +70,7 @@ paths:
       summary: Alt et dashbord trenger for én aktør
       parameters:
         - $ref: '#/components/parameters/AktorId'
+        - $ref: '#/components/parameters/Klient'
       responses:
         '200':
           description: Oversikten, filtrert etter den innloggedes rolle
@@ -95,6 +116,7 @@ paths:
 
         Med `format=ics` eller `Accept: text/calendar` kommer svaret som en iCalendar-fil (RFC 5545).
       parameters:
+        - $ref: '#/components/parameters/Klient'
         - $ref: '#/components/parameters/Fra'
         - $ref: '#/components/parameters/Til'
         - $ref: '#/components/parameters/Kalenderformat'
@@ -118,6 +140,7 @@ paths:
       description: Som `GET /kalender`, men bare for én aktør.
       parameters:
         - $ref: '#/components/parameters/AktorId'
+        - $ref: '#/components/parameters/Klient'
         - $ref: '#/components/parameters/Fra'
         - $ref: '#/components/parameters/Til'
         - $ref: '#/components/parameters/Kalenderformat'
@@ -151,6 +174,7 @@ paths:
         Finnes det ingen vurdering, svarer tjenesten 404, og klienten viser bare katalogteksten.
       parameters:
         - $ref: '#/components/parameters/AktorId'
+        - $ref: '#/components/parameters/Klient'
         - name: tjenesteId
           in: path
           required: true
@@ -193,6 +217,82 @@ paths:
                 $ref: './schemas/kjerne.schema.json#/$defs/Tjeneste'
         '404':
           $ref: '#/components/responses/IkkeFunnet'
+  /klienter:
+    get:
+      tags: [Samtykke]
+      operationId: hentKlienter
+      summary: Flatene som kan bruke API-et, med grunnlag og største omfang
+      responses:
+        '200':
+          description: Klienter
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: './schemas/kjerne.schema.json#/$defs/Klient'
+  /samtykker:
+    get:
+      tags: [Samtykke]
+      operationId: hentSamtykker
+      summary: Samtykkene den innloggede har gitt, også de som er trukket eller har gått ut
+      description: >-
+        Min oversikt får alle samtykkene. En klient som sender X-Oversikt-Klient, får bare sine egne, så den kan vise
+        hva den har fått lov til og når det utløper.
+      parameters:
+        - $ref: '#/components/parameters/Klient'
+      responses:
+        '200':
+          description: Samtykker, nyeste først
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: './schemas/kjerne.schema.json#/$defs/Samtykkevisning'
+        '401':
+          $ref: '#/components/responses/IkkeInnlogget'
+    post:
+      tags: [Samtykke]
+      operationId: giSamtykke
+      summary: Gir en privat klient samtykke for én aktør
+      description: |
+        Bare Min oversikt kan gi samtykke, etter at den innloggede har sett hva klienten ber om. Omfanget kan
+        ikke være større enn klientens, og den innloggede må kunne handle for aktøren.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: './schemas/kjerne.schema.json#/$defs/Samtykkeforesporsel'
+      responses:
+        '201':
+          description: Samtykket er gitt
+          content:
+            application/json:
+              schema:
+                $ref: './schemas/kjerne.schema.json#/$defs/Samtykke'
+        '400':
+          $ref: '#/components/responses/Ugyldig'
+        '403':
+          $ref: '#/components/responses/IngenTilgang'
+  /samtykker/{samtykkeId}:
+    delete:
+      tags: [Samtykke]
+      operationId: trekkSamtykke
+      summary: Trekker et samtykke tilbake
+      description: Samtykket slettes ikke, men får `trukket`, slik at historikken vises.
+      parameters:
+        - name: samtykkeId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Trukket
+        '404':
+          $ref: '#/components/responses/IkkeFunnet'
   /domener:
     get:
       tags: [Domener]
@@ -215,6 +315,14 @@ components:
         iCalendar (RFC 5545) med CRLF-linjeskift og linjer brettet ved 75 oktetter. Én VEVENT per hendelse,
         UID `<id>@oversikt.local`, tider i UTC, heldagshendelser med VALUE=DATE og varsel dagen før frister.
   parameters:
+    Klient:
+      name: X-Oversikt-Klient
+      in: header
+      description: |
+        Klienten som spør (mockens stedfortreder for `client_id` i tilgangstokenet). Utelates av Min oversikt.
+        Gjelder alle lesende endepunkter for aktører, oversikt, tjenestevurderinger og kalender.
+      schema:
+        type: string
     AktorId:
       name: aktorId
       in: path
@@ -247,6 +355,18 @@ components:
   responses:
     IkkeInnlogget:
       description: Ikke innlogget
+      content:
+        application/json:
+          schema:
+            $ref: './schemas/kjerne.schema.json#/$defs/Feil'
+    Ugyldig:
+      description: Ugyldig forespørsel
+      content:
+        application/json:
+          schema:
+            $ref: './schemas/kjerne.schema.json#/$defs/Feil'
+    IngenTilgang:
+      description: Ingen tilgang, eller klienten mangler samtykke
       content:
         application/json:
           schema:

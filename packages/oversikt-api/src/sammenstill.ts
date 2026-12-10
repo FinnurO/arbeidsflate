@@ -1,6 +1,7 @@
 // Setter sammen API-svarene fra kildedataene og filtrerer etter den innloggedes rolle.
 // Brukes av MSW-mocken i Arbeidsflate og av scripts/validate.mjs.
 
+import { avgrens, finnKlient, type Klientkontekst, omfangFor } from './samtykke.ts';
 import type {
   AktorId,
   Aktorkilde,
@@ -23,9 +24,34 @@ export const erSynlig = (element: { synligFor?: Rolle[] }, rolle: Rolle) =>
 export const finnBruker = (kildedata: Kildedata, playwrightId: string | null) =>
   kildedata.brukere.find((bruker) => bruker.playwrightId === playwrightId);
 
-const lagTilgang = (kildedata: Kildedata, bruker: AktorId, aktorId: AktorId): Tilgang | undefined => {
+/**
+ * Kildedataene for aktøren, avgrenset til det klienten får se. undefined når en klient med hjemmel ikke får se noe.
+ * En privat klient med samtykke får et tomt svar i stedet, for samtykket gjelder selv om det ikke er noe å vise nå.
+ */
+const avgrensetKilde = (kildedata: Kildedata, bruker: AktorId, aktorId: AktorId, kontekst: Klientkontekst) => {
+  const kilde = kildedata.aktorer.find((aktor) => aktor.aktor.id === aktorId);
+  const omfang = omfangFor(kildedata, bruker, aktorId, kontekst);
+  if (!kilde || !('omfang' in omfang)) {
+    return undefined;
+  }
+  const avgrenset = avgrens(
+    kilde,
+    omfang.omfang,
+    (dialogId) => kildedata.dialoger.find((dialog) => dialog.id === dialogId)?.avsender,
+  );
+  const tom = omfang.omfang && avgrenset.livssituasjoner.length === 0 && avgrenset.opplysninger.length === 0;
+  const samtykke = Boolean(kontekst.klient && finnKlient(kildedata, kontekst.klient)?.grunnlag === 'samtykke');
+  return tom && !samtykke ? undefined : avgrenset;
+};
+
+const lagTilgang = (
+  kildedata: Kildedata,
+  bruker: AktorId,
+  aktorId: AktorId,
+  kontekst: Klientkontekst = {},
+): Tilgang | undefined => {
   const kilde = kildedata.tilganger.find((tilgang) => tilgang.bruker === bruker && tilgang.aktor === aktorId);
-  const aktorkilde = kildedata.aktorer.find((aktor) => aktor.aktor.id === aktorId);
+  const aktorkilde = avgrensetKilde(kildedata, bruker, aktorId, kontekst);
   if (!kilde || !aktorkilde) {
     return undefined;
   }
@@ -42,19 +68,22 @@ const lagTilgang = (kildedata: Kildedata, bruker: AktorId, aktorId: AktorId): Ti
   };
 };
 
-/** GET /aktorer: den innloggede selv først, deretter i rekkefølgen i tilganger.json. */
-export const hentTilganger = (kildedata: Kildedata, bruker: AktorId): Tilgang[] =>
+/**
+ * GET /aktorer: den innloggede selv først, deretter i rekkefølgen i tilganger.json.
+ * En klient får bare aktørene den har hjemmel eller samtykke for.
+ */
+export const hentTilganger = (kildedata: Kildedata, bruker: AktorId, kontekst: Klientkontekst = {}): Tilgang[] =>
   kildedata.tilganger
     .filter((tilgang) => tilgang.bruker === bruker)
     .sort((a, b) => Number(b.aktor === bruker) - Number(a.aktor === bruker))
-    .map((tilgang) => lagTilgang(kildedata, bruker, tilgang.aktor))
+    .map((tilgang) => lagTilgang(kildedata, bruker, tilgang.aktor, kontekst))
     .filter((tilgang): tilgang is Tilgang => Boolean(tilgang));
 
 /** GET /sammenhenger */
 export const hentSammenhenger = (kildedata: Kildedata, bruker: AktorId): Sammenheng[] =>
   kildedata.sammenhenger.filter((kilde) => kilde.bruker === bruker).map((kilde) => kilde.sammenheng);
 
-export type Feilsvar = { status: 403 | 404; melding: string };
+export type Feilsvar = { status: 403 | 404; melding: string; kode?: string };
 export type OversiktSvar = { status: 200; oversikt: Oversikt } | Feilsvar;
 export type TjenestevurderingSvar = { status: 200; vurdering: Tjenestevurdering } | Feilsvar;
 
@@ -62,13 +91,23 @@ export const tilgangOgKilde = (
   kildedata: Kildedata,
   bruker: AktorId,
   aktorId: AktorId,
+  kontekst: Klientkontekst = {},
 ): { tilgang: Tilgang; kilde: Aktorkilde } | Feilsvar => {
-  const kilde = kildedata.aktorer.find((aktor) => aktor.aktor.id === aktorId);
-  if (!kilde) {
+  if (!kildedata.aktorer.some((aktor) => aktor.aktor.id === aktorId)) {
     return { status: 404, melding: 'Fant ikke aktøren' };
   }
-  const tilgang = lagTilgang(kildedata, bruker, aktorId);
-  return tilgang ? { tilgang, kilde } : { status: 403, melding: 'Du har ikke tilgang til denne aktøren' };
+  if (!kildedata.tilganger.some((tilgang) => tilgang.bruker === bruker && tilgang.aktor === aktorId)) {
+    return { status: 403, melding: 'Du har ikke tilgang til denne aktøren' };
+  }
+  const omfang = omfangFor(kildedata, bruker, aktorId, kontekst);
+  if (!('omfang' in omfang)) {
+    return omfang;
+  }
+  const tilgang = lagTilgang(kildedata, bruker, aktorId, kontekst);
+  const kilde = avgrensetKilde(kildedata, bruker, aktorId, kontekst);
+  return tilgang && kilde
+    ? { tilgang, kilde }
+    : { status: 403, melding: 'Klienten har ikke hjemmel for noe hos denne aktøren', kode: 'utenfor-omfang' };
 };
 
 /** Bytter inn teksten for rollen, fjerner rolletekstene fra svaret og filtrerer punktene. */
@@ -82,8 +121,13 @@ const synlige = <T extends { synligFor?: Rolle[] }>(elementer: T[] | undefined, 
   elementer?.filter((element) => erSynlig(element, rolle));
 
 /** GET /aktorer/{aktorId}/oversikt */
-export const hentOversikt = (kildedata: Kildedata, bruker: AktorId, aktorId: AktorId): OversiktSvar => {
-  const funnet = tilgangOgKilde(kildedata, bruker, aktorId);
+export const hentOversikt = (
+  kildedata: Kildedata,
+  bruker: AktorId,
+  aktorId: AktorId,
+  kontekst: Klientkontekst = {},
+): OversiktSvar => {
+  const funnet = tilgangOgKilde(kildedata, bruker, aktorId, kontekst);
   if ('status' in funnet) {
     return funnet;
   }
@@ -105,9 +149,12 @@ export const hentOversikt = (kildedata: Kildedata, bruker: AktorId, aktorId: Akt
         .map((opplysning) => tilpassTekst(opplysning, rolle)),
       tjenesteforslag: kilde.tjenesteforslag.filter((forslag) => erSynlig(forslag, rolle)),
       dialoger: kilde.dialoger.filter((dialog) => erSynlig(dialog, rolle)),
-      sammenhenger: hentSammenhenger(kildedata, bruker).filter(
-        (sammenheng) => sammenheng.fra === aktorId || sammenheng.til === aktorId,
-      ),
+      // Sammenhengene på tvers av aktører er Min oversikts egne og deles ikke med klienter.
+      sammenhenger: kontekst.klient
+        ? []
+        : hentSammenhenger(kildedata, bruker).filter(
+            (sammenheng) => sammenheng.fra === aktorId || sammenheng.til === aktorId,
+          ),
       involverte: synlige(kilde.involverte, rolle),
       kildestatus: synlige(kilde.kildestatus, rolle),
       hjelp: synlige(kilde.hjelp, rolle),
@@ -122,8 +169,9 @@ export const hentTjenestevurdering = (
   bruker: AktorId,
   aktorId: AktorId,
   tjenesteId: string,
+  kontekst: Klientkontekst = {},
 ): TjenestevurderingSvar => {
-  const funnet = tilgangOgKilde(kildedata, bruker, aktorId);
+  const funnet = tilgangOgKilde(kildedata, bruker, aktorId, kontekst);
   if ('status' in funnet) {
     return funnet;
   }

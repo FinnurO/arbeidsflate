@@ -1,0 +1,250 @@
+[
+  {
+    "id": "helseportalen",
+    "navn": "Helseportalen",
+    "type": "offentlig",
+    "grunnlag": "hjemmel",
+    "virksomhet": {
+      "virksomhet": "Helseportalen"
+    },
+    "beskrivelse": "Den offentlige helseportalen. Viser timer, legeerklæringer, legemidler og planer for deg og dem du er foresatt eller fullmektig for.",
+    "hjemmel": "Pasient- og brukerrettighetsloven gir rett til innsyn i egne helseopplysninger. Foresatte og fullmektige får innsyn på vegne av andre.",
+    "omfang": {
+      "livssituasjoner": [
+        "alvorlig-sykt-barn",
+        "eldre-og-hjelp-i-hverdagen",
+        "barn-og-skole",
+        "dodsfall-og-arv",
+        "starte-og-drive-bedrift",
+        "bygge-om-bolig",
+        "tt-kort"
+      ],
+      "ansvarlige": [
+        "sykehus",
+        "fastlege",
+        "legekontor",
+        "Barnekoordinator",
+        "Pasientreiser",
+        "apotek",
+        "helsestasjon"
+      ],
+      "domener": [
+        "helse.timeavtaler",
+        "helse.legeerklaering",
+        "helse.legemidler",
+        "helse.pasientreiser",
+        "helse.individuell-plan",
+        "skole.helsesamtale"
+      ],
+      "kalender": true
+    },
+    "eksempler": [
+      "helsenorge.no"
+    ]
+  },
+  {
+    "id": "nav",
+    "navn": "Nav – dine saker",
+    "type": "offentlig",
+    "grunnlag": "hjemmel",
+    "virksomhet": {
+      "virksomhet": "Nav"
+    },
+    "beskrivelse": "Nav sin innloggede flate. Viser saker, søknader, vedtak og utbetalinger hos Nav, også for barn og dem du har fullmakt for.",
+    "hjemmel": "Folketrygdloven og Nav-loven: Nav viser sine egne saker og vedtak til den saken gjelder, og til foresatte og fullmektige.",
+    "omfang": {
+      "livssituasjoner": [
+        "alvorlig-sykt-barn",
+        "eldre-og-hjelp-i-hverdagen",
+        "barn-og-skole",
+        "dodsfall-og-arv",
+        "starte-og-drive-bedrift",
+        "bygge-om-bolig",
+        "tt-kort"
+      ],
+      "ansvarlige": [
+        "Nav"
+      ],
+      "domener": [
+        "helse.ytelser",
+        "pensjon"
+      ],
+      "kalender": true
+    },
+    "eksempler": [
+      "nav.no"
+    ]
+  },
+  {
+    "id": "lykke-kommune",
+    "navn": "Lykke kommune – Min side",
+    "type": "offentlig",
+    "grunnlag": "hjemmel",
+    "virksomhet": {
+      "virksomhet": "Lykke kommune"
+    },
+    "beskrivelse": "Kommunens innbyggerportal. Viser vedtak om helse- og omsorgstjenester, skole og barnehage, byggesaker og tilskudd.",
+    "hjemmel": "Helse- og omsorgstjenesteloven, opplæringsloven og plan- og bygningsloven: kommunen viser sine egne saker til den de gjelder.",
+    "omfang": {
+      "livssituasjoner": [
+        "alvorlig-sykt-barn",
+        "eldre-og-hjelp-i-hverdagen",
+        "barn-og-skole",
+        "dodsfall-og-arv",
+        "starte-og-drive-bedrift",
+        "bygge-om-bolig",
+        "tt-kort"
+      ],
+      "ansvarlige": [
+        "Lykke kommune",
+        "Barnekoordinator",
+        "Lykke barnehage",
+        "Lykke barneskole",
+        "Lykke ungdomsskole",
+        "Kontaktlærer"
+      ],
+      "domener": [
+        "helse.kommunale-vedtak",
+        "helse.individuell-plan",
+        "skole",
+        "bolig"
+      ],
+      "kalender": true
+    },
+    "eksempler": [
+      "minkommune.no",
+      "kommunenes egne innbyggerportaler"
+    ]
+  },
+  {
+    "id": "familietavla",
+    "navn": "Familietavla",
+    "type": "privat",
+    "grunnlag": "samtykke",
+    "virksomhet": {
+      "virksomhet": "Familietavla AS"
+    },
+    "beskrivelse": "En privat familiekalender for jobb, fritid og private avtaler. Med samtykke viser den også frister, timer og møter fra det offentlige, og den kan dele de private avtalene tilbake til Min oversikt.",
+    "omfang": {
+      "livssituasjoner": [
+        "alvorlig-sykt-barn",
+        "eldre-og-hjelp-i-hverdagen",
+        "barn-og-skole",
+        "dodsfall-og-arv",
+        "starte-og-drive-bedrift",
+        "bygge-om-bolig",
+        "tt-kort"
+      ],
+      "domener": [
+        "helse.timeavtaler",
+        "helse.individuell-plan",
+        "skole",
+        "pensjon",
+        "bolig"
+      ],
+      "kalender": true
+    },
+    "deler": {
+      "hendelser": "/api/familietavla/v1/deling/hendelser"
+    },
+    "eksempler": [
+      "familiekalendere og familieapper"
+    ]
+  },
+  {
+    "id": "lykke-sparebank",
+    "navn": "Lykke Sparebank",
+    "type": "privat",
+    "grunnlag": "samtykke",
+    "virksomhet": {
+      "virksomhet": "Lykke Sparebank"
+    },
+    "beskrivelse": "Nettbanken for privat og bedrift. Med samtykke viser den bedriftens frister og byggesaken, slik at banken kan følge opp byggelånet uten at du sender papirer.",
+    "omfang": {
+      "livssituasjoner": [
+        "starte-og-drive-bedrift",
+        "bygge-om-bolig"
+      ],
+      "domener": [
+        "virksomhet",
+        "bolig"
+      ],
+      "kalender": true
+    },
+    "deler": {
+      "hendelser": "/api/lykke-sparebank/v1/deling/hendelser"
+    },
+    "eksempler": [
+      "nettbankene til DNB og SpareBank 1, der du kan stifte AS digitalt"
+    ]
+  },
+  {
+    "id": "bokfort",
+    "navn": "Bokført",
+    "type": "privat",
+    "grunnlag": "samtykke",
+    "virksomhet": {
+      "virksomhet": "Bokført AS"
+    },
+    "beskrivelse": "Regnskapssystem for små bedrifter. Klargjør a-melding og mva-melding og sender dem via en systembruker i Altinn. Med samtykke viser det alle bedriftens frister mot det offentlige, ikke bare dem systemet selv sender.",
+    "omfang": {
+      "livssituasjoner": [
+        "starte-og-drive-bedrift"
+      ],
+      "domener": [
+        "virksomhet"
+      ],
+      "kalender": true
+    },
+    "eksempler": [
+      "Wenche (wenche.cloud) for små AS",
+      "regnskapssystemer som Tripletex og Fiken"
+    ]
+  },
+  {
+    "id": "folgesvenn",
+    "navn": "Følgesvenn",
+    "type": "privat",
+    "grunnlag": "samtykke",
+    "virksomhet": {
+      "virksomhet": "Følgesvenn AS"
+    },
+    "beskrivelse": "En veiviser for foreldre til barn med sykdom eller funksjonsnedsettelse. Med samtykke vet den hvor dere er i løpet, og kan fylle ut søknader med det det offentlige allerede vet.",
+    "omfang": {
+      "livssituasjoner": [
+        "alvorlig-sykt-barn"
+      ],
+      "domener": [
+        "helse.ytelser",
+        "helse.kommunale-vedtak",
+        "helse.individuell-plan"
+      ],
+      "kalender": true
+    },
+    "eksempler": [
+      "Coord (coord.no)"
+    ]
+  },
+  {
+    "id": "etterpa",
+    "navn": "Etterpå",
+    "type": "privat",
+    "grunnlag": "samtykke",
+    "virksomhet": {
+      "virksomhet": "Etterpå AS"
+    },
+    "beskrivelse": "En veiviser for etterlatte. Med samtykke henter den fristene for gravferd og skifte og oversikten over dødsboet, i stedet for at du skriver dem inn selv.",
+    "omfang": {
+      "livssituasjoner": [
+        "dodsfall-og-arv"
+      ],
+      "domener": [
+        "dodsbo"
+      ],
+      "kalender": true
+    },
+    "eksempler": [
+      "Etterlatt fra Kodebakeriet (kodebakeriet.no)"
+    ]
+  }
+]

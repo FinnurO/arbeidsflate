@@ -1,0 +1,227 @@
+/* Felles uttrykk for demoappene. Bevisst nøytralt: systemfont, én hovedfarge per flate, ingen ekte logoer. */
+.flate {
+  --flate-farge: #333;
+  --flate-kontrast: #fff;
+  --flate-bakgrunn: #f6f6f4;
+  --flate-kant: #d9d9d4;
+  --flate-dempet: #5c5c57;
+  min-height: 100vh;
+  background: var(--flate-bakgrunn);
+  color: #1d1d1b;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.flate a {
+  color: inherit;
+}
+
+.skisse {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding: 0.4rem 1.5rem;
+  background: #fff6cc;
+  border-bottom: 1px solid #e6d78a;
+  font-size: 0.8125rem;
+}
+
+.skisselenker {
+  display: flex;
+  gap: 1rem;
+}
+
+.topp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 2rem;
+  padding: 0.9rem 1.5rem;
+  background: var(--flate-farge);
+  color: var(--flate-kontrast);
+}
+
+.merke {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 2px solid currentColor;
+  border-radius: 0.5rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.navn {
+  display: block;
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.undertittel {
+  display: block;
+  font-size: 0.8125rem;
+  opacity: 0.85;
+}
+
+.meny {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.9375rem;
+}
+
+.meny a {
+  color: var(--flate-kontrast);
+  text-decoration: none;
+}
+
+.meny a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+.bruker {
+  margin-inline-start: auto;
+  font-size: 0.8125rem;
+  opacity: 0.9;
+}
+
+.innhold {
+  display: grid;
+  gap: 1rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.bunn {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 2rem;
+  color: var(--flate-dempet);
+  font-size: 0.8125rem;
+}
+
+.kort {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--flate-kant);
+  border-radius: 0.5rem;
+  background: #fff;
+}
+
+.korttittel {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+}
+
+.korthandling {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+/* Hjelpeklasser demoappene kan bruke. */
+.knapp {
+  display: inline-block;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--flate-farge);
+  border-radius: 0.375rem;
+  background: var(--flate-farge);
+  color: var(--flate-kontrast) !important;
+  font: inherit;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.knappSekundar {
+  composes: knapp;
+  background: transparent;
+  color: var(--flate-farge) !important;
+}
+
+.dempet {
+  color: var(--flate-dempet);
+  font-size: 0.875rem;
+}
+
+.rutenett {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  gap: 1rem;
+}
+
+.liste {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.merkelapp {
+  display: inline-block;
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  background: #ecece8;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  align-self: start;
+  flex-shrink: 0;
+}
+
+.samtykke {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1rem 1.25rem;
+  border: 2px dashed var(--flate-farge);
+  border-radius: 0.5rem;
+  background: #fff;
+}
+
+.samtykke h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.samtykke p {
+  margin: 0;
+}
+
+.indeks {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.indekskort {
+  display: grid;
+  gap: 0.4rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--flate-kant);
+  border-top: 0.4rem solid var(--flate-farge);
+  border-radius: 0.5rem;
+  background: #fff;
+  text-decoration: none;
+}
+
+.indekskort h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.indekskort p {
+  margin: 0;
+}

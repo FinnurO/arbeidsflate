@@ -277,5 +277,17 @@
     "tjeneste": "alderspensjon",
     "status": "Completed",
     "opprettet": "2026-11-02T08:00:00+01:00"
+  },
+  {
+    "id": "01938a10-0000-7000-8000-00000000f001",
+    "party": "urn:altinn:person:identifier-no:nora-rahimi",
+    "tittel": "Nabovarsel er sendt for Lykkeveien 12",
+    "sammendrag": "Lyng Arkitekter AS har sendt nabovarsel til 7 naboer på vegne av deg og Jonas. Fristen for merknader er 7. desember. Ingen merknader så langt.",
+    "avsender": "Fellestjenester BYGG",
+    "tjeneste": "fellestjenester-bygg-nabovarsel",
+    "status": "Awaiting",
+    "utvidetStatus": "Venter på merknadsfristen",
+    "frist": "2026-12-07T23:59:00+01:00",
+    "opprettet": "2026-11-23T09:00:00+01:00"
   }
 ]

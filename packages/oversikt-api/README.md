@@ -6,6 +6,9 @@ innholdet kommer fra én domeneuavhengig kontrakt. Status: konsept med mockdata.
 - **Guide** med begreper, flyt, eksempler og hvordan man legger til et domene: [`docs/guide.md`](docs/guide.md)
 - **Referanse** med alle felt og eksempelsvar for Nora og Amir: https://finnuro.github.io/arbeidsflate/api/
   (lages lokalt med `pnpm --filter oversikt-api docs`)
+- **Andre flater og samtykke:** offentlige flater med hjemmel, private med samtykke, i
+  [`docs/arkitektur.md`](docs/arkitektur.md#andre-arbeidsflater-og-samtykke) og
+  [`docs/kilder-samhandling.md`](docs/kilder-samhandling.md). Demoappene ligger på https://finnuro.github.io/arbeidsflate/flater
 
 ## Innhold
 

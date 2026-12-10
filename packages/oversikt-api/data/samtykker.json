@@ -1,0 +1,79 @@
+[
+  {
+    "id": "samtykke-bokfort-bistro",
+    "klient": "bokfort",
+    "retning": "ut",
+    "gittAv": "urn:altinn:person:identifier-no:nora-rahimi",
+    "aktor": "urn:altinn:organization:identifier-no:lykke-bistro",
+    "omfang": {
+      "livssituasjoner": [
+        "starte-og-drive-bedrift"
+      ],
+      "domener": [
+        "virksomhet"
+      ],
+      "kalender": true
+    },
+    "formal": "Vise bedriftens frister og oppgaver mot det offentlige i regnskapssystemet, ved siden av det systemet sender selv.",
+    "gitt": "2026-03-02T10:15:00+01:00",
+    "utloper": "2027-03-01"
+  },
+  {
+    "id": "samtykke-banken-bistro",
+    "klient": "lykke-sparebank",
+    "retning": "ut",
+    "gittAv": "urn:altinn:person:identifier-no:nora-rahimi",
+    "aktor": "urn:altinn:organization:identifier-no:lykke-bistro",
+    "omfang": {
+      "livssituasjoner": [
+        "starte-og-drive-bedrift"
+      ],
+      "domener": [
+        "virksomhet"
+      ],
+      "kalender": true
+    },
+    "formal": "Vise bedriftens frister i nettbanken, så banken kan minne om dem og sette av penger til skatt og avgift.",
+    "gitt": "2026-01-15T08:30:00+01:00",
+    "utloper": "2027-01-15"
+  },
+  {
+    "id": "samtykke-folgesvenn-lea",
+    "klient": "folgesvenn",
+    "retning": "ut",
+    "gittAv": "urn:altinn:person:identifier-no:nora-rahimi",
+    "aktor": "urn:altinn:person:identifier-no:lea-rahimi",
+    "omfang": {
+      "livssituasjoner": [
+        "alvorlig-sykt-barn"
+      ],
+      "domener": [
+        "helse.ytelser",
+        "helse.kommunale-vedtak",
+        "helse.individuell-plan"
+      ],
+      "kalender": true
+    },
+    "formal": "Vise hvor dere er i løpet og fylle ut søknader med opplysninger det offentlige allerede har.",
+    "gitt": "2026-10-20T21:05:00+02:00",
+    "utloper": "2027-04-20"
+  },
+  {
+    "id": "samtykke-banken-laan-2025",
+    "klient": "lykke-sparebank",
+    "retning": "ut",
+    "gittAv": "urn:altinn:person:identifier-no:nora-rahimi",
+    "aktor": "urn:altinn:person:identifier-no:nora-rahimi",
+    "omfang": {
+      "livssituasjoner": [
+        "bygge-om-bolig"
+      ],
+      "domener": [
+        "bolig"
+      ]
+    },
+    "formal": "Følge opp en lånesøknad i 2025. Samtykket har gått ut og vises bare som historikk.",
+    "gitt": "2025-05-10T12:00:00+02:00",
+    "utloper": "2025-06-10"
+  }
+]

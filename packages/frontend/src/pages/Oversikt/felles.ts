@@ -39,6 +39,11 @@ export const handlingSti = (handling: Handling, aktorId?: string) => {
       return tjenesteSti(handling.mal, aktorId);
     case 'dialog':
       return dialogSti(handling.mal);
+    case 'lenke':
+      // «flate:<id>» peker til en av demoappene (andre arbeidsflater), se src/flater.
+      return handling.mal.startsWith('flate:')
+        ? `${PageRoutes.flater}/${handling.mal.slice('flate:'.length)}`
+        : undefined;
     default:
       return undefined;
   }

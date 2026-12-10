@@ -32,8 +32,11 @@ const visningsnavn = (id: AktorId) => {
   return [deler.at(-1), ...deler.slice(0, -1)].join(' ');
 };
 
+// En eiendom er ikke en part i Altinn. Den vises i Min oversikt, men ikke i aktørvelgeren eller innboksen.
 const aktorerFor = (bruker: AktorId) =>
-  kildedata.tilganger.filter((tilgang) => tilgang.bruker === bruker).map((tilgang) => tilgang.aktor);
+  kildedata.tilganger
+    .filter((tilgang) => tilgang.bruker === bruker && !tilgang.aktor.startsWith('urn:altinn:eiendom:'))
+    .map((tilgang) => tilgang.aktor);
 
 export const lagParties = (bruker: AktorId): PartyFieldsFragment[] =>
   aktorerFor(bruker).map((id, indeks) => ({

@@ -19,6 +19,9 @@ export const getPageRouteTitle = (route: PageRoutes): string => {
     [PageRoutes.oversiktAktor]: '',
     [PageRoutes.oversiktTjeneste]: '',
     [PageRoutes.oversiktKalender]: '',
+    [PageRoutes.oversiktSamtykke]: '',
+    [PageRoutes.oversiktDeling]: '',
+    [PageRoutes.flater]: '',
     [PageRoutes.oversiktAktorTjeneste]: '',
   };
   if (routeMap[route]) {

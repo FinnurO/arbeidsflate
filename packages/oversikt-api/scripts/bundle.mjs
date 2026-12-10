@@ -165,7 +165,7 @@ mkdirSync(ut, { recursive: true });
 writeFileSync(join(ut, 'openapi.json'), `${JSON.stringify(samlet, null, 2)}\n`);
 copyFileSync(join(rot, 'docs/referanse.html'), join(ut, 'index.html'));
 
-const dokumenter = ['familien', 'arkitektur', 'guide'];
+const dokumenter = ['familien', 'arkitektur', 'guide', 'kilder-samhandling'];
 mkdirSync(join(ut, 'docs'), { recursive: true });
 copyFileSync(join(rot, 'docs/visning.html'), join(ut, 'docs/index.html'));
 cpSync(join(rot, 'docs/personas'), join(ut, 'docs/personas'), { recursive: true });

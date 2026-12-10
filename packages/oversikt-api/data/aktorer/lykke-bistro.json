@@ -59,6 +59,18 @@
               "tittel": "Registrere i Merverdiavgiftsregisteret",
               "status": "utfort",
               "ansvarlig": "Skatteetaten"
+            },
+            {
+              "id": "systembruker",
+              "tittel": "Gi regnskapssystemet tilgang",
+              "beskrivelse": "Bokført har en systembruker med tilgangspakkene for a-melding og merverdiavgift. Du ser og kan fjerne tilgangen i Altinn.",
+              "status": "utfort",
+              "ansvarlig": "Altinn",
+              "handling": {
+                "tittel": "Se tilgangen i Altinn",
+                "type": "lenke",
+                "mal": "#"
+              }
             }
           ]
         },
@@ -134,6 +146,38 @@
                 "tittel": "Se utkastet",
                 "type": "dialog",
                 "mal": "01938a10-0000-7000-8000-00000000b003"
+              }
+            },
+            {
+              "id": "a-melding-desember",
+              "tittel": "A-melding for desember",
+              "beskrivelse": "Lønnen for desember kjøres i Bokført. A-meldingen sendes med systembrukeren, og kvitteringen kommer i Altinn.",
+              "status": "ikke-startet",
+              "ansvarlig": "Bokført (regnskapssystem)",
+              "frist": "2027-01-05",
+              "bruker": [
+                {
+                  "opplysning": "Ansatte og arbeidsforhold",
+                  "kilde": "a-ordningen"
+                }
+              ],
+              "handling": {
+                "tittel": "Åpne i Bokført",
+                "type": "lenke",
+                "mal": "flate:bokfort"
+              }
+            },
+            {
+              "id": "mva-melding-6-termin",
+              "tittel": "Mva-melding for november og desember (6. termin)",
+              "beskrivelse": "Bokført klargjør meldingen fra regnskapet og sender den med systembrukeren. Kvitteringen kommer i Altinn.",
+              "status": "ikke-startet",
+              "ansvarlig": "Bokført (regnskapssystem)",
+              "frist": "2027-02-10",
+              "handling": {
+                "tittel": "Åpne i Bokført",
+                "type": "lenke",
+                "mal": "flate:bokfort"
               }
             },
             {
@@ -332,6 +376,34 @@
       "initialer": "RF",
       "type": "organisasjon",
       "beskrivelse": "Bare skatt og mva"
+    },
+    {
+      "gruppe": "Systemer og bank",
+      "navn": "Bokført",
+      "initialer": "BF",
+      "type": "organisasjon",
+      "beskrivelse": "Regnskapssystem. Sender a-melding og mva-melding med en systembruker.",
+      "tilstand": {
+        "tekst": "Systembruker med tilgang til a-melding og mva",
+        "type": "info"
+      },
+      "handling": {
+        "tittel": "Åpne i Bokført",
+        "type": "lenke",
+        "mal": "flate:bokfort"
+      }
+    },
+    {
+      "gruppe": "Systemer og bank",
+      "navn": "Lykke Sparebank",
+      "initialer": "LS",
+      "type": "organisasjon",
+      "beskrivelse": "Bedriftskonto. Lønn og mva betales herfra.",
+      "handling": {
+        "tittel": "Åpne i banken",
+        "type": "lenke",
+        "mal": "flate:lykke-sparebank"
+      }
     }
   ]
 }

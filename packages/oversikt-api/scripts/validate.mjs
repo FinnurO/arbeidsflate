@@ -15,6 +15,7 @@ import {
   hentTjenestevurdering,
   lagDomenetyper,
 } from '../src/sammenstill.ts';
+import { erInnenfor, hentSamtykker } from '../src/samtykke.ts';
 
 const rot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const les = (sti) => JSON.parse(readFileSync(join(rot, sti), 'utf8'));
@@ -138,6 +139,8 @@ const kildedata = {
   sammenhenger: les('data/sammenhenger.json'),
   tjenester: les('data/tjenester.json'),
   dialoger: les('data/dialoger.json'),
+  klienter: les('data/klienter.json'),
+  samtykker: les('data/samtykker.json'),
   aktorer: aktorfiler.map((fil) => les(`data/aktorer/${fil}`)),
 };
 sjekk(`${KILDE}Brukere`, kildedata.brukere, 'data/brukere.json');
@@ -145,6 +148,8 @@ sjekk(`${KILDE}Tilganger`, kildedata.tilganger, 'data/tilganger.json');
 sjekk(`${KILDE}Sammenhenger`, kildedata.sammenhenger, 'data/sammenhenger.json');
 sjekk(`${KILDE}Tjenester`, kildedata.tjenester, 'data/tjenester.json');
 sjekk(`${KILDE}Dialoger`, kildedata.dialoger, 'data/dialoger.json');
+sjekk(`${KILDE}Klienter`, kildedata.klienter, 'data/klienter.json');
+sjekk(`${KILDE}Samtykker`, kildedata.samtykker, 'data/samtykker.json');
 for (const [i, fil] of aktorfiler.entries()) sjekk(`${KILDE}Aktorkilde`, kildedata.aktorer[i], `data/aktorer/${fil}`);
 
 // 3. Opplysning.data mot domeneskjemaet, og referanser på tvers av filene.
@@ -197,6 +202,25 @@ for (const { sammenheng } of kildedata.sammenhenger) {
     if (!aktorIder.has(id)) meld('data/sammenhenger.json', `${sammenheng.id}: ukjent aktør ${id}`);
   }
   for (const h of sammenheng.handlinger ?? []) sjekkHandling(h, `data/sammenhenger.json ${sammenheng.id}`);
+}
+
+// 3b. Klienter og samtykker henger sammen med tilgangene.
+const klientIder = new Set(kildedata.klienter.map((k) => k.id));
+if (klientIder.size !== kildedata.klienter.length) meld('data/klienter.json', 'id-ene er ikke unike');
+for (const k of kildedata.klienter) {
+  if ((k.type === 'offentlig') !== (k.grunnlag === 'hjemmel'))
+    meld('data/klienter.json', `${k.id}: offentlige klienter bruker hjemmel, private samtykke`);
+  if (k.grunnlag === 'hjemmel' && !k.hjemmel) meld('data/klienter.json', `${k.id}: mangler hjemmel`);
+}
+for (const s of kildedata.samtykker) {
+  const hvor = `data/samtykker.json ${s.id}`;
+  const klient = kildedata.klienter.find((k) => k.id === s.klient);
+  if (!klient) meld(hvor, `ukjent klient ${s.klient}`);
+  else if (klient.grunnlag !== 'samtykke') meld(hvor, `${klient.id} bruker hjemmel og skal ikke ha samtykke`);
+  else if (s.retning === 'ut' && !erInnenfor(s.omfang, klient.omfang)) meld(hvor, 'omfanget er større enn klientens');
+  else if (s.retning === 'inn' && !klient.deler) meld(hvor, `${klient.id} deler ingenting`);
+  if (!kildedata.tilganger.some((t) => t.bruker === s.gittAv && t.aktor === s.aktor))
+    meld(hvor, 'den som ga samtykket, har ikke tilgang til aktøren');
 }
 
 // 4. Alle svar mocken kan gi, mot kjernen.
@@ -280,6 +304,70 @@ for (const bruker of kildedata.brukere) {
     if (sti === 'GET /kalender') antallHendelser += svar.hendelser.length;
   }
 }
+// 5. Klientene: svarene er gyldige, og en klient ser aldri mer enn den innloggede ser selv.
+const DEMODATO = new Date('2026-11-26T09:00:00+01:00');
+const steg = (oversikt) =>
+  new Set(oversikt.livssituasjoner.flatMap((l) => l.faser.flatMap((f) => f.steg.map((x) => x.id))));
+let antallKlientsvar = 0;
+for (const bruker of kildedata.brukere) {
+  for (const s of hentSamtykker(kildedata, bruker.aktorId, { na: DEMODATO })) {
+    sjekk(`${KJERNE}Samtykkevisning`, s, `GET /samtykker (${bruker.id})`);
+  }
+  for (const klient of kildedata.klienter) {
+    const kontekst = { klient: klient.id, na: DEMODATO };
+    const hvor = `${klient.id} (${bruker.id})`;
+    for (const t of hentTilganger(kildedata, bruker.aktorId, kontekst)) {
+      sjekk(`${KJERNE}Tilgang`, t, `GET /aktorer ${hvor}`);
+      const egen = hentOversikt(kildedata, bruker.aktorId, t.aktor.id);
+      const svar = hentOversikt(kildedata, bruker.aktorId, t.aktor.id, kontekst);
+      antallKlientsvar++;
+      if (svar.status !== 200 || egen.status !== 200) {
+        meld(`oversikt ${hvor} → ${t.aktor.navn}`, svar.melding ?? egen.melding);
+        continue;
+      }
+      sjekk(`${KJERNE}Oversikt`, svar.oversikt, `GET /aktorer/{id}/oversikt ${hvor} → ${t.aktor.navn}`);
+      const egneSteg = steg(egen.oversikt);
+      const egneOpplysninger = new Set(egen.oversikt.opplysninger.map((o) => o.id));
+      for (const id of steg(svar.oversikt))
+        if (!egneSteg.has(id)) meld(hvor, `ser steget ${id}, som den innloggede ikke ser`);
+      for (const o of svar.oversikt.opplysninger)
+        if (!egneOpplysninger.has(o.id)) meld(hvor, `ser opplysningen ${o.id}, som den innloggede ikke ser`);
+      if (svar.oversikt.sammenhenger.length) meld(hvor, 'sammenhengene skal ikke deles med klienter');
+    }
+    const kalender = hentKalender(kildedata, bruker.aktorId, undefined, { domeneskjemaer, kontekst });
+    const egenKalender = hentKalender(kildedata, bruker.aktorId, undefined, { domeneskjemaer });
+    if (kalender.status === 200 && egenKalender.status === 200) {
+      sjekk(`${KJERNE}Kalender`, { hendelser: kalender.hendelser }, `GET /kalender ${hvor}`);
+      // En klient med ansvarlige ser bare dialogfrister fra dem, ikke fra andre etater.
+      const ansvarlige = klient.omfang.ansvarlige?.map((navn) => navn.toLowerCase());
+      for (const h of kalender.hendelser) {
+        const avsender = h.kilde?.virksomhet?.toLowerCase() ?? '';
+        if (ansvarlige && h.id.includes('.dialog.') && !ansvarlige.some((navn) => avsender.includes(navn)))
+          meld(hvor, `ser dialogfristen ${h.id} fra ${h.kilde?.virksomhet}, som ikke er blant de ansvarlige`);
+      }
+      // Kalenderen slår sammen like hendelser fra steg, dialoger og opplysninger. Når klienten ikke ser steget,
+      // kan samme dato dukke opp fra dialogen eller opplysningen i stedet. Det er greit når den innloggede ser kilden.
+      const egne = new Set(egenKalender.hendelser.map((h) => h.id));
+      const synligeKilder = new Set(
+        hentTilganger(kildedata, bruker.aktorId).flatMap((t) => {
+          const o = hentOversikt(kildedata, bruker.aktorId, t.aktor.id);
+          if (o.status !== 200) return [];
+          const slug = t.aktor.id.split(':').pop();
+          return [
+            ...o.oversikt.dialoger.map((d) => `${slug}.dialog.${d.dialogId}`),
+            ...o.oversikt.opplysninger.map((x) => `${slug}.${x.id}`),
+            ...[...steg(o.oversikt)].map((id) => `${slug}.${id}`),
+          ];
+        }),
+      );
+      const kildeTil = (id) => [...synligeKilder].some((kilde) => id === kilde || id.startsWith(`${kilde}.`));
+      for (const h of kalender.hendelser)
+        if (!egne.has(h.id) && !kildeTil(h.id)) meld(hvor, `ser kalenderhendelsen ${h.id}`);
+      antallKlientsvar++;
+    }
+  }
+}
+
 for (const t of kildedata.tjenester) {
   sjekk(`${KJERNE}Tjeneste`, hentTjeneste(kildedata, t.id), `GET /tjenester/${t.id}`);
   antallSvar++;
@@ -292,5 +380,5 @@ if (feil.length) {
   process.exit(1);
 }
 console.log(
-  `OK: openapi.yaml, ${aktorfiler.length + 5} datafiler, ${domenetyper.length} domenetyper i ${Object.keys(domeneskjemaer).length} domener, ${antallKalenderregler} kalenderregler, ${antallSvar} API-svar (${antallHendelser} kalenderhendelser)`,
+  `OK: openapi.yaml, ${aktorfiler.length + 7} datafiler, ${kildedata.klienter.length} klienter (${antallKlientsvar} klientsvar), ${domenetyper.length} domenetyper i ${Object.keys(domeneskjemaer).length} domener, ${antallKalenderregler} kalenderregler, ${antallSvar} API-svar (${antallHendelser} kalenderhendelser)`,
 );

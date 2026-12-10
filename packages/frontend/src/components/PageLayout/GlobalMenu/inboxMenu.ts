@@ -8,6 +8,7 @@ import {
   DocPencilIcon,
   ExternalLinkIcon,
   FileCheckmarkIcon,
+  HandshakeIcon,
   HeartIcon,
   HouseIcon,
   InboxFillIcon,
@@ -134,7 +135,11 @@ export function buildInboxMenu({
       size: 'lg',
       icon: HouseIcon,
       title: t('sidebar.oversikt'),
-      selected: isRouteSelected(pathname, PageRoutes.oversikt) && pathname !== PageRoutes.oversiktKalender,
+      selected:
+        isRouteSelected(pathname, PageRoutes.oversikt) &&
+        ![PageRoutes.oversiktKalender, PageRoutes.oversiktDeling, PageRoutes.oversiktSamtykke].includes(
+          pathname as PageRoutes,
+        ),
       expanded: true,
       as: createMenuItemComponent({
         to: PageRoutes.oversikt + pruneSearchQueryParams(currentSearchQuery),
@@ -150,6 +155,18 @@ export function buildInboxMenu({
           selected: pathname === PageRoutes.oversiktKalender,
           as: createMenuItemComponent({
             to: PageRoutes.oversiktKalender + pruneSearchQueryParams(currentSearchQuery),
+          }),
+        },
+        {
+          id: 'oversikt-deling',
+          size: 'md',
+          'data-testid': 'sidebar-oversikt-deling',
+          groupId: 'oversikt',
+          icon: HandshakeIcon,
+          title: t('sidebar.deling'),
+          selected: pathname === PageRoutes.oversiktDeling || pathname === PageRoutes.oversiktSamtykke,
+          as: createMenuItemComponent({
+            to: PageRoutes.oversiktDeling + pruneSearchQueryParams(currentSearchQuery),
           }),
         },
       ],

@@ -78,6 +78,19 @@
     }
   },
   {
+    "bruker": "urn:altinn:person:identifier-no:nora-rahimi",
+    "aktor": "urn:altinn:eiendom:identifier-no:lykkeveien-12",
+    "rolle": "eier",
+    "rolletekst": "Bygge om huset · Du er eier",
+    "hjemmel": {
+      "beskrivelse": "Du og Jonas er hjemmelshavere",
+      "kilde": {
+        "virksomhet": "Kartverket",
+        "system": "Grunnboken"
+      }
+    }
+  },
+  {
     "bruker": "urn:altinn:person:identifier-no:amir-rahimi",
     "aktor": "urn:altinn:person:identifier-no:amir-rahimi",
     "rolle": "selv",

@@ -426,11 +426,39 @@
   {
     "id": "tt-kort",
     "tittel": "TT-kort (tilrettelagt transport)",
-    "beskrivelse": "Rabatterte reiser med drosje for deg som ikke kan bruke vanlig kollektivtransport.",
+    "beskrivelse": "Rabatterte reiser med drosje eller tilrettelagt transport for deg som ikke kan bruke vanlig kollektivtransport. Fylkeskommunen bestemmer reglene, og de varierer mellom fylkene.",
     "ansvarlig": "Lykke fylkeskommune",
     "livshendelser": [
-      "bli-eldre"
-    ]
+      "bli-eldre",
+      "tt-kort"
+    ],
+    "krav": [
+      {
+        "tittel": "Varig og alvorlig funksjonsnedsettelse",
+        "beskrivelse": "Som gjør at du ikke kan bruke vanlig kollektivtransport."
+      },
+      {
+        "tittel": "Legeerklæring",
+        "beskrivelse": "Kan ikke være eldre enn 6 måneder."
+      },
+      {
+        "tittel": "Søknaden sendes til bostedskommunen",
+        "beskrivelse": "Kommunen sender den videre til fylkeskommunen."
+      }
+    ],
+    "resultat": "Vedtak og TT-kort med et årlig beløp etter sone. Du betaler en egenandel per tur.",
+    "relaterte": [
+      {
+        "tittel": "Flytte",
+        "relasjon": "ny adresse må meldes"
+      },
+      {
+        "tjenesteId": "parkeringstillatelse",
+        "tittel": "Parkeringstillatelse for forflytningshemmede",
+        "relasjon": "kan bruke samme legeerklæring"
+      }
+    ],
+    "kontaktpunkt": "TT-kontoret, Lykke fylkeskommune"
   },
   {
     "id": "dagsenter",
@@ -505,6 +533,200 @@
     "livshendelser": [
       "dodsfall-og-arv",
       "bli-eldre"
+    ]
+  },
+  {
+    "id": "byggesoknad",
+    "katalogUri": "https://lovdata.no/lov/2008-06-27-71/%C2%A721-7",
+    "tittel": "Søknad om tillatelse til tiltak (byggesøknad)",
+    "beskrivelse": "Ombygging, tilbygg og påbygg krever som regel at et foretak med ansvarsrett søker for deg. Søknaden og nabovarselet sendes ofte gjennom Fellestjenester BYGG.",
+    "ansvarlig": "Lykke kommune, byggesak",
+    "livshendelser": [
+      "bygge-om-bolig"
+    ],
+    "krav": [
+      {
+        "tittel": "Ansvarlig søker",
+        "beskrivelse": "Et foretak med ansvarsrett søker på vegne av eierne (plan- og bygningsloven § 20-3)."
+      },
+      {
+        "tittel": "Nabovarsel",
+        "beskrivelse": "Naboene har minst 2 uker på å komme med merknader før søknaden sendes (§ 21-3)."
+      },
+      {
+        "tittel": "Tegninger, situasjonsplan og redegjørelse for tiltaket"
+      }
+    ],
+    "resultat": "Rammetillatelse innen 12 uker. Igangsettingstillatelse og ferdigattest innen 3 uker hver. Uten nabomerknader og uten samtykke fra andre myndigheter er fristen for en søknad i ett trinn 3 uker (§ 21-7).",
+    "relaterte": [
+      {
+        "tjenesteId": "nav-tilskudd-ombygging",
+        "tittel": "Tilskudd til ombygging",
+        "relasjon": "Nav vil se tegningene"
+      },
+      {
+        "tjenesteId": "tilskudd-tilpasning",
+        "tittel": "Tilskudd til tilpasning av bolig",
+        "relasjon": "kommunen vil se kostnadsoverslaget"
+      }
+    ],
+    "kontaktpunkt": "Byggesak, Lykke kommune"
+  },
+  {
+    "id": "tilskudd-utredning-prosjektering",
+    "tittel": "Tilskudd til utredning og prosjektering",
+    "beskrivelse": "Kommunen kan gi tilskudd til å få hjelp av fagfolk til å utrede og prosjektere en tilpasning av boligen, før dere søker om selve ombyggingen.",
+    "ansvarlig": "Lykke kommune",
+    "livshendelser": [
+      "bygge-om-bolig",
+      "alvorlig-sykt-barn"
+    ],
+    "krav": [
+      {
+        "tittel": "Noen i husstanden har nedsatt funksjonsevne"
+      }
+    ],
+    "relaterte": [
+      {
+        "tjenesteId": "tilskudd-tilpasning",
+        "tittel": "Tilskudd til tilpasning av bolig",
+        "relasjon": "kommer etterpå"
+      }
+    ]
+  },
+  {
+    "id": "tilskudd-tilpasning",
+    "tittel": "Tilskudd til tilpasning av bolig",
+    "beskrivelse": "Behovsprøvd tilskudd fra kommunen for å tilpasse boligen til noen med nedsatt funksjonsevne. Kan kombineres med startlån og med tilskudd fra Nav.",
+    "ansvarlig": "Lykke kommune",
+    "livshendelser": [
+      "bygge-om-bolig",
+      "alvorlig-sykt-barn",
+      "bli-eldre"
+    ],
+    "krav": [
+      {
+        "tittel": "Noen i husstanden har nedsatt funksjonsevne"
+      },
+      {
+        "tittel": "Behovsprøvd",
+        "beskrivelse": "Kommunen ser på husstandens inntekt og formue."
+      },
+      {
+        "tittel": "Søk før arbeidet starter"
+      }
+    ],
+    "resultat": "Vedtak om tilskudd, som kan inngå i finansieringsplanen i banken.",
+    "relaterte": [
+      {
+        "tjenesteId": "tilskudd-utredning-prosjektering",
+        "tittel": "Tilskudd til utredning og prosjektering",
+        "relasjon": "kommer ofte først"
+      },
+      {
+        "tjenesteId": "nav-tilskudd-ombygging",
+        "tittel": "Tilskudd til ombygging fra Nav",
+        "relasjon": "kan kombineres"
+      }
+    ],
+    "kontaktpunkt": "Tildelingskontoret, Lykke kommune"
+  },
+  {
+    "id": "nav-tilskudd-ombygging",
+    "katalogUri": "https://www.nav.no/tilskudd-til-ombygging",
+    "tittel": "Tilskudd til ombygging",
+    "beskrivelse": "Nav kan gi tilskudd til å bygge om boligen i stedet for trappeheis, løfteplattform eller rampe. Kommunens ergoterapeut søker, og hjelpemiddelsentralen fatter vedtak.",
+    "ansvarlig": "Nav hjelpemiddelsentral",
+    "livshendelser": [
+      "bygge-om-bolig",
+      "alvorlig-sykt-barn",
+      "bli-eldre"
+    ],
+    "krav": [
+      {
+        "tittel": "Funksjonsnedsettelsen varer mer enn 2 år"
+      },
+      {
+        "tittel": "Søknad gjennom kommunens ergoterapeut"
+      },
+      {
+        "tittel": "Arbeidet starter ikke før vedtaket foreligger"
+      }
+    ],
+    "resultat": "Vedtak om tilskudd. Kan inngå i en felles finansieringsplan med kommunen, Husbanken og banken.",
+    "relaterte": [
+      {
+        "tjenesteId": "hjelpemidler",
+        "tittel": "Hjelpemidler",
+        "relasjon": "søkes på samme måte"
+      },
+      {
+        "tjenesteId": "tilskudd-tilpasning",
+        "tittel": "Tilskudd til tilpasning av bolig",
+        "relasjon": "kan kombineres"
+      }
+    ],
+    "kontaktpunkt": "Nav hjelpemiddelsentral, gjennom ergoterapeuten i kommunen"
+  },
+  {
+    "id": "enova-stotte",
+    "katalogUri": "https://www.enova.no/privat/",
+    "tittel": "Støtte til energitiltak i boligen",
+    "beskrivelse": "Enova gir støtte til blant annet etterisolering, vinduer og dører, væske-til-vann- og luft-til-vann-varmepumpe, balansert ventilasjon, solceller og energirådgivning.",
+    "ansvarlig": "Enova",
+    "livshendelser": [
+      "bygge-om-bolig"
+    ],
+    "krav": [
+      {
+        "tittel": "Søk før du starter"
+      },
+      {
+        "tittel": "Fakturaene må være datert etter vedtaket"
+      }
+    ],
+    "resultat": "Vedtak om støtte. Pengene betales ut når tiltaket er ferdig og dokumentert."
+  },
+  {
+    "id": "husbanken-aldersvennlig",
+    "katalogUri": "https://www.regjeringen.no/no/aktuelt/fra-i-dag-kan-du-soke-tilskudd-for-aldersvennlig-oppgradering-av-egen-bolig/id3172991/",
+    "tittel": "Tilskudd til aldersvennlig oppgradering",
+    "beskrivelse": "Fra 21. september 2026 kan du søke Husbanken om tilskudd til å gjøre din egen bolig bedre egnet til å bli gammel i.",
+    "ansvarlig": "Husbanken",
+    "livshendelser": [
+      "bygge-om-bolig",
+      "bli-eldre"
+    ],
+    "krav": [
+      {
+        "tittel": "Gjelder egen bolig"
+      },
+      {
+        "tittel": "Tiltaket er ikke påbegynt"
+      }
+    ],
+    "resultat": "25 prosent av kostnaden, inntil 75 000 kroner."
+  },
+  {
+    "id": "flyttemelding",
+    "tittel": "Melde flytting",
+    "beskrivelse": "Når du flytter, melder du ny adresse til Folkeregisteret. Offentlige etater får den nye adressen derfra.",
+    "ansvarlig": "Skatteetaten",
+    "livshendelser": [
+      "flytte",
+      "bli-eldre"
+    ],
+    "krav": [
+      {
+        "tittel": "Senest 8 dager etter at du har flyttet"
+      }
+    ],
+    "relaterte": [
+      {
+        "tjenesteId": "tt-kort",
+        "tittel": "TT-kort",
+        "relasjon": "ny adresse kan gi ny sone"
+      }
     ]
   }
 ]

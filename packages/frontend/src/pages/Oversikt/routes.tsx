@@ -35,3 +35,35 @@ export const KalenderSideRoute = () => (
     <KalenderSidePage />
   </Suspense>
 );
+
+const SamtykkeSidePage = lazy(() => import('./Samtykke.tsx').then(({ SamtykkeSide }) => ({ default: SamtykkeSide })));
+const DelingSidePage = lazy(() => import('./Samtykke.tsx').then(({ DelingSide }) => ({ default: DelingSide })));
+// Demoappene (andre arbeidsflater) ligger utenfor Altinn-rammen.
+const FlaterPage = lazy(() =>
+  import('../../flater/FlaterIndeks.tsx').then(({ FlaterIndeks }) => ({ default: FlaterIndeks })),
+);
+const FlatePage = lazy(() => import('../../flater/FlaterIndeks.tsx').then(({ FlateSide }) => ({ default: FlateSide })));
+
+export const SamtykkeSideRoute = () => (
+  <Suspense fallback={null}>
+    <SamtykkeSidePage />
+  </Suspense>
+);
+
+export const DelingSideRoute = () => (
+  <Suspense fallback={null}>
+    <DelingSidePage />
+  </Suspense>
+);
+
+export const FlaterRoute = () => (
+  <Suspense fallback={null}>
+    <FlaterPage />
+  </Suspense>
+);
+
+export const FlateRoute = () => (
+  <Suspense fallback={null}>
+    <FlatePage />
+  </Suspense>
+);

@@ -1,0 +1,476 @@
+{
+  "$kommentar": "Private data som bare Familietavla eier. De kommer ikke fra Oversikt-API-et. Familietavla viser dem sammen med offentlige datoer når familien har samtykket i Min oversikt, og deler dem tilbake til Min oversikt med et samtykke med retning inn. Gjentakende avtaler har ukedager (1 er mandag, 7 er søndag) og perioder, og gjøres om til enkeltforekomster i mocken.",
+  "familie": [
+    {
+      "id": "nora",
+      "navn": "Nora",
+      "beskrivelse": "Mamma. Daglig leder i Lykke Bistro.",
+      "farge": "#b4235a",
+      "folger": true
+    },
+    {
+      "id": "jonas",
+      "navn": "Jonas",
+      "beskrivelse": "Pappa. Styreleder i Lykke Bistro. Har ingen egen innlogging i demoen.",
+      "farge": "#1f5fa8",
+      "folger": true
+    },
+    {
+      "id": "amir",
+      "navn": "Amir",
+      "beskrivelse": "12 år, 7. trinn på Lykke barneskole.",
+      "farge": "#2e7d32"
+    },
+    {
+      "id": "lea",
+      "navn": "Lea",
+      "beskrivelse": "5 år, Lykke barnehage.",
+      "farge": "#b35900"
+    },
+    {
+      "id": "parvin",
+      "navn": "Parvin",
+      "beskrivelse": "Mormor. Nora har fullmakt for henne.",
+      "farge": "#00796b"
+    }
+  ],
+  "koblinger": [
+    {
+      "aktor": "urn:altinn:person:identifier-no:nora-rahimi",
+      "navn": "Nora",
+      "person": "nora",
+      "deltakere": [
+        "nora"
+      ],
+      "omfang": {
+        "domener": [
+          "helse.timeavtaler"
+        ],
+        "kalender": true
+      },
+      "formal": "Vise timene dine ved siden av familiens avtaler i familiekalenderen.",
+      "hvaDuFar": "Timene dine hos helsetjenesten vises i familiekalenderen, så dere ser om de krasjer med vakter og henting."
+    },
+    {
+      "aktor": "urn:altinn:person:identifier-no:amir-rahimi",
+      "navn": "Amir",
+      "person": "amir",
+      "deltakere": [
+        "amir",
+        "nora",
+        "jonas"
+      ],
+      "omfang": {
+        "livssituasjoner": [
+          "barn-og-skole"
+        ],
+        "domener": [
+          "skole"
+        ],
+        "kalender": true
+      },
+      "formal": "Vise frister og samtaler fra skolen i familiekalenderen.",
+      "hvaDuFar": "Frister fra skolen, som samtykke til leirskole og tid for utviklingssamtale, vises i familiekalenderen."
+    },
+    {
+      "aktor": "urn:altinn:person:identifier-no:lea-rahimi",
+      "navn": "Lea",
+      "person": "lea",
+      "deltakere": [
+        "lea",
+        "nora",
+        "jonas"
+      ],
+      "omfang": {
+        "livssituasjoner": [
+          "alvorlig-sykt-barn"
+        ],
+        "domener": [
+          "helse.timeavtaler",
+          "helse.individuell-plan"
+        ],
+        "kalender": true
+      },
+      "formal": "Vise Leas timer, møter og frister i familiekalenderen, så dere ser hvem som kan bli med.",
+      "hvaDuFar": "Timene på sykehuset, ansvarsgruppemøtet og fristene fra Nav og kommunen vises sammen med vaktene deres, og Familietavla sier fra når noe krasjer."
+    },
+    {
+      "aktor": "urn:altinn:person:identifier-no:parvin-rahimi",
+      "navn": "Parvin",
+      "person": "parvin",
+      "deltakere": [
+        "parvin",
+        "nora"
+      ],
+      "omfang": {
+        "livssituasjoner": [
+          "eldre-og-hjelp-i-hverdagen",
+          "tt-kort"
+        ],
+        "domener": [
+          "helse.timeavtaler",
+          "pensjon"
+        ],
+        "kalender": true
+      },
+      "formal": "Vise Parvins timer, besøk fra kommunen og utbetalinger i familiekalenderen.",
+      "hvaDuFar": "Legetimer, vurderingsbesøket fra kommunen og når pensjonen kommer, vises i familiekalenderen."
+    },
+    {
+      "aktor": "urn:altinn:eiendom:identifier-no:lykkeveien-12",
+      "navn": "Lykkeveien 12",
+      "farge": "#6d4c41",
+      "deltakere": [
+        "nora",
+        "jonas"
+      ],
+      "omfang": {
+        "livssituasjoner": [
+          "bygge-om-bolig"
+        ],
+        "domener": [
+          "bolig"
+        ],
+        "kalender": true
+      },
+      "formal": "Vise møter og frister for ombyggingen av huset i familiekalenderen.",
+      "hvaDuFar": "Befaringer, nabovarsel, søknadsfrister for tilskudd og møtet i banken vises i familiekalenderen."
+    }
+  ],
+  "avtaler": [
+    {
+      "id": "vakt-nora",
+      "tittel": "Vakt på Lykke Bistro",
+      "kategori": "jobb",
+      "gjelder": [
+        "nora"
+      ],
+      "sted": "Lykke Bistro",
+      "fra": "11:00",
+      "til": "19:00",
+      "ukedager": [
+        4,
+        6
+      ],
+      "perioder": [
+        {
+          "fra": "2026-12-01",
+          "til": "2026-12-23"
+        },
+        {
+          "fra": "2027-01-04",
+          "til": "2027-01-10"
+        }
+      ]
+    },
+    {
+      "id": "vakt-jonas",
+      "tittel": "Vakt på Lykke Bistro",
+      "kategori": "jobb",
+      "gjelder": [
+        "jonas"
+      ],
+      "sted": "Lykke Bistro",
+      "fra": "10:00",
+      "til": "18:00",
+      "ukedager": [
+        1,
+        2
+      ],
+      "perioder": [
+        {
+          "fra": "2026-12-01",
+          "til": "2026-12-23"
+        },
+        {
+          "fra": "2027-01-04",
+          "til": "2027-01-10"
+        }
+      ]
+    },
+    {
+      "id": "kveldsvakt-jonas",
+      "tittel": "Kveldsvakt på Lykke Bistro",
+      "kategori": "jobb",
+      "gjelder": [
+        "jonas"
+      ],
+      "sted": "Lykke Bistro",
+      "fra": "16:00",
+      "til": "23:00",
+      "ukedager": [
+        5
+      ],
+      "perioder": [
+        {
+          "fra": "2026-12-01",
+          "til": "2026-12-23"
+        },
+        {
+          "fra": "2027-01-04",
+          "til": "2027-01-10"
+        }
+      ]
+    },
+    {
+      "id": "regnskap-nora",
+      "tittel": "Møte med regnskapsføreren om årsoppgjøret",
+      "kategori": "jobb",
+      "gjelder": [
+        "nora"
+      ],
+      "sted": "Lykke Bistro",
+      "dato": "2026-12-10",
+      "fra": "09:30",
+      "til": "11:00"
+    },
+    {
+      "id": "julebord",
+      "tittel": "Julebord for de ansatte",
+      "kategori": "jobb",
+      "gjelder": [
+        "nora",
+        "jonas"
+      ],
+      "sted": "Lykke Bistro",
+      "beskrivelse": "Restauranten er stengt på søndager, så julebordet holdes der.",
+      "dato": "2026-12-13",
+      "fra": "18:00",
+      "til": "23:00"
+    },
+    {
+      "id": "bistro-stengt",
+      "tittel": "Lykke Bistro holder stengt",
+      "kategori": "ferie",
+      "gjelder": [
+        "nora",
+        "jonas"
+      ],
+      "dato": "2026-12-24",
+      "tilDato": "2027-01-03"
+    },
+    {
+      "id": "fotball",
+      "tittel": "Fotballtrening",
+      "kategori": "fritid",
+      "gjelder": [
+        "amir"
+      ],
+      "sted": "Lykkehallen",
+      "fra": "17:30",
+      "til": "19:00",
+      "ukedager": [
+        2,
+        4
+      ],
+      "perioder": [
+        {
+          "fra": "2026-12-01",
+          "til": "2026-12-17"
+        },
+        {
+          "fra": "2027-01-05",
+          "til": "2027-01-10"
+        }
+      ]
+    },
+    {
+      "id": "fotballkamp",
+      "tittel": "Fotballkamp, bortekamp",
+      "kategori": "fritid",
+      "gjelder": [
+        "amir"
+      ],
+      "sted": "Nabobyen kunstgress",
+      "beskrivelse": "Samkjøring. Treneren kjører.",
+      "dato": "2026-12-05",
+      "fra": "12:00",
+      "til": "13:30"
+    },
+    {
+      "id": "korps",
+      "tittel": "Korpsøvelse",
+      "kategori": "fritid",
+      "gjelder": [
+        "amir"
+      ],
+      "sted": "Lykke barneskole, musikkrommet",
+      "fra": "18:00",
+      "til": "19:30",
+      "ukedager": [
+        3
+      ],
+      "perioder": [
+        {
+          "fra": "2026-12-01",
+          "til": "2026-12-16"
+        },
+        {
+          "fra": "2027-01-06",
+          "til": "2027-01-10"
+        }
+      ],
+      "unntak": [
+        "2026-12-16"
+      ]
+    },
+    {
+      "id": "julekonsert",
+      "tittel": "Julekonsert med skolekorpset",
+      "kategori": "fritid",
+      "gjelder": [
+        "amir",
+        "nora",
+        "jonas"
+      ],
+      "sted": "Lykke kirke",
+      "beskrivelse": "Amir spiller. Oppmøte kl. 17.30 for korpset.",
+      "dato": "2026-12-16",
+      "fra": "18:00",
+      "til": "19:30"
+    },
+    {
+      "id": "bursdagsselskap",
+      "tittel": "Bursdagsselskap hos Elias",
+      "kategori": "bursdag",
+      "gjelder": [
+        "amir"
+      ],
+      "dato": "2026-12-12",
+      "fra": "14:00",
+      "til": "17:00"
+    },
+    {
+      "id": "skole-juleferie",
+      "tittel": "Juleferie fra skolen",
+      "kategori": "ferie",
+      "gjelder": [
+        "amir"
+      ],
+      "dato": "2026-12-21",
+      "tilDato": "2027-01-03"
+    },
+    {
+      "id": "skolestart",
+      "tittel": "Skolen begynner igjen",
+      "kategori": "skole",
+      "gjelder": [
+        "amir"
+      ],
+      "dato": "2027-01-04"
+    },
+    {
+      "id": "lucia",
+      "tittel": "Luciafeiring i barnehagen",
+      "kategori": "barnehage",
+      "gjelder": [
+        "lea",
+        "nora"
+      ],
+      "sted": "Lykke barnehage",
+      "beskrivelse": "Foreldre er velkomne til luciatoget.",
+      "dato": "2026-12-11",
+      "fra": "09:00",
+      "til": "10:00"
+    },
+    {
+      "id": "juleavslutning-bhg",
+      "tittel": "Juleavslutning i barnehagen",
+      "kategori": "barnehage",
+      "gjelder": [
+        "lea",
+        "jonas"
+      ],
+      "sted": "Lykke barnehage",
+      "dato": "2026-12-17",
+      "fra": "15:00",
+      "til": "16:30"
+    },
+    {
+      "id": "bhg-romjul",
+      "tittel": "Barnehagen holder stengt i romjula",
+      "kategori": "barnehage",
+      "gjelder": [
+        "lea"
+      ],
+      "dato": "2026-12-28",
+      "tilDato": "2026-12-31"
+    },
+    {
+      "id": "bhg-planlegging",
+      "tittel": "Planleggingsdag i barnehagen",
+      "kategori": "barnehage",
+      "gjelder": [
+        "lea"
+      ],
+      "dato": "2027-01-04"
+    },
+    {
+      "id": "sondagsmiddag",
+      "tittel": "Søndagsmiddag med mormor",
+      "kategori": "privat",
+      "gjelder": [
+        "parvin",
+        "nora",
+        "jonas",
+        "amir",
+        "lea"
+      ],
+      "sted": "Hjemme",
+      "dato": "2026-12-06",
+      "fra": "17:00",
+      "til": "19:00"
+    },
+    {
+      "id": "jonas-bursdag",
+      "tittel": "Jonas har bursdag",
+      "kategori": "bursdag",
+      "gjelder": [
+        "jonas"
+      ],
+      "dato": "2026-12-18"
+    },
+    {
+      "id": "parvin-flytter",
+      "tittel": "Parvin flytter inn i gjesterommet",
+      "kategori": "flytting",
+      "gjelder": [
+        "parvin",
+        "nora",
+        "jonas",
+        "amir"
+      ],
+      "sted": "Hjemme",
+      "beskrivelse": "Parvin bor hos oss fra nå, så hun slipper å være alene i jula. Hun får sin egen del når huset er bygd om. Flyttemeldingen til Folkeregisteret sendes først da.",
+      "dato": "2026-12-20",
+      "fra": "11:00",
+      "til": "15:00"
+    },
+    {
+      "id": "julaften",
+      "tittel": "Julaften hjemme",
+      "kategori": "privat",
+      "gjelder": [
+        "nora",
+        "jonas",
+        "amir",
+        "lea",
+        "parvin"
+      ],
+      "dato": "2026-12-24"
+    },
+    {
+      "id": "nyttarsaften",
+      "tittel": "Nyttårsaften hos Sara",
+      "kategori": "privat",
+      "gjelder": [
+        "nora",
+        "jonas",
+        "amir",
+        "lea",
+        "parvin"
+      ],
+      "dato": "2026-12-31"
+    }
+  ]
+}

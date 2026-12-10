@@ -187,9 +187,18 @@ const butikk = (a) => {
   return `<rect x="46" y="92" width="108" height="100" fill="#fbf7f2"/><rect x="40" y="70" width="120" height="24" fill="${a.aksent}"/>${striper}${buer}<rect x="56" y="54" width="88" height="16" rx="3" fill="${BLEKK}"/><text x="100" y="66" font-size="9.5" font-weight="700" fill="#fff" text-anchor="middle" letter-spacing="1.2">LYKKE BISTRO</text><rect x="58" y="112" width="40" height="34" rx="3" fill="#cfe3f5"/><path d="M58 129 H98 M78 112 V146" stroke="#fff" stroke-width="2"/><rect x="108" y="112" width="34" height="80" rx="3" fill="#6b4a36"/><circle cx="135" cy="152" r="2.4" fill="#e0b64a"/><rect x="62" y="158" width="32" height="20" rx="3" fill="${a.aksent}" opacity=".85"/><path d="M68 168 h20" stroke="#fff" stroke-width="2"/><rect x="30" y="192" width="140" height="10" fill="#c7ccd3"/>`;
 };
 
+// Et hus med et nytt tilbygg på bakkeplan (stiplet) og en rampe til inngangen.
+const hus = (a) =>
+  `<rect x="0" y="176" width="200" height="30" fill="#c9d8b6"/><path d="M38 104 L92 60 L146 104 Z" fill="${a.aksent}"/><rect x="48" y="102" width="88" height="76" fill="#fbf7f2"/><rect x="60" y="116" width="24" height="22" rx="2" fill="#cfe3f5"/><rect x="100" y="116" width="24" height="22" rx="2" fill="#cfe3f5"/><rect x="82" y="146" width="22" height="32" rx="2" fill="#6b4a36"/><rect x="136" y="128" width="40" height="50" fill="${a.lys}" stroke="${a.aksent}" stroke-width="2.5" stroke-dasharray="6 4"/><rect x="146" y="140" width="20" height="16" rx="2" fill="#cfe3f5"/><path d="M104 178 L130 166 L130 178 Z" fill="#9aa5b1"/><rect x="132" y="120" width="48" height="8" fill="${BLEKK}" opacity=".85"/>`;
+
 const avatar = (a, cx, cy, r, id) => {
   const skala = r / 100;
-  const innhold = a.type === 'virksomhet' ? butikk(a) : `${harBak(a)}${klaer(a)}${ansikt(a)}${harForan(a)}`;
+  const innhold =
+    a.type === 'virksomhet'
+      ? butikk(a)
+      : a.type === 'eiendom'
+        ? hus(a)
+        : `${harBak(a)}${klaer(a)}${ansikt(a)}${harForan(a)}`;
   const filter = a.dempet ? ` filter="url(#dempet-${id})"` : '';
   return `<defs><clipPath id="klipp-${id}"><circle cx="100" cy="100" r="100"/></clipPath>${a.dempet ? `<filter id="dempet-${id}"><feColorMatrix type="saturate" values="0.35"/></filter>` : ''}</defs><g transform="translate(${cx - r} ${cy - r}) scale(${skala})"><circle cx="100" cy="100" r="100" fill="${a.bakgrunn}"/><g clip-path="url(#klipp-${id})"${filter}>${innhold}</g><circle cx="100" cy="100" r="98.5" fill="none" stroke="#ffffff" stroke-width="3"/></g>`;
 };

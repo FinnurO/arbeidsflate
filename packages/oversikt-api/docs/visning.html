@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Min oversikt – dokumentasjon</title>
-    <!-- Enkel visning av Markdown-dokumentene i docs/ for GitHub Pages: ?side=familien|arkitektur|guide -->
+    <!-- Enkel visning av Markdown-dokumentene i docs/ for GitHub Pages: ?side=familien|arkitektur|guide|kilder-samhandling -->
     <style>
       :root {
         color-scheme: light dark;
@@ -183,6 +183,7 @@
           <a href="?side=familien" data-side="familien">Familien og personas</a>
           <a href="?side=arkitektur" data-side="arkitektur">Arkitektur</a>
           <a href="?side=guide" data-side="guide">API-guide</a>
+          <a href="?side=kilder-samhandling" data-side="kilder-samhandling">Offentlig og privat</a>
         </nav>
         <nav aria-label="Videre">
           <a class="ekstern" href="../?mock=true&amp;playwrightId=rahimi-berg">Åpne demoen</a>
@@ -197,7 +198,7 @@
     <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
     <script>
-      const SIDER = ['familien', 'arkitektur', 'guide'];
+      const SIDER = ['familien', 'arkitektur', 'guide', 'kilder-samhandling'];
       const REPO = 'https://github.com/FinnurO/arbeidsflate/blob/main/packages/oversikt-api/docs/';
       const params = new URLSearchParams(location.search);
       const side = SIDER.includes(params.get('side')) ? params.get('side') : 'familien';
@@ -230,7 +231,7 @@
         for (const lenke of innhold.querySelectorAll('a[href]')) {
           const href = lenke.getAttribute('href');
           if (/^([a-z][a-z0-9+.-]*:|#|\/\/)/i.test(href)) continue;
-          const dok = href.match(/^(?:\.\/)?(familien|arkitektur|guide)\.md(#.*)?$/);
+          const dok = href.match(/^(?:\.\/)?(familien|arkitektur|guide|kilder-samhandling)\.md(#.*)?$/);
           if (dok) {
             lenke.setAttribute('href', `?side=${dok[1]}${dok[2] ?? ''}`);
           } else {

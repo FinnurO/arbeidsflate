@@ -8,7 +8,9 @@
       "undertittel": "44 år · daglig leder i Lykke Bistro AS · mor til Amir og Lea",
       "etikett": "Persona · den som holder alt sammen",
       "roller": ["Amir og Lea · foresatt", "Lykke Bistro · daglig leder", "Parvin · fullmektig", "Dødsboet · arving"],
-      "sitat": { "tekst": "Jeg bruker kveldene på å finne ut hvem jeg skal svare først." },
+      "sitat": {
+        "tekst": "Jeg bruker kveldene på å finne ut hvem jeg skal svare først."
+      },
       "situasjon": "Står i fem livssituasjoner på én gang: et alvorlig sykt barn, en far som nettopp døde, en mor som trenger hjelp, en sønn på vei til ungdomsskolen og en restaurant som skal drives videre.",
       "behov": [
         "Se alt som haster på ett sted",
@@ -55,7 +57,9 @@
       "undertittel": "46 år · kokk og styreleder i Lykke Bistro AS · far til Amir og Lea",
       "etikett": "Persona · den andre forelderen",
       "roller": ["Amir og Lea · foresatt", "Lykke Bistro · styreleder"],
-      "sitat": { "tekst": "Nora har oversikten. Jeg vil ta min del uten å måtte spørre henne om alt." },
+      "sitat": {
+        "tekst": "Nora har oversikten. Jeg vil ta min del uten å måtte spørre henne om alt."
+      },
       "situasjon": "Deler omsorgen for Lea med Nora og søker pleiepenger selv. Står på kjøkkenet det meste av dagen. Har ikke tilgang til Parvin eller dødsboet, fordi han verken er arving eller har fullmakt.",
       "behov": [
         "Se det samme som Nora om barna",
@@ -96,7 +100,9 @@
       "undertittel": "12 år · 7. trinn ved Lykke barneskole · storebror til Lea",
       "etikett": "Persona · barnet som ser sin egen oversikt",
       "roller": ["Ser bare seg selv", "Foreldrene er foresatte"],
-      "sitat": { "tekst": "Alle snakker om Lea. Jeg vil bare vite hva jeg skal levere." },
+      "sitat": {
+        "tekst": "Alle snakker om Lea. Jeg vil bare vite hva jeg skal levere."
+      },
       "situasjon": "Skal begynne på ungdomsskolen til høsten. Lillesøsteren er alvorlig syk og bestefaren er død, og mye av oppmerksomheten hjemme går til Lea.",
       "behov": [
         "Egne skoleoppgaver med enkle ord",
@@ -137,8 +143,14 @@
       "undertittel": "5 år · Lykke barnehage · følges av barneavdelingen ved Lykke sykehus",
       "etikett": "Persona · alvorlig sykt barn",
       "roller": ["Nora og Jonas · foresatte", "Barnekoordinator i kommunen"],
-      "tall": { "verdi": "19 t", "tekst": "i uka går til å søke, klage og koordinere (snitt, Helsedirektoratet 2021)" },
-      "sitat": { "tekst": "Vi bruker mer tid på søknader enn på å være sammen med henne.", "hvem": "Nora og Jonas" },
+      "tall": {
+        "verdi": "19 t",
+        "tekst": "i uka går til å søke, klage og koordinere (snitt, Helsedirektoratet 2021)"
+      },
+      "sitat": {
+        "tekst": "Vi bruker mer tid på søknader enn på å være sammen med henne.",
+        "hvem": "Nora og Jonas"
+      },
       "situasjon": "Følges av spesialisthelsetjenesten over lang tid. Familien har saker hos Nav, kommunen, sykehuset og barnehagen samtidig. Diagnosen står ikke i dataene, for tjenestene trenger den ikke.",
       "behov": [
         "Én oversikt over alle saker, med frister",
@@ -179,7 +191,9 @@
       "undertittel": "78 år · enke etter Reza · bor alene i huset deres i Lykke",
       "etikett": "Persona · trenger hjelp i hverdagen",
       "roller": ["Nora · fullmektig", "Arving i dødsboet"],
-      "sitat": { "tekst": "Jeg vil bo hjemme. Men jeg klarer ikke papirene alene lenger." },
+      "sitat": {
+        "tekst": "Jeg vil bo hjemme. Men jeg klarer ikke papirene alene lenger."
+      },
       "situasjon": "Det var Reza som tok seg av papirene og kjørte bil. Nå har hun sluttet å kjøre, glemmer legemidlene innimellom og har falt på badet. Hun har gitt Nora fullmakt, men bestemmer fortsatt selv.",
       "behov": [
         "Hjelp hjemme fra kommunen",
@@ -290,6 +304,42 @@
         "bakgrunn": "#fde0cc",
         "aksent": "#c2410c",
         "lys": "#fff1e8"
+      }
+    },
+    {
+      "id": "lykkeveien-12",
+      "navn": "Lykkeveien 12",
+      "kortnavn": "Lykkeveien 12",
+      "kortrolle": "Familiens hus, skal bygges om",
+      "undertittel": "Enebolig i Lykke kommune · eid av Nora og Jonas · gnr. 45 bnr. 112",
+      "etikett": "Persona · eiendommen",
+      "roller": ["Nora · eier", "Jonas · eier", "Lea og Parvin · skal bo her"],
+      "sitat": {
+        "tekst": "Vi trodde det var én byggesak. Det er sju søknader til fem steder.",
+        "hvem": "Jonas, medeier"
+      },
+      "situasjon": "Huset må bygges om, både for Lea og for Parvin, som skal flytte inn. Det krever byggesøknad, nabovarsel og støtte fra Nav, kommunen, Enova og banken, og flere av dem må ha vedtak før arbeidet starter.",
+      "behov": [
+        "Vite hva som må søkes, og i hvilken rekkefølge",
+        "Ikke starte før alle vedtakene er på plass",
+        "Slippe å sende de samme tegningene til alle"
+      ],
+      "vanskelig": [
+        "Enova og Nav krever vedtak før oppstart, byggesaken tar 12 uker",
+        "Husbankens tilskudd gjelder ikke Parvin, som ikke eier huset",
+        "Banken vil ha kopi av alle vedtak før byggelånet"
+      ],
+      "gir": [
+        "Alle søknadene og fristene samlet, med det som haster først",
+        "Sammenhengen til Lea, Parvin og dødsboet",
+        "Banken ser byggesaken direkte med samtykke, i stedet for kopier"
+      ],
+      "livssituasjoner": ["Bygge om boligen"],
+      "avatar": {
+        "type": "eiendom",
+        "bakgrunn": "#e3ecd6",
+        "aksent": "#4d7c2a",
+        "lys": "#f2f7ea"
       }
     }
   ]

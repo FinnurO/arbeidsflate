@@ -13,7 +13,7 @@
       "type": "eldre-og-hjelp-i-hverdagen",
       "tittel": "Hjelp i hverdagen",
       "aktivFase": "hjemme",
-      "forklaring": "Parvin har bodd alene siden Reza døde i oktober, og trenger mer hjelp enn før. Fastlegen og familien har meldt behovet til kommunen. Stegene samler det kommunen, Nav og helsetjenesten kan gi, slik at hun kan bo hjemme så lenge som mulig.",
+      "forklaring": "Parvin har bodd alene siden Reza døde i oktober, og trenger mer hjelp enn før. Fastlegen og familien har meldt behovet til kommunen. Stegene samler det kommunen, Nav og helsetjenesten kan gi, slik at hun kan bo hjemme så lenge som mulig. Når huset til deg og Jonas er bygd om, flytter hun inn hos dere.",
       "faser": [
         {
           "id": "hjemme",
@@ -81,20 +81,6 @@
           "tittel": "Komme seg ut",
           "steg": [
             {
-              "id": "tt-kort",
-              "tittel": "TT-kort (tilrettelagt transport)",
-              "beskrivelse": "Parvin har sluttet å kjøre bil og kan ikke ta buss alene. Søknaden trenger en erklæring fra fastlegen.",
-              "status": "krever-handling",
-              "ansvarlig": "Lykke fylkeskommune",
-              "tjenesteId": "tt-kort",
-              "handling": {
-                "tittel": "Søk om TT-kort",
-                "type": "tjeneste",
-                "mal": "tt-kort",
-                "primar": true
-              }
-            },
-            {
               "id": "dagsenter",
               "tittel": "Dagsenter",
               "beskrivelse": "Kan vurderes på vurderingsbesøket. Gir fellesskap og et måltid to dager i uka.",
@@ -128,6 +114,121 @@
                 "type": "lenke",
                 "mal": "https://www.vergemal.no/"
               }
+            }
+          ]
+        },
+        {
+          "id": "flytte",
+          "tittel": "Flytte til Nora og Jonas",
+          "beskrivelse": "Parvin får en egen del på bakkeplan når huset i Lykkeveien 12 er bygd om, planlagt høsten 2027.",
+          "steg": [
+            {
+              "id": "ny-bolig",
+              "tittel": "Egen del i huset til Nora og Jonas",
+              "beskrivelse": "Huset bygges om med soverom, bad og stue på bakkeplan for Parvin. Ergoterapeuten ser på tegningene 2. desember.",
+              "status": "under-arbeid",
+              "ansvarlig": "Lykke kommune, byggesak",
+              "handling": {
+                "tittel": "Se ombyggingen",
+                "type": "aktor",
+                "mal": "urn:altinn:eiendom:identifier-no:lykkeveien-12"
+              }
+            },
+            {
+              "id": "hjemmetjenester-pa-nytt",
+              "tittel": "Hjemmetjenestene vurderes på nytt",
+              "beskrivelse": "Når Parvin bor sammen med dere, endres behovet for hjemmesykepleie og trygghetsalarm. Si fra om planen på vurderingsbesøket 10. desember, så kommunen kan ta den med.",
+              "status": "senere",
+              "ansvarlig": "Lykke kommune, tildelingskontoret"
+            },
+            {
+              "id": "flyttemelding",
+              "tittel": "Melde flytting til Folkeregisteret",
+              "beskrivelse": "Parvin melder ny adresse når hun har flyttet. Nav, kommunen og fylkeskommunen får adressen derfra.",
+              "status": "senere",
+              "ansvarlig": "Skatteetaten, Folkeregisteret",
+              "fristtekst": "Senest 8 dager etter flyttingen",
+              "tjenesteId": "flyttemelding",
+              "bruker": [
+                {
+                  "opplysning": "Ny adresse",
+                  "kilde": "Kartverket, matrikkelen"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tt-kort",
+      "type": "tt-kort",
+      "tittel": "TT-kort",
+      "aktivFase": "soke",
+      "forklaring": "Parvin har sluttet å kjøre bil og kan ikke ta buss alene. Med TT-kort kan hun reise med drosje til en lavere pris. Lykke fylkeskommune bestemmer reglene. Søknaden sendes til Lykke kommune, som sender den videre.",
+      "faser": [
+        {
+          "id": "soke",
+          "tittel": "Søke",
+          "steg": [
+            {
+              "id": "tt-legeerklaering",
+              "tittel": "Legeerklæring fra fastlegen",
+              "beskrivelse": "Erik Holm skrev erklæringen 12. november. Den kan ikke være eldre enn 6 måneder når søknaden behandles.",
+              "status": "utfort",
+              "ansvarlig": "Lykke legekontor, fastlege"
+            },
+            {
+              "id": "tt-kort",
+              "tittel": "Søknad om TT-kort",
+              "beskrivelse": "Du har startet søknaden for Parvin. Adressen og legeerklæringen er fylt ut. Det som mangler, er hvilke reiser hun trenger kortet til.",
+              "status": "utkast",
+              "ansvarlig": "Lykke fylkeskommune",
+              "fristtekst": "Send før legeerklæringen er 6 måneder gammel, 12. mai 2027",
+              "tjenesteId": "tt-kort",
+              "bruker": [
+                {
+                  "opplysning": "Adresse",
+                  "kilde": "Folkeregisteret"
+                },
+                {
+                  "opplysning": "Legeerklæring",
+                  "kilde": "Lykke legekontor"
+                }
+              ],
+              "handling": {
+                "tittel": "Fortsett søknaden",
+                "type": "tjeneste",
+                "mal": "tt-kort",
+                "primar": true
+              }
+            },
+            {
+              "id": "tt-kommunen",
+              "tittel": "Kommunen sender søknaden videre",
+              "beskrivelse": "Lykke kommune kontrollerer søknaden og sender den til fylkeskommunen.",
+              "status": "senere",
+              "ansvarlig": "Lykke kommune"
+            }
+          ]
+        },
+        {
+          "id": "kort",
+          "tittel": "Vedtak og kort",
+          "steg": [
+            {
+              "id": "tt-vedtak",
+              "tittel": "Vedtak",
+              "beskrivelse": "Lykke fylkeskommune avgjør søknaden.",
+              "status": "senere",
+              "ansvarlig": "Lykke fylkeskommune"
+            },
+            {
+              "id": "tt-kortet",
+              "tittel": "TT-kortet",
+              "beskrivelse": "Kortet gir et årlig beløp etter sone. Parvin betaler en egenandel per tur. Flytter hun til deg, må adressen oppdateres.",
+              "status": "senere",
+              "ansvarlig": "Lykke fylkeskommune"
             }
           ]
         }
@@ -174,8 +275,8 @@
             },
             {
               "id": "bolig",
-              "tittel": "Overta boligen",
-              "beskrivelse": "Boligen Parvin bor i, sto på Reza. Som gjenlevende ektefelle kan hun kreve å overta den i skiftet.",
+              "tittel": "Boligen i dødsboet selges",
+              "beskrivelse": "Parvin kunne krevd å overta boligen hun bor i, men hun skal flytte til deg og Jonas. Arvingene selger boligen når skifteattesten er klar.",
               "status": "under-arbeid",
               "ansvarlig": "Arvingene",
               "handling": {
@@ -297,6 +398,32 @@
         "utbetalingsdag": 20,
         "nesteUtbetaling": "2026-12-18",
         "fullmektigHarInnsyn": true
+      }
+    },
+    {
+      "id": "tt-kort",
+      "domene": "transport.tt-kort",
+      "tittel": "TT-kort",
+      "hovedverdi": "Søknaden er påbegynt",
+      "beskrivelse": "Legeerklæringen er klar og gjelder til 12. mai 2027. Søknaden sendes til Lykke kommune, som sender den til fylkeskommunen.",
+      "handling": {
+        "tittel": "Fortsett søknaden",
+        "type": "tjeneste",
+        "mal": "tt-kort"
+      },
+      "kilde": {
+        "virksomhet": "Lykke fylkeskommune",
+        "system": "TT-ordningen",
+        "hentet": "2026-11-26T07:00:00+01:00"
+      },
+      "livssituasjon": "tt-kort",
+      "data": {
+        "status": "utkast",
+        "kommune": "Lykke kommune",
+        "fylkeskommune": "Lykke fylkeskommune",
+        "legeerklaeringUtstedt": "2026-11-12",
+        "legeerklaeringUtstedtAv": "Fastlege Erik Holm, Lykke legekontor",
+        "legeerklaeringGyldigTil": "2027-05-12"
       }
     }
   ],
@@ -448,6 +575,40 @@
         "tekst": "Nøkkelen til boligen må gis til hjemmesykepleien, så de kan komme inn når alarmen går. Det avtales på vurderingsbesøket.",
         "alvorlighet": "info"
       }
+    },
+    {
+      "tjenesteId": "tt-kort",
+      "status": "utkast",
+      "sammendrag": "Parvin ser ut til å fylle vilkårene. Legeerklæringen er klar, og søknaden er fylt ut med det det offentlige allerede vet. Lykke kommune sender den videre til fylkeskommunen.",
+      "kjenteOpplysninger": [
+        {
+          "opplysning": "Adresse",
+          "verdi": "Lykkeveien 3, Lykke",
+          "kilde": "Folkeregisteret"
+        },
+        {
+          "opplysning": "Legeerklæring",
+          "verdi": "Fra fastlege Erik Holm, 12. november 2026",
+          "kilde": "Lykke legekontor"
+        },
+        {
+          "opplysning": "Alder",
+          "verdi": "78 år",
+          "kilde": "Folkeregisteret"
+        }
+      ],
+      "merknad": {
+        "tekst": "Erklæringen kan ikke være eldre enn 6 måneder. Flytter Parvin før kortet er klart, må den nye adressen med i søknaden.",
+        "alvorlighet": "info"
+      },
+      "handlinger": [
+        {
+          "tittel": "Fortsett søknaden",
+          "type": "lenke",
+          "mal": "#",
+          "primar": true
+        }
+      ]
     }
   ]
 }

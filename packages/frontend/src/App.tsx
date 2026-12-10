@@ -13,8 +13,12 @@ import { Inbox } from './pages/Inbox/Inbox.tsx';
 import { FrontChannelLogout } from './pages/LogoutPage/FrontChannelLogout.tsx';
 import {
   AktorOversiktRoute,
+  DelingSideRoute,
+  FlateRoute,
+  FlaterRoute,
   KalenderSideRoute,
   OversiktHjemRoute,
+  SamtykkeSideRoute,
   TjenesteSideRoute,
 } from './pages/Oversikt/routes.tsx';
 import { NotificationsPage } from './pages/Profile/NotificationsPage/NotificationsPage.tsx';
@@ -68,6 +72,8 @@ function App() {
           />
           <Route path={PageRoutes.oversiktTjeneste} element={withErrorBoundary(<TjenesteSideRoute />, 'Tjeneste')} />
           <Route path={PageRoutes.oversiktKalender} element={withErrorBoundary(<KalenderSideRoute />, 'Kalender')} />
+          <Route path={PageRoutes.oversiktSamtykke} element={withErrorBoundary(<SamtykkeSideRoute />, 'Samtykke')} />
+          <Route path={PageRoutes.oversiktDeling} element={withErrorBoundary(<DelingSideRoute />, 'Deling')} />
           <Route
             path={PageRoutes.oversiktAktorTjeneste}
             element={withErrorBoundary(<TjenesteSideRoute />, 'Tjeneste for aktor')}
@@ -79,6 +85,8 @@ function App() {
         {isDialogPreviewAvailable() && (
           <Route path={DIALOG_BUILDER_ROUTE} element={withErrorBoundary(<DialogBuilderRoute />, 'Dialog Builder')} />
         )}
+        <Route path={PageRoutes.flater} element={withErrorBoundary(<FlaterRoute />, 'Flater')} />
+        <Route path={`${PageRoutes.flater}/:flate`} element={withErrorBoundary(<FlateRoute />, 'Flate')} />
         <Route path="/logout" element={<FrontChannelLogout />} />
       </Routes>
       <ErrorResetHandler />

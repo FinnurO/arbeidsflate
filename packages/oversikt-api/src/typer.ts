@@ -3,7 +3,15 @@
 
 export type AktorId = string;
 
-export type Rolle = 'selv' | 'foresatt' | 'daglig-leder' | 'styreleder' | 'regnskapsforer' | 'arving' | 'fullmektig';
+export type Rolle =
+  | 'selv'
+  | 'foresatt'
+  | 'daglig-leder'
+  | 'styreleder'
+  | 'regnskapsforer'
+  | 'arving'
+  | 'fullmektig'
+  | 'eier';
 
 export type Status =
   | 'ordnet-automatisk'
@@ -33,7 +41,7 @@ export interface Hjemmel {
 
 export interface Aktor {
   id: AktorId;
-  type: 'person' | 'organisasjon' | 'dodsbo';
+  type: 'person' | 'organisasjon' | 'dodsbo' | 'eiendom';
   navn: string;
   initialer?: string;
   beskrivelse?: string;
@@ -240,6 +248,8 @@ export type Kalenderhendelsetype = 'frist' | 'time' | 'mote' | 'utbetaling';
 
 export interface Kalenderhendelse {
   id: string;
+  /** Satt når hendelsen kommer fra en privat kilde brukeren har koblet til. Vises bare for brukeren. */
+  privat?: { klient: string; gjelder?: string };
   aktor: AktorId;
   aktorNavn: string;
   type: Kalenderhendelsetype;
@@ -259,6 +269,79 @@ export interface Kalenderhendelse {
 
 export interface Kalender {
   hendelser: Kalenderhendelse[];
+}
+
+// Klienter og samtykke
+
+/**
+ * Hva en klient får se. Livssituasjoner er Livssituasjon.type, domener er første ledd i Opplysning.domene
+ * (f.eks. «helse» for «helse.ytelser»). Kalenderen avledes av det samme utvalget.
+ */
+export interface Omfang {
+  livssituasjoner?: string[];
+  /** Hele domener («helse») eller enkelttyper («helse.timeavtaler»). */
+  domener?: string[];
+  /**
+   * Bare steg der Steg.ansvarlig inneholder en av disse, f.eks. «Nav». Slik ser en etat sine egne steg
+   * i en livssituasjon, ikke alt som skjer hos de andre. Mangler den, følger alle stegene med.
+   */
+  ansvarlige?: string[];
+  kalender?: boolean;
+}
+
+/**
+ * En flate som bruker Oversikt-API-et, eller som Min oversikt henter fra. Offentlige klienter får tilgang med
+ * hjemmel innenfor omfanget sitt. Private klienter får bare det innbyggeren har samtykket til.
+ */
+export interface Klient {
+  id: string;
+  navn: string;
+  type: 'offentlig' | 'privat';
+  grunnlag: 'hjemmel' | 'samtykke';
+  virksomhet: Kilde;
+  beskrivelse: string;
+  /** For grunnlag hjemmel: hva hjemmelen er. */
+  hjemmel?: string;
+  /** Det meste klienten kan få: hele hjemmelen, eller det den kan be om samtykke til. */
+  omfang: Omfang;
+  /** Klienten deler private hendelser som Min oversikt kan vise for brukeren (retning inn). */
+  deler?: { hendelser: string };
+  /** Eksempler på virkelige tjenester av samme slag. Bare til forklaring i demoen. */
+  eksempler?: string[];
+}
+
+export interface Samtykke {
+  id: string;
+  klient: string;
+  /** ut: klienten henter fra Oversikt-API-et. inn: Min oversikt henter fra klienten og viser det bare for brukeren. */
+  retning: 'ut' | 'inn';
+  /** Den innloggede som ga samtykket. */
+  gittAv: AktorId;
+  /** Aktøren dataene gjelder. For retning inn er det den som ga samtykket. */
+  aktor: AktorId;
+  omfang: Omfang;
+  formal: string;
+  /** date-time */
+  gitt: string;
+  /** date */
+  utloper?: string;
+  /** date-time */
+  trukket?: string;
+}
+
+export interface Samtykkevisning extends Samtykke {
+  klientinfo: Klient;
+  aktorNavn: string;
+  status: 'aktiv' | 'trukket' | 'utlopt';
+}
+
+export interface Samtykkeforesporsel {
+  klient: string;
+  retning?: 'ut' | 'inn';
+  aktor: AktorId;
+  omfang: Omfang;
+  formal: string;
+  utloper?: string;
 }
 
 // Domeneskjemaer (schemas/domener)
@@ -349,4 +432,6 @@ export interface Kildedata {
   sammenhenger: Sammenhengkilde[];
   tjenester: Tjeneste[];
   dialoger: Dialogkilde[];
+  klienter?: Klient[];
+  samtykker?: Samtykke[];
 }

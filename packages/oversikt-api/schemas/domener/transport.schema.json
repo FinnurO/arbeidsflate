@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://oversikt.local/schemas/domener/transport.schema.json",
+  "title": "Transport",
+  "description": "Opplysninger om tilrettelagt transport. Hver $defs-oppføring er én opplysningstype (transport.<navn>).",
+  "$defs": {
+    "tt-kort": {
+      "title": "TT-kort",
+      "description": "Søknad om og rett til tilrettelagt transport (TT). Fylkeskommunen bestemmer reglene. Søknaden sendes til bostedskommunen, som sender den videre. Legeerklæringen kan ikke være eldre enn 6 måneder.",
+      "x-kalender": [
+        {
+          "start": "legeerklaeringGyldigTil",
+          "type": "frist",
+          "tittel": "Legeerklæringen til TT-søknaden blir for gammel",
+          "beskrivelse": "Erklæringen kan ikke være eldre enn 6 måneder. Send søknaden før denne dagen."
+        }
+      ],
+      "type": "object",
+      "required": ["status", "fylkeskommune"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["ikke-sokt", "utkast", "sendt-kommunen", "til-behandling", "innvilget", "avslatt"]
+        },
+        "kommune": { "type": "string", "description": "Bostedskommunen som tar imot søknaden." },
+        "fylkeskommune": { "type": "string", "description": "Fylkeskommunen som avgjør søknaden." },
+        "legeerklaeringUtstedt": { "type": "string", "format": "date" },
+        "legeerklaeringUtstedtAv": { "type": "string" },
+        "legeerklaeringGyldigTil": {
+          "type": "string",
+          "format": "date",
+          "description": "6 måneder etter at erklæringen ble skrevet."
+        },
+        "sone": { "type": "string" },
+        "arligBelop": { "type": "number", "minimum": 0, "description": "Kroner i året, etter sone." },
+        "egenandelPerTur": { "type": "number", "minimum": 0 },
+        "gyldigTil": { "type": "string", "format": "date" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

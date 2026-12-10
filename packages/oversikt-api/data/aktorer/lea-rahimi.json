@@ -169,6 +169,19 @@
                 "type": "lenke",
                 "mal": "https://www.helsenorge.no/pasientreiser/"
               }
+            },
+            {
+              "id": "tilpasning-hjemme",
+              "tittel": "Tilpasning av huset",
+              "beskrivelse": "Ergoterapeuten har kartlagt at Lea trenger bad og soverom på bakkeplan og rampe til inngangen. Hun søker Nav om tilskudd til ombygging, og ombyggingen følges opp under huset.",
+              "status": "under-arbeid",
+              "ansvarlig": "Nav hjelpemiddelsentral, via ergoterapeuten i Lykke kommune",
+              "tjenesteId": "nav-tilskudd-ombygging",
+              "handling": {
+                "tittel": "Se ombyggingen",
+                "type": "aktor",
+                "mal": "urn:altinn:eiendom:identifier-no:lykkeveien-12"
+              }
             }
           ]
         },
@@ -540,6 +553,17 @@
       "navn": "Siri Dahl",
       "initialer": "SD",
       "beskrivelse": "Pedagogisk leder, Lykke barnehage"
+    },
+    {
+      "gruppe": "Teamet rundt Lea",
+      "navn": "Hanne Vik",
+      "initialer": "HV",
+      "beskrivelse": "Ergoterapeut, Lykke kommune. Søker hjelpemidler og tilskudd til ombygging.",
+      "handling": {
+        "tittel": "Send melding",
+        "type": "lenke",
+        "mal": "#"
+      }
     },
     {
       "gruppe": "Foreldre",

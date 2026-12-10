@@ -1,0 +1,262 @@
+{
+  "$kommentar": "Private data som bare Lykke Sparebank eier: kontoer, byggelånet og bankens egne milepæler. Byggesaken og tilskuddene hentes fra Oversikt-API-et med samtykke, og bedriftens frister med samtykket som allerede finnes i data/samtykker.json. Kontonumrene er skjult og oppdiktet.",
+  "kunde": {
+    "navn": "Nora Rahimi",
+    "radgiver": "Mette Lie, boligrådgiver"
+  },
+  "kontoer": {
+    "privat": [
+      {
+        "id": "brukskonto",
+        "navn": "Brukskonto",
+        "nummer": "··· 4821",
+        "saldo": 23418
+      },
+      {
+        "id": "regninger",
+        "navn": "Felles regningskonto med Jonas",
+        "nummer": "··· 7730",
+        "saldo": 14902
+      },
+      {
+        "id": "sparekonto",
+        "navn": "Sparekonto",
+        "nummer": "··· 1194",
+        "saldo": 152300,
+        "merknad": "150 000 kr er regnet som egenkapital i byggelånet."
+      },
+      {
+        "id": "boliglan",
+        "navn": "Boliglån Lykkeveien 12",
+        "nummer": "··· 5512",
+        "saldo": -1912400,
+        "merknad": "Rente 5,14 prosent. Felles med Jonas."
+      }
+    ],
+    "bedrift": [
+      {
+        "id": "driftskonto",
+        "navn": "Driftskonto",
+        "nummer": "··· 3307",
+        "saldo": 412650
+      },
+      {
+        "id": "skattetrekk",
+        "navn": "Skattetrekkskonto",
+        "nummer": "··· 3315",
+        "saldo": 61840
+      },
+      {
+        "id": "avsatt",
+        "navn": "Avsatt til skatt og avgift",
+        "nummer": "··· 3323",
+        "saldo": 0
+      },
+      {
+        "id": "kassekreditt",
+        "navn": "Kassekreditt",
+        "nummer": "··· 3331",
+        "saldo": 0,
+        "merknad": "Ramme 200 000 kr, ikke i bruk."
+      }
+    ]
+  },
+  "byggelan": {
+    "eiendom": "urn:altinn:eiendom:identifier-no:lykkeveien-12",
+    "eiendomsnavn": "Lykkeveien 12",
+    "status": "Under behandling",
+    "sokt": "2026-11-20",
+    "kostnader": [
+      {
+        "post": "Tilbygg med bad og soverom på bakkeplan for Lea",
+        "belop": 1380000
+      },
+      {
+        "post": "Egen del for Parvin med bad og inngang",
+        "belop": 920000
+      },
+      {
+        "post": "Rampe og bredere dører",
+        "belop": 140000
+      },
+      {
+        "post": "Varmepumpe, etterisolering og vinduer",
+        "belop": 290000
+      },
+      {
+        "post": "Arkitekt, ansvarlig søker og byggesaksgebyr",
+        "belop": 210000
+      },
+      {
+        "post": "Uforutsett, 10 prosent",
+        "belop": 294000
+      }
+    ],
+    "egenkapital": [
+      {
+        "post": "Sparekonto",
+        "belop": 150000
+      }
+    ],
+    "ikkeRegnetMed": "Parvins andel fra salget av boligen i dødsboet er ikke regnet med før skiftet er ferdig.",
+    "tilskudd": [
+      {
+        "ordning": "kommune-utredning-prosjektering",
+        "tittel": "Tilskudd til utredning og prosjektering",
+        "giver": "Lykke kommune",
+        "forventet": 25000,
+        "steg": "tilskudd-utredning"
+      },
+      {
+        "ordning": "kommune-tilpasning",
+        "tittel": "Tilskudd til tilpasning av bolig",
+        "giver": "Lykke kommune",
+        "forventet": 150000,
+        "steg": "tilskudd-tilpasning"
+      },
+      {
+        "ordning": "nav-tilskudd-ombygging",
+        "tittel": "Tilskudd til ombygging for Lea",
+        "giver": "Nav hjelpemiddelsentral",
+        "forventet": 220000,
+        "steg": "nav-ombygging"
+      },
+      {
+        "ordning": "enova",
+        "tittel": "Støtte til energitiltak",
+        "giver": "Enova",
+        "forventet": 45000,
+        "steg": "enova"
+      },
+      {
+        "ordning": "husbanken-aldersvennlig",
+        "tittel": "Tilskudd til aldersvennlig oppgradering",
+        "giver": "Husbanken",
+        "forventet": 75000,
+        "oppgittAv": "Lånesøknaden 20. november",
+        "steg": "husbanken"
+      }
+    ],
+    "dokumenter": [
+      {
+        "dokument": "Kopi av nabovarselet og eventuelle merknader",
+        "kilde": {
+          "opplysning": "byggesak"
+        }
+      },
+      {
+        "dokument": "Kopi av rammetillatelsen",
+        "kilde": {
+          "steg": "byggesoknad"
+        }
+      },
+      {
+        "dokument": "Kopi av igangsettingstillatelsen",
+        "kilde": {
+          "steg": "igangsettingstillatelse"
+        }
+      },
+      {
+        "dokument": "Grunnboksutskrift med eiere og pant",
+        "kilde": {
+          "opplysning": "eiendom"
+        }
+      },
+      {
+        "dokument": "Vedtak om tilskudd til utredning og prosjektering",
+        "kilde": {
+          "ordning": "kommune-utredning-prosjektering"
+        }
+      },
+      {
+        "dokument": "Vedtak om tilskudd til tilpasning av bolig",
+        "kilde": {
+          "ordning": "kommune-tilpasning"
+        }
+      },
+      {
+        "dokument": "Vedtak fra Nav hjelpemiddelsentral",
+        "kilde": {
+          "ordning": "nav-tilskudd-ombygging"
+        }
+      },
+      {
+        "dokument": "Vedtak fra Enova",
+        "kilde": {
+          "ordning": "enova"
+        }
+      },
+      {
+        "dokument": "Ferdigattest",
+        "kilde": {
+          "steg": "ferdigattest"
+        }
+      },
+      {
+        "dokument": "Kostnadsoverslag fra arkitekten",
+        "hvorfor": "Det offentlige har ikke kostnadsoverslaget. Det kommer fra Lyng Arkitekter AS."
+      },
+      {
+        "dokument": "Byggekontrakt med entreprenøren",
+        "hvorfor": "Kontrakten er mellom dere og entreprenøren. Den sendes når entreprenøren er valgt."
+      }
+    ]
+  },
+  "milepaeler": [
+    {
+      "id": "bankmote",
+      "type": "mote",
+      "tittel": "Møte om finansieringsplan og byggelån",
+      "start": "2026-12-14T10:00:00+01:00",
+      "slutt": "2026-12-14T11:00:00+01:00",
+      "heldag": false,
+      "sted": "Lykke Sparebank, Storgata 1",
+      "beskrivelse": "Rådgiveren går gjennom kostnadsoverslaget, tilskuddene og lånebehovet med deg og Jonas."
+    },
+    {
+      "id": "svar-lanetilbud",
+      "type": "frist",
+      "tittel": "Svar på lånetilbudet for byggelånet",
+      "start": "2027-01-29",
+      "heldag": true,
+      "beskrivelse": "Lånetilbudet kommer etter møtet 14. desember og gjelder til 29. januar."
+    },
+    {
+      "id": "forste-utbetaling",
+      "type": "utbetaling",
+      "tittel": "Første utbetaling av byggelånet",
+      "start": "2027-03-23",
+      "heldag": true,
+      "betingelse": "Når kommunen har gitt igangsettingstillatelse",
+      "steg": "igangsettingstillatelse",
+      "beskrivelse": "Anslag. Kommunen har frist til 2. mars med rammetillatelsen og 3 uker med igangsettingstillatelsen. Banken flytter datoen når vedtaket kommer."
+    },
+    {
+      "id": "omgjoring",
+      "type": "utbetaling",
+      "tittel": "Byggelånet gjøres om til vanlig boliglån",
+      "heldag": true,
+      "betingelse": "Når kommunen har gitt ferdigattest",
+      "steg": "ferdigattest",
+      "beskrivelse": "Byggelånet og boliglånet slås sammen til ett lån med pant i Lykkeveien 12."
+    }
+  ],
+  "bedrift": {
+    "aktor": "urn:altinn:organization:identifier-no:lykke-bistro",
+    "navn": "Lykke Bistro AS",
+    "avsetninger": [
+      {
+        "hendelse": "lykke-bistro.starte-og-drive-bedrift.mva-melding.frist",
+        "belop": 48000,
+        "tekst": "Sett av 48 000 kr til mva-terminen",
+        "grunnlag": "Anslått fra salg og innkjøp på driftskontoen i september og oktober."
+      },
+      {
+        "hendelse": "lykke-bistro.starte-og-drive-bedrift.mva-melding-6-termin.frist",
+        "belop": 61000,
+        "tekst": "Sett av 61 000 kr til mva for november og desember",
+        "grunnlag": "Anslag. Desember er den travleste måneden, så avgiften blir høyere enn vanlig."
+      }
+    ]
+  }
+}

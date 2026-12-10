@@ -1,0 +1,164 @@
+/* Nav – dine saker: saklig og tett, med rette kanter og tydelige statusmerker. */
+.overskrift h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.overskrift p {
+  margin: 0.25rem 0 0;
+}
+
+.boks,
+.person,
+.gjoremal {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--flate-kant);
+  border-radius: 0.25rem;
+  background: #fff;
+}
+
+.boks h2,
+.gjoremal h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+.gjoremal {
+  border-top: 0.3rem solid #c2410c;
+}
+
+.hvem {
+  font-size: 0.9375rem;
+}
+
+.hvem p {
+  margin: 0.25rem 0;
+}
+
+.hvem ul {
+  margin: 0.25rem 0;
+  padding-left: 1.25rem;
+}
+
+.liste {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rad,
+.gjoremalrad {
+  display: grid;
+  grid-template-columns: 9rem 1fr auto;
+  gap: 0.25rem 1rem;
+  align-items: start;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--flate-kant);
+}
+
+.rad:first-child,
+.gjoremalrad:first-child {
+  border-top: 0;
+}
+
+.frist {
+  display: grid;
+  line-height: 1.3;
+}
+
+.frist span {
+  color: var(--flate-dempet);
+  font-size: 0.8125rem;
+}
+
+.hvemgjelder,
+.tekst {
+  display: block;
+  color: var(--flate-dempet);
+  font-size: 0.875rem;
+}
+
+.tekst {
+  color: inherit;
+}
+
+.persontittel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  margin: 0 0 0.25rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--flate-farge);
+  font-size: 1.2rem;
+}
+
+.rolle {
+  color: var(--flate-dempet);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.del {
+  margin-top: 1rem;
+}
+
+.del h3 {
+  margin: 0 0 0.25rem;
+  font-size: 0.9375rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--flate-dempet);
+}
+
+.hovedverdi {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.tekstavsnitt {
+  margin: 0.25rem 0;
+}
+
+.status {
+  justify-self: start;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--flate-kant);
+  border-radius: 0.2rem;
+  background: #f1f1ee;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+[data-status="krever-handling"] .status,
+[data-status="avslatt"] .status {
+  border-color: #c2410c;
+  background: #fde7d9;
+}
+
+[data-status="utfort"] .status,
+[data-status="ordnet-automatisk"] .status {
+  border-color: #2f7a4b;
+  background: #e1f1e6;
+}
+
+[data-status="til-behandling"] .status,
+[data-status="venter"] .status,
+[data-status="under-arbeid"] .status {
+  border-color: #3b6ea8;
+  background: #e3ecf7;
+}
+
+.forslag {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+@media (max-width: 40rem) {
+  .rad,
+  .gjoremalrad {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,8 +1,13 @@
 import type {
+  Domenetype,
   Kalender,
   Kalenderhendelse,
+  Klient,
   Oversikt,
   Sammenheng,
+  Samtykke,
+  Samtykkeforesporsel,
+  Samtykkevisning,
   Tilgang,
   Tjeneste,
   Tjenestevurdering,
@@ -104,4 +109,71 @@ export const lastNedKalender = async (aktorId?: string) => {
   lenke.download = filnavn;
   lenke.click();
   URL.revokeObjectURL(url);
+};
+
+// Samtykke og deling
+
+export const useKlienter = () =>
+  useAuthenticatedQuery({
+    queryKey: [QUERY_KEYS.OVERSIKT, 'klienter'],
+    queryFn: () => hent<Klient[]>('/klienter'),
+  });
+
+export const useDomenetyper = () =>
+  useAuthenticatedQuery({
+    queryKey: [QUERY_KEYS.OVERSIKT, 'domener'],
+    queryFn: () => hent<Domenetype[]>('/domener'),
+  });
+
+export const useSamtykker = () =>
+  useAuthenticatedQuery({
+    queryKey: [QUERY_KEYS.OVERSIKT, 'samtykker'],
+    queryFn: () => hent<Samtykkevisning[]>('/samtykker'),
+  });
+
+const melding = async (svar: Response) =>
+  ((await svar.json().catch(() => ({}))) as { melding?: string }).melding ?? `Oversikt-API svarte ${svar.status}`;
+
+export const giSamtykke = async (foresporsel: Samtykkeforesporsel): Promise<Samtykke> => {
+  const svar = await fetch(`${BASE}/samtykker`, {
+    method: 'POST',
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(foresporsel),
+  });
+  if (!svar.ok) {
+    throw new Error(await melding(svar));
+  }
+  return svar.json();
+};
+
+export const trekkSamtykke = async (id: string) => {
+  const svar = await fetch(`${BASE}/samtykker/${encodeURIComponent(id)}`, { method: 'DELETE', credentials: 'include' });
+  if (!svar.ok) {
+    throw new Error(await melding(svar));
+  }
+};
+
+/**
+ * Private hendelser fra tjenester den innloggede har valgt å vise i Min oversikt (samtykke med retning inn).
+ * De hentes fra den private kilden hver gang, lagres ikke og deles ikke med noen etat.
+ */
+export const usePrivateHendelser = () => {
+  const { data: samtykker = [] } = useSamtykker();
+  const kilder = samtykker.filter(
+    (samtykke) => samtykke.retning === 'inn' && samtykke.status === 'aktiv' && samtykke.klientinfo.deler,
+  );
+  return useAuthenticatedQuery({
+    queryKey: [QUERY_KEYS.OVERSIKT, 'private-hendelser', ...kilder.map((kilde) => kilde.id)],
+    queryFn: async (): Promise<Kalenderhendelse[]> => {
+      const svar = await Promise.all(
+        kilder.map(async (kilde) => {
+          const respons = await fetch(kilde.klientinfo.deler?.hendelser ?? '', { credentials: 'include' });
+          return respons.ok ? ((await respons.json()) as Kalender).hendelser : [];
+        }),
+      );
+      return svar.flat();
+    },
+    enabled: kilder.length > 0,
+  });
 };

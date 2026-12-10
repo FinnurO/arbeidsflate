@@ -6,13 +6,13 @@
   "$defs": {
     "AktorId": {
       "type": "string",
-      "description": "Party-URN som i Altinn/Dialogporten, f.eks. urn:altinn:person:identifier-no:12345678901 eller urn:altinn:organization:identifier-no:999999999.",
-      "pattern": "^urn:altinn:(person|organization):"
+      "description": "Party-URN som i Altinn/Dialogporten, f.eks. urn:altinn:person:identifier-no:12345678901 eller urn:altinn:organization:identifier-no:999999999. Eiendommer har urn:altinn:eiendom:…",
+      "pattern": "^urn:altinn:(person|organization|eiendom):"
     },
     "Rolle": {
       "type": "string",
       "description": "Hvilken rolle den innloggede har overfor aktøren. Bestemmer hva som er synlig.",
-      "enum": ["selv", "foresatt", "daglig-leder", "styreleder", "regnskapsforer", "arving", "fullmektig"]
+      "enum": ["selv", "foresatt", "daglig-leder", "styreleder", "regnskapsforer", "arving", "fullmektig", "eier"]
     },
     "Kilde": {
       "type": "object",
@@ -44,7 +44,7 @@
       "required": ["id", "type", "navn"],
       "properties": {
         "id": { "$ref": "#/$defs/AktorId" },
-        "type": { "type": "string", "enum": ["person", "organisasjon", "dodsbo"] },
+        "type": { "type": "string", "enum": ["person", "organisasjon", "dodsbo", "eiendom"] },
         "navn": { "type": "string" },
         "initialer": { "type": "string", "maxLength": 3 },
         "beskrivelse": { "type": "string", "description": "Kort undertekst, f.eks. «7. trinn ved Lykke barneskole»." },
@@ -442,6 +442,224 @@
       },
       "additionalProperties": false
     },
+    "Omfang": {
+      "type": "object",
+      "description": "Hva en klient får se. Livssituasjoner er Livssituasjon.type. Domener er hele domener («helse») eller enkelttyper («helse.timeavtaler»). Ansvarlige avgrenser stegene til dem der Steg.ansvarlig inneholder et av navnene, slik at en etat ser sine egne steg. Kalenderen avledes av det samme utvalget.",
+      "properties": {
+        "livssituasjoner": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "domener": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ansvarlige": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "kalender": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Klient": {
+      "type": "object",
+      "description": "En flate som bruker Oversikt-API-et. Offentlige klienter har hjemmel innenfor omfanget sitt. Private klienter får bare det innbyggeren har samtykket til.",
+      "required": ["id", "navn", "type", "grunnlag", "virksomhet", "beskrivelse", "omfang"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "navn": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["offentlig", "privat"]
+        },
+        "grunnlag": {
+          "type": "string",
+          "enum": ["hjemmel", "samtykke"]
+        },
+        "virksomhet": {
+          "$ref": "#/$defs/Kilde"
+        },
+        "beskrivelse": {
+          "type": "string"
+        },
+        "hjemmel": {
+          "type": "string",
+          "description": "For grunnlag hjemmel: hva hjemmelen er."
+        },
+        "omfang": {
+          "$ref": "#/$defs/Omfang",
+          "description": "Det meste klienten kan få: hele hjemmelen, eller det den kan be om samtykke til."
+        },
+        "deler": {
+          "type": "object",
+          "description": "Klienten deler private hendelser som Min oversikt kan vise for brukeren (samtykke med retning inn).",
+          "required": ["hendelser"],
+          "properties": {
+            "hendelser": {
+              "type": "string",
+              "description": "Endepunktet som gir Kalenderhendelse[] med privat satt."
+            }
+          },
+          "additionalProperties": false
+        },
+        "eksempler": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Virkelige tjenester av samme slag. Bare til forklaring i demoen."
+        }
+      },
+      "additionalProperties": false
+    },
+    "Samtykke": {
+      "type": "object",
+      "description": "Et samtykke den innloggede har gitt. Retning ut: klienten henter fra Oversikt-API-et. Retning inn: Min oversikt henter private hendelser fra klienten og viser dem bare for den innloggede.",
+      "required": ["id", "klient", "retning", "gittAv", "aktor", "omfang", "formal", "gitt"],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "klient": {
+          "type": "string"
+        },
+        "retning": {
+          "type": "string",
+          "enum": ["ut", "inn"]
+        },
+        "gittAv": {
+          "$ref": "#/$defs/AktorId"
+        },
+        "aktor": {
+          "$ref": "#/$defs/AktorId"
+        },
+        "omfang": {
+          "$ref": "#/$defs/Omfang"
+        },
+        "formal": {
+          "type": "string"
+        },
+        "gitt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "utloper": {
+          "type": "string",
+          "format": "date"
+        },
+        "trukket": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Samtykkevisning": {
+      "type": "object",
+      "description": "Et samtykke med klienten, aktørnavnet og status, slik GET /samtykker gir det.",
+      "required": [
+        "id",
+        "klient",
+        "retning",
+        "gittAv",
+        "aktor",
+        "omfang",
+        "formal",
+        "gitt",
+        "klientinfo",
+        "aktorNavn",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "klient": {
+          "type": "string"
+        },
+        "retning": {
+          "type": "string",
+          "enum": ["ut", "inn"]
+        },
+        "gittAv": {
+          "$ref": "#/$defs/AktorId"
+        },
+        "aktor": {
+          "$ref": "#/$defs/AktorId"
+        },
+        "omfang": {
+          "$ref": "#/$defs/Omfang"
+        },
+        "formal": {
+          "type": "string"
+        },
+        "gitt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "utloper": {
+          "type": "string",
+          "format": "date"
+        },
+        "trukket": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "klientinfo": {
+          "$ref": "#/$defs/Klient"
+        },
+        "aktorNavn": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["aktiv", "trukket", "utlopt"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "Samtykkeforesporsel": {
+      "type": "object",
+      "description": "Body i POST /samtykker.",
+      "required": ["klient", "aktor", "omfang", "formal"],
+      "properties": {
+        "klient": {
+          "type": "string"
+        },
+        "retning": {
+          "type": "string",
+          "enum": ["ut", "inn"]
+        },
+        "aktor": {
+          "$ref": "#/$defs/AktorId"
+        },
+        "omfang": {
+          "$ref": "#/$defs/Omfang"
+        },
+        "formal": {
+          "type": "string"
+        },
+        "utloper": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "additionalProperties": false
+    },
     "Kalenderhendelse": {
       "type": "object",
       "description": "En frist, time, et møte eller en utbetaling, avledet av steg, dialoger og opplysninger. Filtrert etter rollen som resten av oversikten.",
@@ -463,7 +681,17 @@
         "status": { "$ref": "#/$defs/Status" },
         "kilde": { "$ref": "#/$defs/Kilde" },
         "handling": { "$ref": "#/$defs/Handling" },
-        "synligFor": { "$ref": "#/$defs/SynligFor" }
+        "synligFor": { "$ref": "#/$defs/SynligFor" },
+        "privat": {
+          "type": "object",
+          "description": "Satt når hendelsen kommer fra en privat kilde den innloggede har koblet til. Vises bare for den innloggede og deles aldri med etater.",
+          "required": ["klient"],
+          "properties": {
+            "klient": { "type": "string" },
+            "gjelder": { "type": "string", "description": "Hvem i familien hendelsen gjelder, som tekst." }
+          },
+          "additionalProperties": false
+        }
       },
       "if": { "properties": { "heldag": { "const": true } } },
       "then": {
@@ -495,7 +723,14 @@
     "Feil": {
       "type": "object",
       "required": ["melding"],
-      "properties": { "melding": { "type": "string" } }
+      "properties": {
+        "melding": { "type": "string" },
+        "kode": {
+          "type": "string",
+          "enum": ["mangler-samtykke", "utenfor-omfang", "ukjent-klient"],
+          "description": "Satt når en klient blir avvist. Ved mangler-samtykke kan klienten sende brukeren til samtykkesiden."
+        }
+      }
     }
   }
 }

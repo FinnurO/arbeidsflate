@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://oversikt.local/schemas/domener/bolig.schema.json",
+  "title": "Bolig og byggesak",
+  "description": "Opplysninger om en eiendom, byggesaken og støtten til å bygge om. Hver $defs-oppføring er én opplysningstype (bolig.<navn>).",
+  "$defs": {
+    "eiendom": {
+      "title": "Eiendom",
+      "description": "Eiendommen slik den står i matrikkelen og grunnboken.",
+      "type": "object",
+      "required": ["kommune", "gardsnummer", "bruksnummer", "hjemmelshavere"],
+      "properties": {
+        "adresse": { "type": "string" },
+        "kommune": { "type": "string" },
+        "gardsnummer": { "type": "integer", "minimum": 1 },
+        "bruksnummer": { "type": "integer", "minimum": 1 },
+        "bygningstype": {
+          "type": "string",
+          "enum": ["enebolig", "tomannsbolig", "rekkehus", "leilighet", "fritidsbolig"]
+        },
+        "byggear": { "type": "integer", "minimum": 1600 },
+        "bruksareal": { "type": "number", "minimum": 0, "description": "Bruksareal (BRA) i m²." },
+        "tomteareal": { "type": "number", "minimum": 0, "description": "I m²." },
+        "hjemmelshavere": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["navn", "andel"],
+            "properties": {
+              "navn": { "type": "string" },
+              "aktorId": { "type": "string" },
+              "andel": { "type": "string", "pattern": "^[0-9]+/[0-9]+$", "description": "F.eks. «1/2»." }
+            },
+            "additionalProperties": false
+          }
+        },
+        "heftelser": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "byggesak": {
+      "title": "Byggesak",
+      "description": "Nabovarsel og byggesøknad, som sendes fra ansvarlig søker gjennom Fellestjenester BYGG. Kommunen har 12 uker på en søknad om rammetillatelse, og 3 uker på igangsettingstillatelse og ferdigattest (plan- og bygningsloven § 21-7).",
+      "x-kalender": [
+        { "start": "nabovarselfrist", "type": "frist", "tittel": "Fristen for merknader fra naboene går ut" },
+        {
+          "start": "saksbehandlingsfrist",
+          "type": "frist",
+          "tittel": "Kommunens frist for å behandle byggesøknaden",
+          "beskrivelse": "Regnet fra {planlagtInnsendt}, når søknaden er planlagt sendt."
+        }
+      ],
+      "type": "object",
+      "required": ["status", "soknadstype", "ansvarligSoker"],
+      "properties": {
+        "saksnummer": { "type": "string", "description": "Kommunens saksnummer. Kommer når søknaden er mottatt." },
+        "status": {
+          "type": "string",
+          "enum": [
+            "prosjektering",
+            "nabovarsel-sendt",
+            "soknad-sendt",
+            "til-behandling",
+            "rammetillatelse",
+            "igangsettingstillatelse",
+            "ferdigattest"
+          ]
+        },
+        "soknadstype": { "type": "string", "enum": ["ett-trinn", "rammetillatelse", "uten-ansvarsrett"] },
+        "tiltak": { "type": "array", "items": { "type": "string" }, "description": "F.eks. «tilbygg»." },
+        "ansvarligSoker": { "type": "string", "description": "Foretaket med ansvarsrett som søker (§ 20-3)." },
+        "nabovarselSendt": { "type": "string", "format": "date" },
+        "nabovarselfrist": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Naboene har minst 2 uker på å komme med merknader (§ 21-3)."
+        },
+        "antallNaboer": { "type": "integer", "minimum": 0 },
+        "merknader": { "type": "integer", "minimum": 0 },
+        "planlagtInnsendt": { "type": "string", "format": "date" },
+        "saksbehandlingsfrist": {
+          "type": "string",
+          "format": "date",
+          "description": "Settes på nytt når kommunen har bekreftet at søknaden er komplett."
+        }
+      },
+      "additionalProperties": false
+    },
+    "stotte": {
+      "title": "Støtte til ombygging",
+      "description": "Støtteordningene som kan inngå i finansieringsplanen, med status. De fleste krever at man søker før arbeidet starter.",
+      "x-kalender": [
+        { "liste": "ordninger", "start": "soknadsfrist", "type": "frist", "tittel": "Søknadsfrist: {tittel}" }
+      ],
+      "type": "object",
+      "required": ["ordninger"],
+      "properties": {
+        "ordninger": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["ordning", "tittel", "giver", "status"],
+            "properties": {
+              "ordning": {
+                "type": "string",
+                "enum": [
+                  "kommune-utredning-prosjektering",
+                  "kommune-tilpasning",
+                  "kommune-startlan",
+                  "nav-tilskudd-ombygging",
+                  "enova",
+                  "husbanken-aldersvennlig"
+                ]
+              },
+              "tittel": { "type": "string" },
+              "giver": { "type": "string" },
+              "gjelder": { "type": "string", "description": "Hvem støtten er for, f.eks. «Lea»." },
+              "status": {
+                "type": "string",
+                "enum": ["ikke-sokt", "under-arbeid", "sokt", "innvilget", "avslatt", "ikke-aktuelt"]
+              },
+              "belop": { "type": "number", "minimum": 0, "description": "Innvilget beløp i kroner." },
+              "soknadsfrist": { "type": "string", "format": "date" },
+              "vedtak": { "type": "string", "format": "date" },
+              "ikkeStartFor": {
+                "type": "boolean",
+                "description": "Sann når arbeidet ikke kan starte før vedtaket er kommet."
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

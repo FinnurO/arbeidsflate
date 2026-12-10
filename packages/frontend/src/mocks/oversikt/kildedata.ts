@@ -4,7 +4,9 @@ import type {
   Dialogkilde,
   Domeneskjema,
   Kildedata,
+  Klient,
   Sammenhengkilde,
+  Samtykke,
   Tilgangkilde,
   Tjeneste,
 } from '../../../../oversikt-api/src/typer.ts';
@@ -30,6 +32,8 @@ export const kildedata: Kildedata = {
   sammenhenger: fil<Sammenhengkilde[]>('sammenhenger.json'),
   tjenester: fil<Tjeneste[]>('tjenester.json'),
   dialoger: fil<Dialogkilde[]>('dialoger.json'),
+  klienter: fil<Klient[]>('klienter.json'),
+  samtykker: fil<Samtykke[]>('samtykker.json'),
   aktorer: Object.entries(filer)
     .filter(([sti]) => sti.includes('/data/aktorer/'))
     .map(([, innhold]) => innhold as Aktorkilde),

@@ -136,8 +136,8 @@
       "id": "parvin-dodsbo",
       "fra": "urn:altinn:person:identifier-no:parvin-rahimi",
       "til": "urn:altinn:organization:identifier-no:dodsbo-reza-rahimi",
-      "tittel": "Moren din bor i boligen som er en del av dødsboet",
-      "beskrivelse": "Parvin er arving og har signert for privat skifte gjennom deg. Som gjenlevende ektefelle kan hun kreve å overta boligen hun bor i. Det må avtales med Sara og Ali før skiftet.",
+      "tittel": "Boligen moren din bor i, skal selges",
+      "beskrivelse": "Parvin er arving og har signert for privat skifte gjennom deg. Hun kunne krevd å overta boligen hun bor i, men skal flytte til deg og Jonas. Boligen selges derfor i skiftet, og det må avtales med Sara og Ali.",
       "kilder": [
         {
           "virksomhet": "Kartverket",
@@ -175,6 +175,102 @@
           "type": "tjeneste",
           "mal": "parorendestotte",
           "primar": true
+        }
+      ]
+    }
+  },
+  {
+    "bruker": "urn:altinn:person:identifier-no:nora-rahimi",
+    "sammenheng": {
+      "id": "lea-bolig",
+      "fra": "urn:altinn:person:identifier-no:lea-rahimi",
+      "til": "urn:altinn:eiendom:identifier-no:lykkeveien-12",
+      "tittel": "Huset må tilpasses for Lea",
+      "beskrivelse": "Ergoterapeuten har kartlagt at Lea trenger bad og soverom på bakkeplan og rampe til inngangen. Nav kan gi tilskudd til ombygging i stedet for rampe, og kommunen kan gi tilskudd til tilpasning. Arbeidet kan ikke starte før vedtakene er kommet.",
+      "kilder": [
+        {
+          "virksomhet": "Lykke kommune",
+          "system": "ergoterapitjenesten"
+        },
+        {
+          "virksomhet": "Nav hjelpemiddelsentral"
+        }
+      ],
+      "handlinger": [
+        {
+          "tittel": "Se ombyggingen",
+          "type": "aktor",
+          "mal": "urn:altinn:eiendom:identifier-no:lykkeveien-12",
+          "primar": true
+        },
+        {
+          "tittel": "Om tilskudd til ombygging",
+          "type": "tjeneste",
+          "mal": "nav-tilskudd-ombygging"
+        }
+      ]
+    }
+  },
+  {
+    "bruker": "urn:altinn:person:identifier-no:nora-rahimi",
+    "sammenheng": {
+      "id": "parvin-bolig",
+      "fra": "urn:altinn:person:identifier-no:parvin-rahimi",
+      "til": "urn:altinn:eiendom:identifier-no:lykkeveien-12",
+      "tittel": "Moren din skal flytte inn hos dere",
+      "beskrivelse": "Parvin får en egen del på bakkeplan når huset er bygd om. Husbankens tilskudd til aldersvennlig oppgradering gjelder bare egen bolig, så hun kan ikke søke det. Når hun flytter, må hun melde flytting, og kommunen må vurdere hjemmetjenestene på nytt.",
+      "kilder": [
+        {
+          "virksomhet": "Kartverket",
+          "system": "grunnboken"
+        },
+        {
+          "virksomhet": "Lykke kommune"
+        }
+      ],
+      "handlinger": [
+        {
+          "tittel": "Se ombyggingen",
+          "type": "aktor",
+          "mal": "urn:altinn:eiendom:identifier-no:lykkeveien-12",
+          "primar": true
+        },
+        {
+          "tittel": "Gå til Parvins oversikt",
+          "type": "aktor",
+          "mal": "urn:altinn:person:identifier-no:parvin-rahimi"
+        }
+      ]
+    }
+  },
+  {
+    "bruker": "urn:altinn:person:identifier-no:nora-rahimi",
+    "sammenheng": {
+      "id": "dodsbo-bolig",
+      "fra": "urn:altinn:organization:identifier-no:dodsbo-reza-rahimi",
+      "til": "urn:altinn:eiendom:identifier-no:lykkeveien-12",
+      "tittel": "Parvins bolig selges når hun flytter til dere",
+      "beskrivelse": "Parvin overtar ikke boligen i Lykkeveien 3, og arvingene selger den når skifteattesten er klar. Vil Parvin bruke sin del av arven på ombyggingen, bør det avtales skriftlig med Sara og Ali.",
+      "kilder": [
+        {
+          "virksomhet": "Kartverket",
+          "system": "grunnboken"
+        },
+        {
+          "virksomhet": "Lykke tingrett"
+        }
+      ],
+      "handlinger": [
+        {
+          "tittel": "Se dødsboet",
+          "type": "aktor",
+          "mal": "urn:altinn:organization:identifier-no:dodsbo-reza-rahimi",
+          "primar": true
+        },
+        {
+          "tittel": "Se ombyggingen",
+          "type": "aktor",
+          "mal": "urn:altinn:eiendom:identifier-no:lykkeveien-12"
         }
       ]
     }

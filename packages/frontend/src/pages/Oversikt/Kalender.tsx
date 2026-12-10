@@ -14,7 +14,7 @@ import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate, useSearchParams } from 'react-router';
 import { tilIcs } from '../../../../oversikt-api/src/kalender.ts';
 import type { Kalenderhendelse } from '../../../../oversikt-api/src/typer.ts';
-import { kalenderUrl, useKalender, useTilganger } from '../../api/oversikt.ts';
+import { kalenderUrl, useKalender, useKlienter, usePrivateHendelser, useTilganger } from '../../api/oversikt.ts';
 import { usePageTitle } from '../../hooks/usePageTitle.ts';
 import { PageRoutes } from '../routes.ts';
 import {
@@ -68,6 +68,11 @@ const lastNed = (hendelser: Kalenderhendelse[], navn: string) => {
 const kommende = (hendelser: Kalenderhendelse[]) =>
   hendelser.filter((hendelse) => dagerTil(hendelse.start) >= 0).sort((a, b) => a.start.localeCompare(b.start));
 
+/** Private avtaler fra tjenester den innloggede har koblet til, får en egen, dempet farge. */
+const PRIVATFARGE = '#8a8f98';
+/** Verdien av aktor-filteret som viser bare private avtaler. */
+const PRIVAT = 'privat';
+
 const useAktorfarger = () => {
   const { data: tilganger = [] } = useTilganger();
   return (aktorId: string) => {
@@ -76,12 +81,30 @@ const useAktorfarger = () => {
   };
 };
 
+const fargeFor = (farge: (aktorId: string) => string) => (hendelse: Kalenderhendelse) =>
+  hendelse.privat ? PRIVATFARGE : farge(hendelse.aktor);
+
+/**
+ * Oversiktens hendelser, og når alle vises, også de private avtalene brukeren har valgt å se her.
+ * De private hentes fra kilden hver gang og blandes bare inn i visningen.
+ */
+const useHendelser = (aktorId?: string) => {
+  const { data: offentlige = [] } = useKalender(aktorId);
+  const { data: private_ = [] } = usePrivateHendelser();
+  return aktorId ? offentlige : [...offentlige, ...private_].sort((a, b) => a.start.localeCompare(b.start));
+};
+
 const Datorad = ({ hendelse, visAktor }: { hendelse: Kalenderhendelse; visAktor: boolean }) => {
   const { t } = useTranslation();
+  const { data: klienter = [] } = useKlienter();
+  const privatKilde = hendelse.privat
+    ? (klienter.find((klient) => klient.id === hendelse.privat?.klient)?.navn ?? hendelse.privat.klient)
+    : undefined;
   const dato = new Date(hendelse.heldag ? `${hendelse.start.slice(0, 10)}T12:00:00` : hendelse.start);
   const dager = dagerTil(hendelse.start);
   const nar = [
-    t(`oversikt.kalender.type.${hendelse.type}`),
+    // Private avtaler har ingen offentlig type. «Møte» passer dårlig på en vakt eller en fotballtrening.
+    privatKilde ? undefined : t(`oversikt.kalender.type.${hendelse.type}`),
     // En frist «kl. 23:59» betyr bare «innen dagen er omme».
     !hendelse.heldag && harKlokkeslett(hendelse.start) && formaterKlokkeslett(hendelse.start) !== '23:59'
       ? `kl. ${formaterKlokkeslett(hendelse.start)}`
@@ -101,7 +124,7 @@ const Datorad = ({ hendelse, visAktor }: { hendelse: Kalenderhendelse; visAktor:
         </Typography>
         <Typography size="xs" variant="subtle">
           {[
-            visAktor ? hendelse.aktorNavn : undefined,
+            visAktor ? (hendelse.privat?.gjelder ?? hendelse.aktorNavn) : undefined,
             nar,
             hendelse.sted && !hendelse.tittel.includes(hendelse.sted) ? hendelse.sted : undefined,
           ]
@@ -109,6 +132,11 @@ const Datorad = ({ hendelse, visAktor }: { hendelse: Kalenderhendelse; visAktor:
             .join(' · ')}
           <span className="ds-sr-only"> {formaterDato(hendelse.start)}</span>
         </Typography>
+        {privatKilde && (
+          <Typography size="xs" variant="subtle" className={styles.privat}>
+            {t('oversikt.kalender.privat', { klient: privatKilde })}
+          </Typography>
+        )}
         <Typography size="xs" className={dager <= 3 ? styles.haster : undefined}>
           {storForbokstav(nedtelling(hendelse.start, t))}
         </Typography>
@@ -129,7 +157,7 @@ export const KommendeDatoer = ({ aktorId, antall = 4 }: { aktorId?: string; anta
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { search } = useLocation();
-  const { data: hendelser = [] } = useKalender(aktorId);
+  const hendelser = useHendelser(aktorId);
   const neste = kommende(hendelser);
   if (neste.length === 0) {
     return null;
@@ -183,7 +211,7 @@ const Maned = ({
 }: {
   hendelser: Kalenderhendelse[];
   maned: Date;
-  farge: (aktorId: string) => string;
+  farge: (hendelse: Kalenderhendelse) => string;
   velg: (hendelse: Kalenderhendelse) => void;
 }) => {
   const forste = new Date(maned.getFullYear(), maned.getMonth(), 1);
@@ -219,8 +247,9 @@ const Maned = ({
                 type="button"
                 tabIndex={-1}
                 className={styles.hendelse}
-                style={{ '--farge': farge(hendelse.aktor) } as React.CSSProperties}
-                title={`${hendelse.aktorNavn}: ${hendelse.tittel}`}
+                style={{ '--farge': farge(hendelse) } as React.CSSProperties}
+                data-privat={Boolean(hendelse.privat)}
+                title={`${hendelse.privat?.gjelder ?? hendelse.aktorNavn}: ${hendelse.tittel}`}
                 onClick={() => velg(hendelse)}
               >
                 {!hendelse.heldag && harKlokkeslett(hendelse.start) ? `${formaterKlokkeslett(hendelse.start)} ` : ''}
@@ -242,12 +271,17 @@ export const KalenderSide = () => {
   const [parametre, setParametre] = useSearchParams();
   const valgt = parametre.get('aktor') ?? undefined;
   const { data: tilganger = [] } = useTilganger();
-  const { data: alle = [] } = useKalender();
+  const alle = useHendelser();
   const farge = useAktorfarger();
+  const harPrivate = alle.some((hendelse) => hendelse.privat);
   const [maned, setManed] = useState(() => new Date(na().getFullYear(), na().getMonth(), 1));
   usePageTitle({ baseTitle: t('oversikt.kalender.tittel') });
 
-  const hendelser = valgt ? alle.filter((hendelse) => hendelse.aktor === valgt) : alle;
+  const hendelser = !valgt
+    ? alle
+    : valgt === PRIVAT
+      ? alle.filter((hendelse) => hendelse.privat)
+      : alle.filter((hendelse) => !hendelse.privat && hendelse.aktor === valgt);
   const neste = kommende(hendelser);
   const velgAktor = (aktorId?: string) => {
     const nye = new URLSearchParams(parametre);
@@ -297,6 +331,19 @@ export const KalenderSide = () => {
               {tilgang.rolle === 'selv' ? t('oversikt.meg_selv') : tilgang.aktor.navn}
             </Button>
           ))}
+          {harPrivate && (
+            <Button
+              variant={valgt === PRIVAT ? 'solid' : 'outline'}
+              aria-pressed={valgt === PRIVAT}
+              onClick={() => velgAktor(PRIVAT)}
+            >
+              <span
+                aria-hidden
+                style={{ width: '0.6rem', height: '0.6rem', borderRadius: '50%', background: PRIVATFARGE }}
+              />
+              {t('oversikt.kalender.privat_filter')}
+            </Button>
+          )}
         </ButtonGroup>
       </nav>
 
@@ -317,7 +364,7 @@ export const KalenderSide = () => {
             </Button>
           </ButtonGroup>
         </Flex>
-        <Maned hendelser={hendelser} maned={maned} farge={farge} velg={velg} />
+        <Maned hendelser={hendelser} maned={maned} farge={fargeFor(farge)} velg={velg} />
       </Section>
 
       <div className={styles.kolonner}>
@@ -337,7 +384,7 @@ export const KalenderSide = () => {
                 </Heading>
                 <ul className={styles.datoer}>
                   {iManeden.map((hendelse) => (
-                    <Datorad key={hendelse.id} hendelse={hendelse} visAktor={!valgt} />
+                    <Datorad key={hendelse.id} hendelse={hendelse} visAktor={!valgt || valgt === PRIVAT} />
                   ))}
                 </ul>
               </Flex>
@@ -352,7 +399,7 @@ export const KalenderSide = () => {
             </Heading>
             <Typography size="sm">{t('oversikt.kalender.abonner_tekst')}</Typography>
             <Typography size="xs" variant="subtle" className={styles.involvertTekst}>
-              <code>{kalenderUrl(valgt, 'ics')}</code>
+              <code>{kalenderUrl(valgt === PRIVAT ? undefined : valgt, 'ics')}</code>
             </Typography>
             <div>
               <Button variant="outline" size="sm" onClick={() => lastNed(neste, valgtNavn ?? 'Min oversikt')}>
@@ -372,6 +419,12 @@ export const KalenderSide = () => {
                   {tilgang.rolle === 'selv' ? t('oversikt.meg_selv') : tilgang.aktor.navn}
                 </span>
               ))}
+              {harPrivate && (
+                <span style={{ '--farge': PRIVATFARGE } as React.CSSProperties}>
+                  <i />
+                  {t('oversikt.kalender.privat_filter')}
+                </span>
+              )}
             </div>
           </Section>
         </Flex>

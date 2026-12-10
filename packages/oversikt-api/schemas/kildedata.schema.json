@@ -29,6 +29,12 @@
       "additionalProperties": false
     },
     "Tilganger": { "type": "array", "items": { "$ref": "#/$defs/Tilgangkilde" } },
+    "Klienter": { "type": "array", "items": { "$ref": "kjerne.schema.json#/$defs/Klient" } },
+    "Samtykker": {
+      "type": "array",
+      "description": "Samtykkene demoen starter med. Mocken holder endringene i nettleseren.",
+      "items": { "$ref": "kjerne.schema.json#/$defs/Samtykke" }
+    },
     "Aktorkilde": {
       "type": "object",
       "description": "Alt om én aktør, før filtrering.",

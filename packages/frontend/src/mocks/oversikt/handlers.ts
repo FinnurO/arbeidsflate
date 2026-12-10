@@ -9,10 +9,20 @@ import {
   hentTjenestevurdering,
   lagDomenetyper,
 } from '../../../../oversikt-api/src/sammenstill.ts';
+import {
+  giSamtykke,
+  hentKlienter,
+  hentSamtykker,
+  type Klientkontekst,
+  trekkSamtykke,
+} from '../../../../oversikt-api/src/samtykke.ts';
+import type { Samtykkeforesporsel } from '../../../../oversikt-api/src/typer.ts';
 import { domeneskjemaer, kildedata } from './kildedata.ts';
+import { DEMO_NA, demotidspunkt, lagreSamtykker, lesSamtykker } from './samtykkelager.ts';
 
 // Mock av Oversikt-API (packages/oversikt-api/openapi.yaml). Den innloggede velges med playwrightId,
-// slik resten av mockene i Arbeidsflate gjør.
+// slik resten av mockene i Arbeidsflate gjør. Klienten (en annen flate enn Min oversikt) oppgis med
+// headeren X-Oversikt-Klient, som står i stedet for client_id i et ekte tilgangstoken.
 const BASE = '/api/oversikt/v1';
 
 const innlogget = () => {
@@ -22,6 +32,15 @@ const innlogget = () => {
 
 const ikkeInnlogget = () =>
   HttpResponse.json({ melding: 'Ingen bruker i Oversikt-mocken for denne playwrightId' }, { status: 401 });
+
+const kontekstFor = (request: Request): Klientkontekst => ({
+  klient: request.headers.get('X-Oversikt-Klient') ?? undefined,
+  samtykker: lesSamtykker(),
+  na: DEMO_NA,
+});
+
+const feil = (svar: { status: number; melding: string; kode?: string }) =>
+  HttpResponse.json({ melding: svar.melding, ...(svar.kode && { kode: svar.kode }) }, { status: svar.status });
 
 /** GET /kalender og GET /aktorer/{aktorId}/kalender: JSON, eller iCalendar med format=ics eller Accept: text/calendar. */
 const kalendersvar = (request: Request, aktorId?: string) => {
@@ -34,9 +53,10 @@ const kalendersvar = (request: Request, aktorId?: string) => {
     fra: url.searchParams.get('fra') ?? undefined,
     til: url.searchParams.get('til') ?? undefined,
     domeneskjemaer,
+    kontekst: kontekstFor(request),
   });
   if (svar.status !== 200) {
-    return HttpResponse.json({ melding: svar.melding }, { status: svar.status });
+    return feil(svar);
   }
   const ics =
     url.searchParams.get('format') === 'ics' ||
@@ -55,21 +75,24 @@ const kalendersvar = (request: Request, aktorId?: string) => {
 };
 
 export const oversiktHandlers = [
-  http.get(`${BASE}/aktorer`, () => {
+  http.get(`${BASE}/aktorer`, ({ request }) => {
     const bruker = innlogget();
-    return bruker ? HttpResponse.json(hentTilganger(kildedata, bruker.aktorId)) : ikkeInnlogget();
+    return bruker ? HttpResponse.json(hentTilganger(kildedata, bruker.aktorId, kontekstFor(request))) : ikkeInnlogget();
   }),
-  http.get(`${BASE}/aktorer/:aktorId/oversikt`, ({ params }) => {
+  http.get(`${BASE}/aktorer/:aktorId/oversikt`, ({ params, request }) => {
     const bruker = innlogget();
     if (!bruker) {
       return ikkeInnlogget();
     }
-    const svar = hentOversikt(kildedata, bruker.aktorId, decodeURIComponent(String(params.aktorId)));
-    return svar.status === 200
-      ? HttpResponse.json(svar.oversikt)
-      : HttpResponse.json({ melding: svar.melding }, { status: svar.status });
+    const svar = hentOversikt(
+      kildedata,
+      bruker.aktorId,
+      decodeURIComponent(String(params.aktorId)),
+      kontekstFor(request),
+    );
+    return svar.status === 200 ? HttpResponse.json(svar.oversikt) : feil(svar);
   }),
-  http.get(`${BASE}/aktorer/:aktorId/tjenester/:tjenesteId`, ({ params }) => {
+  http.get(`${BASE}/aktorer/:aktorId/tjenester/:tjenesteId`, ({ params, request }) => {
     const bruker = innlogget();
     if (!bruker) {
       return ikkeInnlogget();
@@ -79,10 +102,9 @@ export const oversiktHandlers = [
       bruker.aktorId,
       decodeURIComponent(String(params.aktorId)),
       String(params.tjenesteId),
+      kontekstFor(request),
     );
-    return svar.status === 200
-      ? HttpResponse.json(svar.vurdering)
-      : HttpResponse.json({ melding: svar.melding }, { status: svar.status });
+    return svar.status === 200 ? HttpResponse.json(svar.vurdering) : feil(svar);
   }),
   http.get(`${BASE}/kalender`, ({ request }) => kalendersvar(request)),
   http.get(`${BASE}/aktorer/:aktorId/kalender`, ({ request, params }) =>
@@ -103,4 +125,44 @@ export const oversiktHandlers = [
       lagDomenetyper(domeneskjemaer, (domene, type) => `${BASE}/skjema/domener/${domene}.schema.json#/$defs/${type}`),
     ),
   ),
+  http.get(`${BASE}/klienter`, () => HttpResponse.json(hentKlienter(kildedata))),
+  http.get(`${BASE}/samtykker`, ({ request }) => {
+    const bruker = innlogget();
+    return bruker ? HttpResponse.json(hentSamtykker(kildedata, bruker.aktorId, kontekstFor(request))) : ikkeInnlogget();
+  }),
+  // Bare Min oversikt kan gi samtykke. En klient som prøver selv, blir avvist.
+  http.post(`${BASE}/samtykker`, async ({ request }) => {
+    const bruker = innlogget();
+    if (!bruker) {
+      return ikkeInnlogget();
+    }
+    if (request.headers.get('X-Oversikt-Klient')) {
+      return HttpResponse.json({ melding: 'Bare Min oversikt kan gi samtykke' }, { status: 403 });
+    }
+    const samtykker = lesSamtykker();
+    const svar = giSamtykke(kildedata, bruker.aktorId, (await request.json()) as Samtykkeforesporsel, {
+      id: `samtykke-${Date.now().toString(36)}`,
+      na: demotidspunkt(),
+    });
+    if (svar.status !== 201) {
+      return feil(svar);
+    }
+    lagreSamtykker([...samtykker, svar.samtykke]);
+    return HttpResponse.json(svar.samtykke, { status: 201 });
+  }),
+  http.delete(`${BASE}/samtykker/:samtykkeId`, ({ params, request }) => {
+    const bruker = innlogget();
+    if (!bruker) {
+      return ikkeInnlogget();
+    }
+    if (request.headers.get('X-Oversikt-Klient')) {
+      return HttpResponse.json({ melding: 'Bare Min oversikt kan trekke samtykker' }, { status: 403 });
+    }
+    const svar = trekkSamtykke(lesSamtykker(), bruker.aktorId, String(params.samtykkeId), demotidspunkt());
+    if (svar.status !== 200) {
+      return feil(svar);
+    }
+    lagreSamtykker(svar.samtykker);
+    return new HttpResponse(null, { status: 204 });
+  }),
 ];

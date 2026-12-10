@@ -2,6 +2,7 @@
 // tilIcs lager en iCalendar-fil (RFC 5545) og bruker ingen Node-API-er, så nettleseren kan bruke den direkte.
 
 import { erSynlig, type Feilsvar, hentTilganger, tilgangOgKilde } from './sammenstill.ts';
+import { finnKlient, type Klientkontekst, omfangFor } from './samtykke.ts';
 import type {
   AktorId,
   Aktorkilde,
@@ -24,6 +25,8 @@ export interface Kalendervalg {
   til?: string;
   /** Domeneskjemaene, nøkkel er domenet. Uten dem blir det ingen hendelser fra Opplysning.data. */
   domeneskjemaer?: Record<string, Domeneskjema>;
+  /** Klienten som spør. Den får bare hendelser fra det den får se av oversikten, og bare med kalender i omfanget. */
+  kontekst?: Klientkontekst;
 }
 
 const DIALOGSTATUS: Record<Dialogkilde['status'], Status | undefined> = {
@@ -196,17 +199,32 @@ export const hentKalender = (
   valg: Kalendervalg = {},
 ): KalenderSvar => {
   const domeneskjemaer = valg.domeneskjemaer ?? {};
+  const kontekst = valg.kontekst ?? {};
+  const klient = kontekst.klient ? finnKlient(kildedata, kontekst.klient) : undefined;
+  if (kontekst.klient && !klient?.omfang.kalender) {
+    return { status: 403, melding: 'Klienten har ikke tilgang til kalenderen', kode: 'utenfor-omfang' };
+  }
+  // Samtykket må også omfatte kalenderen, ikke bare klientens største omfang.
+  const kalenderTillatt = (id: AktorId) => {
+    const omfang = omfangFor(kildedata, bruker, id, kontekst);
+    return 'omfang' in omfang && (!omfang.omfang || Boolean(omfang.omfang.kalender));
+  };
   let hendelser: Kalenderhendelse[];
   if (aktorId) {
-    const funnet = tilgangOgKilde(kildedata, bruker, aktorId);
+    const funnet = tilgangOgKilde(kildedata, bruker, aktorId, kontekst);
     if ('status' in funnet) {
       return funnet;
     }
+    if (!kalenderTillatt(aktorId)) {
+      return { status: 403, melding: 'Samtykket gjelder ikke kalenderen', kode: 'mangler-samtykke' };
+    }
     hendelser = hendelserForAktor(kildedata, funnet.kilde, funnet.tilgang.rolle, domeneskjemaer);
   } else {
-    hendelser = hentTilganger(kildedata, bruker).flatMap((tilgang) => {
-      const kilde = kildedata.aktorer.find((kandidat) => kandidat.aktor.id === tilgang.aktor.id);
-      return kilde ? hendelserForAktor(kildedata, kilde, tilgang.rolle, domeneskjemaer) : [];
+    hendelser = hentTilganger(kildedata, bruker, kontekst).flatMap((tilgang) => {
+      const funnet = tilgangOgKilde(kildedata, bruker, tilgang.aktor.id, kontekst);
+      return 'status' in funnet || !kalenderTillatt(tilgang.aktor.id)
+        ? []
+        : hendelserForAktor(kildedata, funnet.kilde, tilgang.rolle, domeneskjemaer);
     });
   }
   return { status: 200, hendelser: hendelser.filter((hendelse) => iPerioden(hendelse, valg)).sort(sorter) };
