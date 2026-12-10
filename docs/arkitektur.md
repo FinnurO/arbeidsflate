@@ -314,7 +314,8 @@ akkurat det den trenger.
 4. **Fullmakter på ett sted.** Fullmakt i Altinn, på Helsenorge og hos Nav er forskjellige ordninger. Nora må i dag
    få fullmakt flere steder for å hjelpe Parvin.
 5. **Vurdering av rettigheter.** «Hva har jeg rett til» krever regler som kan kjøres. Det finnes for noen ytelser,
-   men ikke som en felles tjeneste.
+   men ikke som en felles tjeneste. Hovedoppgaven
+   [Semantisk Minside](semantisk-minside.md) fra 2007 viste hvordan det kan gjøres, og hva som er vanskelig.
 6. **Kommunene.** Mye av hjelpen kommer fra kommunen, som har mange ulike fagsystemer. De må kunne levere dialoger og
    status på en felles måte.
 7. **Sammenhenger.** Hvilke situasjoner som påvirker hverandre, er i dag kunnskap i hodene til saksbehandlere. Noe kan
