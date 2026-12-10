@@ -37,7 +37,9 @@ export const FlaterIndeks = () => {
           <h1>Samme data, mange flater</h1>
           <p>
             Familien Rahimi Berg møter det offentlige mange steder, ikke bare i Altinn. Her er åtte andre flater som
-            henter fra det samme API-et. Hver av dem ser bare sitt utsnitt.
+            henter fra det samme API-et. Hver av dem ser bare sitt utsnitt. Under hver skisse står virkelige tjenester
+            av samme slag, og hva de gjør i dag. Forskjellen er at skissene henter det det offentlige allerede vet, i
+            stedet for at du skriver det inn.
           </p>
         </header>
         {grupper.map((gruppe) => (
@@ -50,16 +52,38 @@ export const FlaterIndeks = () => {
                 .map((flate) => {
                   const klient = klienter.find((kandidat) => kandidat.id === flate.id);
                   return (
-                    <Link
+                    <article
                       key={flate.id}
-                      to={medDemo(flateSti(flate.id))}
                       className={styles.indekskort}
                       style={{ '--flate-farge': flate.farge } as CSSProperties}
                     >
-                      <h3>{klient?.navn}</h3>
+                      <h3>
+                        <Link to={medDemo(flateSti(flate.id))}>{klient?.navn}</Link>
+                      </h3>
                       <p>{flate.viser}</p>
-                      {klient?.eksempler && <p className={styles.dempet}>Slik som: {klient.eksempler.join(', ')}</p>}
-                    </Link>
+                      {klient?.eksempler?.length ? (
+                        <div className={styles.idag}>
+                          <h4>Finnes i dag</h4>
+                          <ul>
+                            {klient.eksempler.map((eksempel) => (
+                              <li key={eksempel.navn}>
+                                {eksempel.url ? (
+                                  <a href={eksempel.url} target="_blank" rel="noreferrer">
+                                    {eksempel.navn}
+                                  </a>
+                                ) : (
+                                  <strong>{eksempel.navn}</strong>
+                                )}
+                                : {eksempel.hva}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ) : null}
+                      <Link className={styles.knappSekundar} to={medDemo(flateSti(flate.id))}>
+                        Åpne skissen
+                      </Link>
+                    </article>
                   );
                 })}
             </div>

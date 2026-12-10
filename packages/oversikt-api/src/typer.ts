@@ -307,7 +307,14 @@ export interface Klient {
   /** Klienten deler private hendelser som Min oversikt kan vise for brukeren (retning inn). */
   deler?: { hendelser: string };
   /** Eksempler på virkelige tjenester av samme slag. Bare til forklaring i demoen. */
-  eksempler?: string[];
+  eksempler?: Eksempel[];
+}
+
+/** En virkelig tjeneste som ligner en demoklient, og hva den gjør i dag. */
+export interface Eksempel {
+  navn: string;
+  url?: string;
+  hva: string;
 }
 
 export interface Samtykke {

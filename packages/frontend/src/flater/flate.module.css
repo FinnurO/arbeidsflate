@@ -207,7 +207,8 @@
 }
 
 .indekskort {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 0.4rem;
   padding: 1rem 1.25rem;
   border: 1px solid var(--flate-kant);
@@ -224,4 +225,35 @@
 
 .indekskort p {
   margin: 0;
+}
+
+.indekskort h3 a {
+  color: inherit;
+}
+
+.indekskort > a:last-child {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.idag {
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.4rem;
+  background: #f4f4f1;
+  font-size: 0.9rem;
+}
+
+.idag h4 {
+  margin: 0 0 0.25rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #555;
+}
+
+.idag ul {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding-left: 1.1rem;
 }

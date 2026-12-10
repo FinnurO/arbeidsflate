@@ -39,7 +39,11 @@
       "kalender": true
     },
     "eksempler": [
-      "helsenorge.no"
+      {
+        "navn": "Helsenorge",
+        "url": "https://www.helsenorge.no/",
+        "hva": "Timer, resepter, journal og fullmakt til å se det på vegne av andre."
+      }
     ]
   },
   {
@@ -72,7 +76,11 @@
       "kalender": true
     },
     "eksempler": [
-      "nav.no"
+      {
+        "navn": "Min side på nav.no",
+        "url": "https://www.nav.no/minside",
+        "hva": "Saker, vedtak, utbetalinger og meldinger fra Nav."
+      }
     ]
   },
   {
@@ -112,8 +120,11 @@
       "kalender": true
     },
     "eksempler": [
-      "minkommune.no",
-      "kommunenes egne innbyggerportaler"
+      {
+        "navn": "Min kommune fra KS",
+        "url": "https://min.kommune.no/",
+        "hva": "Felles innbyggerflate for kommunene: brev, skjemaer, fakturaer, eiendom og byggesaker."
+      }
     ]
   },
   {
@@ -148,7 +159,15 @@
       "hendelser": "/api/familietavla/v1/deling/hendelser"
     },
     "eksempler": [
-      "familiekalendere og familieapper"
+      {
+        "navn": "Spond",
+        "url": "https://www.spond.com/no/",
+        "hva": "Treninger, kamper og samlinger for lag og foreninger. Brukes av mange norske idrettslag, også for barneidrett."
+      },
+      {
+        "navn": "Delte familiekalendere",
+        "hva": "Google, Outlook og iCloud. Familien må selv skrive inn timer og frister fra det offentlige."
+      }
     ]
   },
   {
@@ -175,7 +194,11 @@
       "hendelser": "/api/lykke-sparebank/v1/deling/hendelser"
     },
     "eksempler": [
-      "nettbankene til DNB og SpareBank 1, der du kan stifte AS digitalt"
+      {
+        "navn": "DNB: Start aksjeselskap",
+        "url": "https://www.dnb.no/starte-as",
+        "hva": "Stift AS i nettbanken, laget sammen med Brønnøysundregistrene."
+      }
     ]
   },
   {
@@ -197,8 +220,21 @@
       "kalender": true
     },
     "eksempler": [
-      "Wenche (wenche.cloud) for små AS",
-      "regnskapssystemer som Tripletex og Fiken"
+      {
+        "navn": "Wenche",
+        "url": "https://wenche.cloud/",
+        "hva": "Gratis innsending for små AS: aksjonærregisteroppgave, skattemelding og årsregnskap via Altinn. Åpen kildekode."
+      },
+      {
+        "navn": "Fiken",
+        "url": "https://fiken.no/",
+        "hva": "Regnskapssystem for små bedrifter."
+      },
+      {
+        "navn": "Tripletex",
+        "url": "https://www.tripletex.no/",
+        "hva": "Regnskaps- og lønnssystem."
+      }
     ]
   },
   {
@@ -222,7 +258,11 @@
       "kalender": true
     },
     "eksempler": [
-      "Coord (coord.no)"
+      {
+        "navn": "Coord",
+        "url": "https://coord.no/",
+        "hva": "Veiviser for foreldre til barn med sykdom eller funksjonsnedsettelse: rettigheter, et personlig løp og søknadshjelp. Familien skriver inn alt selv."
+      }
     ]
   },
   {
@@ -244,7 +284,11 @@
       "kalender": true
     },
     "eksempler": [
-      "Etterlatt fra Kodebakeriet (kodebakeriet.no)"
+      {
+        "navn": "Etterlatt fra Kodebakeriet",
+        "url": "https://kodebakeriet.no/",
+        "hva": "Veiviser for etterlatte. Du skriver inn dødsdatoen, og appen regner ut fristene og gir oppgaver. Alt lagres på telefonen."
+      }
     ]
   }
 ]

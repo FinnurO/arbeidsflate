@@ -150,7 +150,7 @@ export const SamtykkeSide = () => {
           <dd>
             {klient.virksomhet.virksomhet}
             {klient.eksempler?.length
-              ? ` (${t('oversikt.samtykke.eksempel', { eksempler: klient.eksempler.join(', ') })})`
+              ? ` (${t('oversikt.samtykke.eksempel', { eksempler: klient.eksempler.map((eksempel) => eksempel.navn).join(', ') })})`
               : ''}
           </dd>
           <dt>{t('oversikt.samtykke.varighet')}</dt>

@@ -219,16 +219,18 @@ Min oversikt er én flate av mange. Familien møter det offentlige på Helsenorg
 private tjenester som banken, regnskapsprogrammet og en familiekalender. Alle kan hente fra det samme API-et, men
 hver av dem ser bare sitt utsnitt. Under [/flater](https://finnuro.github.io/arbeidsflate/flater) ligger åtte små demoapper som viser hvordan.
 
-| Flate | Type | Grunnlag | Ser |
-|---|---|---|---|
-| Helseportalen | Offentlig | Hjemmel | Timer, behandlingsforløp og helseopplysninger |
-| Nav | Offentlig | Hjemmel | Egne saker, ytelser og pensjon |
-| Lykke kommune | Offentlig | Hjemmel | Kommunale vedtak, skole, TT-kort og bolig |
-| Familietavla | Privat | Samtykke | Datoer fra det offentlige, og deler private avtaler tilbake |
-| Lykke Sparebank | Privat | Samtykke | Bedriften og ombyggingen av huset |
-| Bokført | Privat | Samtykke | Frister og oppgaver for bedriften |
-| Følgesvenn | Privat | Samtykke | Det Lea har rett til som alvorlig sykt barn |
-| Etterpå | Privat | Samtykke | Dødsboet og oppgjøret |
+| Flate | Type | Grunnlag | Ser | Finnes i dag |
+|---|---|---|---|---|
+| Helseportalen | Offentlig | Hjemmel | Timer, behandlingsforløp og helseopplysninger | [Helsenorge](https://www.helsenorge.no/) |
+| Nav | Offentlig | Hjemmel | Egne saker, ytelser og pensjon | [Min side på nav.no](https://www.nav.no/minside) |
+| Lykke kommune | Offentlig | Hjemmel | Kommunale vedtak, skole, TT-kort og bolig | [Min kommune fra KS](https://min.kommune.no/) |
+| Familietavla | Privat | Samtykke | Datoer fra det offentlige, og deler private avtaler tilbake | [Spond](https://www.spond.com/no/), delte kalendere |
+| Lykke Sparebank | Privat | Samtykke | Bedriften og ombyggingen av huset | [DNB: Start aksjeselskap](https://www.dnb.no/starte-as) |
+| Bokført | Privat | Samtykke | Frister og oppgaver for bedriften | [Wenche](https://wenche.cloud/), [Fiken](https://fiken.no/), [Tripletex](https://www.tripletex.no/) |
+| Følgesvenn | Privat | Samtykke | Det Lea har rett til som alvorlig sykt barn | [Coord](https://coord.no/) |
+| Etterpå | Privat | Samtykke | Dødsboet og oppgjøret | [Etterlatt fra Kodebakeriet](https://kodebakeriet.no/) |
+
+Hva hver av dem gjør i dag, og hva skissen legger til, står i [kildegrunnlaget](kilder-samhandling.md#hver-demoapp-og-det-som-finnes-i-dag).
 
 ### Offentlige flater: hjemmel og omfang
 

@@ -1,6 +1,6 @@
 # Kildegrunnlag: offentlige og private arbeidsflater
 
-Faktagrunnlaget bak demoappene og kapittelet om samhandling i [arkitekturen](arkitektur.md). Hentet 8. desember 2026.
+Faktagrunnlaget bak demoappene og kapittelet om samhandling i [arkitekturen](arkitektur.md). Hentet 8. desember 2026, eksemplene utvidet 10. desember 2026.
 «Lest» betyr at kilden er lest. «Søk» betyr at opplysningen bare kommer fra søkeresultater og bør sjekkes før den
 brukes utenfor demoen.
 
@@ -18,6 +18,22 @@ selv skrive inn det det offentlige allerede vet. Det er det samtykkemodellen i O
 Offentlig sammenheng (søk): [digital gravferdsmelding](https://www.statsforvalteren.no/nb/vestfold-og-telemark/gravplassmyndighet/digital-gravferdsmelding/)
 skal være i hele landet i løpet av 2026. [Digitalt dødsbo](https://www.regjeringen.no/no/aktuelt/digital-losning-skal-gjore-motet-med-det-offentlige-enklere-etter-dodsfall/id3037433/)
 henter opplysninger om avdødes økonomi fra banker, Kartverket og Skatteetaten.
+
+## Hver demoapp og det som finnes i dag
+
+Demoappene er skisser med oppdiktede navn. Hver av dem bygger på virkelige tjenester, og forskjellen er den samme hver
+gang: skissen henter det det offentlige allerede vet, i stedet for at brukeren skriver det inn.
+
+| Skisse | Finnes i dag | Hva den gjør i dag | Det skissen legger til |
+|---|---|---|---|
+| Helseportalen | [Helsenorge](https://www.helsenorge.no/) | Timer, resepter, journal og fullmakt til å se det for andre | Timer og planer for alle du er foresatt eller fullmektig for, og hva du ikke ser og hvorfor |
+| Nav – dine saker | [Min side på nav.no](https://www.nav.no/minside) | Saker, vedtak, utbetalinger og meldinger fra Nav | Frister for hele familien samlet, også det bedriften må sende |
+| Lykke kommune – Min side | [Min kommune fra KS](https://min.kommune.no/) (søk) | Felles flate for kommunene: brev, skjemaer, fakturaer, eiendom og byggesaker | Vedtak, skole og tilskudd i samme bilde som byggesaken |
+| Familietavla | [Spond](https://www.spond.com/no/) (søk) og delte kalendere i Google, Outlook og iCloud | Spond samler treninger og kamper per lag. Familiekalenderen må fylles ut for hånd | Offentlige timer og frister kommer inn av seg selv, og appen sier fra når noe krasjer |
+| Lykke Sparebank | [DNB: Start aksjeselskap](https://www.dnb.no/starte-as) (søk) | Stifte AS i nettbanken sammen med Brønnøysundregistrene | Følger byggesaken og tilskuddene direkte fra kilden, i stedet for kopier |
+| Bokført | [Wenche](https://wenche.cloud/), [Fiken](https://fiken.no/) og [Tripletex](https://www.tripletex.no/) | Sender oppgaver og meldinger til det offentlige | Viser også fristene systemet ikke sender selv, som skjenkebevilling og inntektsmelding |
+| Følgesvenn | [Coord](https://coord.no/) | Rettigheter, et personlig løp og søknadshjelp. Familien skriver inn alt selv | Vet hvor dere er i løpet og fyller ut søknaden med det det offentlige vet |
+| Etterpå | [Etterlatt fra Kodebakeriet](https://kodebakeriet.no/) (lest 8. desember, svarte ikke 10. desember) | Regner ut frister fra dødsdatoen du skriver inn, lagrer alt på telefonen | Henter fristene, arvingene og dødsboet fra kilden |
 
 ## Samhandling mellom offentlig og privat i dag
 
@@ -69,8 +85,9 @@ løfteplattform og rampe søkes via kommunens ergoterapeut, og hjelpemiddelsentr
 til ombygging i stedet for heis eller rampe når funksjonsnedsettelsen varer mer enn 2 år. Tilskuddet kan inngå i en
 felles finansieringsplan med kommunen, Husbanken og banken. Arbeidet skal ikke starte før vedtaket foreligger.
 
-**Banker og regnskapssystemer** (søk). DNB og SpareBank 1 tilbyr digital stiftelse av AS i nettbanken sammen med
-Brønnøysundregistrene. Regnskapssystemer sender a-melding, mva-melding, skattemelding for AS og årsregnskap. Fra juni
+**Banker og regnskapssystemer** (søk). DNB lar deg stifte AS i nettbanken, laget sammen med
+Brønnøysundregistrene ([dnb.no/starte-as](https://www.dnb.no/starte-as)). Vi fant ingen kilde for at SpareBank 1 gjør
+det samme. Regnskapssystemer sender a-melding, mva-melding, skattemelding for AS og årsregnskap. Fra juni
 2026 må aksjonærregisteroppgaven sendes fra et sluttbrukersystem.
 
 ## Prinsippene vi har lagt til grunn

@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { Link } from 'react-router';
 import brukere from '../../../oversikt-api/data/brukere.json';
+import type { Eksempel } from '../../../oversikt-api/src/typer.ts';
 import { PageRoutes } from '../pages/routes.ts';
 import { medDemo, useKlient } from './api.ts';
 import styles from './flate.module.css';
@@ -36,7 +37,12 @@ export const FlateRamme = ({
       <aside className={styles.skisse} aria-label="Om demoappen">
         <span>
           <strong>Skisse</strong> – ikke en ekte tjeneste.
-          {klient?.eksempler?.length ? ` Eksempler på slike tjenester: ${klient.eksempler.join(', ')}.` : ''}
+          {klient?.eksempler?.length ? (
+            <>
+              {' '}
+              Slike tjenester finnes i dag: <Eksempellenker eksempler={klient.eksempler} />.
+            </>
+          ) : null}
         </span>
         <span className={styles.skisselenker}>
           <Link to={medDemo(PageRoutes.flater)}>Alle flatene</Link>
@@ -99,3 +105,18 @@ export const dagerTil = (verdi: string) => {
   const start = (tid: Date) => new Date(tid.getFullYear(), tid.getMonth(), tid.getDate()).getTime();
   return Math.round((start(new Date(verdi)) - start(DEMODATO)) / 86_400_000);
 };
+
+/** Navnene på virkelige tjenester av samme slag, som lenker ut når de har adresse. */
+export const Eksempellenker = ({ eksempler }: { eksempler: Eksempel[] }) =>
+  eksempler.map((eksempel, indeks) => (
+    <span key={eksempel.navn}>
+      {indeks > 0 && (indeks === eksempler.length - 1 ? ' og ' : ', ')}
+      {eksempel.url ? (
+        <a href={eksempel.url} target="_blank" rel="noreferrer">
+          {eksempel.navn}
+        </a>
+      ) : (
+        eksempel.navn
+      )}
+    </span>
+  ));
