@@ -5891,9 +5891,31 @@
           "eksempler": {
             "type": "array",
             "items": {
-              "type": "string"
+              "$ref": "#/components/schemas/Eksempel"
             },
             "description": "Virkelige tjenester av samme slag. Bare til forklaring i demoen."
+          }
+        },
+        "additionalProperties": false
+      },
+      "Eksempel": {
+        "type": "object",
+        "description": "En virkelig tjeneste som ligner en demoklient, og hva den gjør i dag.",
+        "required": [
+          "navn",
+          "hva"
+        ],
+        "properties": {
+          "navn": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "hva": {
+            "type": "string",
+            "description": "Hva tjenesten gjør i dag, i én eller to setninger."
           }
         },
         "additionalProperties": false

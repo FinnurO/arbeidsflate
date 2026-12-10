@@ -1,0 +1,1 @@
+import{i as e,t}from"./arbeidsflateData.DQ8yQPxb.js";var n=e(t(`rahimi-berg-amir`));export{n as profile};
