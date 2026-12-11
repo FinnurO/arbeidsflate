@@ -1,1 +1,0 @@
-import{n as e,t}from"./arbeidsflateData.BNAEKBWE.js";var n=e(t(`rahimi-berg-amir`));export{n as dialogs};

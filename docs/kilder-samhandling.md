@@ -1,6 +1,6 @@
 # Kildegrunnlag: offentlige og private arbeidsflater
 
-Faktagrunnlaget bak demoappene og kapittelet om samhandling i [arkitekturen](arkitektur.md). Hentet 8. desember 2026, eksemplene utvidet 10. desember 2026 (Løvemammaene samme dag).
+Faktagrunnlaget bak demoappene og kapittelet om samhandling i [arkitekturen](arkitektur.md). Hentet 8. desember 2026, eksemplene utvidet 10. desember 2026 (Løvemammaene 10. og 11. desember).
 «Lest» betyr at kilden er lest. «Søk» betyr at opplysningen bare kommer fra søkeresultater og bør sjekkes før den
 brukes utenfor demoen.
 
@@ -10,7 +10,7 @@ brukes utenfor demoen.
 |---|---|---|---|
 | [Etterlatt](https://kodebakeriet.no) fra Kodebakeriet AS (lest) | Veiviser for etterlatte. Du legger inn dødsdatoen, og appen regner ut frister for gravferd og skifte, gir oppgaver i fire faser, tekstmaler og påminnelser, og lar deg føre opp utlegg. Alt lagres lokalt på enheten. Begravelsesbyråer kan tilby den. | Nei. Lenker til offentlige sider. | Nei |
 | [Coord](https://coord.no/) fra Coord AS (lest) | Veiviser for foreldre og pårørende til barn med sykdom eller funksjonsnedsettelse: KI-chat om rettigheter, et personlig løp med neste steg, søknadshjelper (særlig hjelpestønad), håndbøker. | Nei. Bruker regelverket som innhold. | Nei. Hjelper brukeren å skrive søknaden. |
-| [Løvemammaene](https://lovemammaene.no/) (lest) | Frivillig organisasjon for foreldre til barn med kronisk sykdom eller funksjonsnedsettelse, stiftet 2019. Nettstedet er åpent uten innlogging og har [en oversikt over rundt 90 rettigheter og ordninger](https://lovemammaene.no/rettigheter/), fra pleiepenger og hjelpestønad til TT-kort, skoleskyss og klage. Medlemmer kan få hjelp på e-post og telefon til å kartlegge rettigheter og gå gjennom søknader og klager. | Nei. Forklarer regelverket med egne ord. | Nei. Familien sender selv, organisasjonen hjelper. |
+| [Løvemammaene](https://lovemammaene.no/) (lest) | Frivillig organisasjon for foreldre til barn med kronisk sykdom eller funksjonsnedsettelse, stiftet 2019. Nettstedet er åpent uten innlogging og har [en alfabetisk oversikt over 82 rettigheter og ordninger](https://lovemammaene.no/rettigheter/), fra pleiepenger og hjelpestønad til TT-kort, skoleskyss og klage. Sidene er grundige og oppdaterte. [Pleiepenger](https://lovemammaene.no/pleiepenger/) lenker til folketrygdloven i Lovdata og til nav.no, og [bolig](https://lovemammaene.no/bolig/) til Husbanken og klagenemnda. Klagemaler ligger i et lukket område for medlemmer. Medlemmer kan få hjelp på e-post og telefon til å kartlegge rettigheter og gå gjennom søknader og klager. | Nei. Forklarer regelverket med egne ord og lenker til kildene. | Nei. Familien sender selv, organisasjonen hjelper. |
 | [Wenche](https://wenche.cloud) (lest, åpen kildekode) | Gratis innsendingsverktøy for passive holdingselskaper og små AS: aksjonærregisteroppgave, skattemelding for AS og årsregnskap. | Ja. ID-porten, Enhetsregisteret, Maskinporten. | Ja. Via Altinn 3, kvitteringen havner i Altinn-innboksen. |
 
 Felles for de tre første: de gjør en jobb det offentlige ikke gjør (veiledning, oversikt, tekstmaler), men brukeren må
