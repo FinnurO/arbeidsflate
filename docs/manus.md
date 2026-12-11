@@ -1,12 +1,12 @@
 # Min oversikt – manus til animert informasjonsvideo
 
-Manus og storyboard for en animert informasjonsvideo på ca. 5:40 med fortellerstemme. Videoen følger
+Manus og storyboard for en animert informasjonsvideo på ca. 6 minutter med fortellerstemme. Videoen følger
 [familien Rahimi Berg](familien.md) og forklarer konseptet for ledere i offentlig sektor. Bildene er skisser for
-animatøren, ikke ferdige rammer. Oppdatert 10. desember 2026.
+animatøren, ikke ferdige rammer. Oppdatert 11. desember 2026.
 
 ## Forarbeid
 
-Videoen er ca. 5:40 med ca. 725 ord fortellertekst (140 ord i minuttet, med luft til musikk og overganger). Alle tall
+Videoen er ca. 6 minutter med ca. 770 ord fortellertekst (140 ord i minuttet, med luft til musikk og overganger). Alle tall
 og påstander er hentet fra dokumentasjonen til konseptet (se kildene nederst).
 
 **Målgruppe.** Ledere og beslutningstakere i offentlig sektor: etatsledere, kommunedirektører, departementer og
@@ -175,19 +175,20 @@ bedrift
 
 **Skjermtekst:** «Samme data, ulike utsnitt» · «Bare det rollen gir rett til»
 
-## Scene 6 · 3:11–4:01 · Samme data, mange flater
+## Scene 6 · 3:11–4:15 · Samme data, mange flater
 
-![Storyboard, scene 6: Oversikt-API i midten, offentlige flater med hjemmel og private flater med samtykke](manus/scene-6.svg)
+![Storyboard, scene 6: Oversikt-API i midten, offentlige flater med hjemmel og private flater med samtykke, blant dem en foreldreorganisasjon som får lese saken om pleiepengene](manus/scene-6.svg)
 
-**Forteller** (114 ord)
+**Forteller** (145 ord)
 
 > Men familien møter ikke det offentlige bare ett sted. Helsenorge, Nav og kommunen kan hente fra det samme API-et, og
 > hver ser sitt utsnitt, med hjemmel. Nav ser sine egne saker, ikke skolen eller timene på sykehuset. Private
-> tjenester kan også koble seg på: familiekalenderen, banken, regnskapsprogrammet og veiviserne for pårørende som
-> finnes allerede. I dag må familien ofte skrive inn selv det det offentlige allerede vet. Nå får de det de trenger,
-> men bare når Nora har samtykket. Hun gir samtykket i Min oversikt, ser hvem som har tilgang til hva, og kan trekke
-> det tilbake. Og det går andre veien: fotballtreningen fra familiekalenderen dukker opp hos Nora, men ingen etat ser
-> den.
+> tjenester kan også koble seg på, men bare med samtykke. Ta Løvemammaene, en foreldreorganisasjon som hjelper
+> familier med syke barn å finne ut hva de har rett til, og med søknader og klager. I dag videresender familiene
+> vedtak og legeerklæringer på e-post. Med samtykke kan Nora i stedet la dem lese akkurat saken om pleiepengene, til
+> den er avgjort. Familiekalenderen, banken og regnskapsprogrammet får på samme måte bare det hun har sagt ja til. Hun
+> gir samtykket i Min oversikt, ser hvem som har tilgang til hva, og kan trekke det tilbake. Og det går andre veien:
+> fotballtreningen fra familiekalenderen dukker opp hos Nora, men ingen etat ser den.
 
 **Animasjon**
 
@@ -196,19 +197,25 @@ bedrift
   og hver skjerm.
 - Venstre side, «Offentlige flater»: tre skjermer med nøytrale navn (helse, Nav, kommunen), hver med et lite skjold
   merket «Hjemmel». Nav-skjermen fylles med Navs egne kort; kort fra skolen og sykehuset preller av silen.
-- Høyre side, «Private flater»: fire skjermer (familiekalender, bank, regnskap, veiviser) som står grå og tomme med en
-  hengelås. På skjermen til veiviseren skriver en hånd av det som står på Noras kort, bokstav for bokstav.
+- Høyre side, «Private flater»: fire skjermer (familiekalender, bank, regnskap, foreldreorganisasjon) som står grå og
+  tomme med en hengelås.
+- På «Løvemammaene»: skjermen til foreldreorganisasjonen tar fokus. Fra Nora flyr konvolutter med vedtak og
+  legeerklæringer dit, og på en av dem står «Lea · helseopplysninger». På «i stedet» stopper konvoluttene og får et
+  rødt kryss. I stedet går en tynn grønn linje fra Oversikt-API til skjermen, og bare kortet «Pleiepenger · Lea» med
+  vilkårene, dialogen med Nav og fristen for inntektsmeldingen glir gjennom silen. Merkelapp: «Bare lese · til saken
+  er avgjort». Resten av Leas kort preller av.
 - Nora trykker «Gi samtykke» i Min oversikt: en linje går ut til familiekalenderen, med en merkelapp som viser hva som
   deles, til hvilket formål og en utløpsdato. Hengelåsen åpner seg, og bare de kortene som dekkes av samtykket går
   gjennom.
 - Klipp til siden «Deling og samtykke»: en liste med alle flatene som har tilgang, merket «Hjemmel» eller «Samtykke»,
-  og en knapp «Trekk tilbake». Nora trykker, og linjen til banken toner ut.
+  og en knapp «Trekk tilbake» ved familiekalenderen og foreldreorganisasjonen. Nora trykker, og linjen til banken toner ut.
 - Til slutt går en pil motsatt vei: en hendelse med fotballikon fra familiekalenderen legger seg i Noras kalender med
   merket «Privat · bare du ser dette». Etatskjermene på venstre side forblir uberørt.
 
-**Skjermtekst:** «Offentlige flater: hjemmel» · «Private flater: samtykke du styrer»
+**Skjermtekst:** «Offentlige flater: hjemmel» · «Private flater: samtykke du styrer» · «Én sak, bare lese, til den er
+avgjort»
 
-## Scene 7 · 4:01–4:33 · Byggeklossene finnes
+## Scene 7 · 4:15–4:47 · Byggeklossene finnes
 
 ![Storyboard, scene 7: fire lag – flater, Oversikt-API, felles byggeklosser og kilder – der Oversikt-API er det eneste nye](manus/scene-7.svg)
 
@@ -234,16 +241,17 @@ bedrift
 
 **Skjermtekst:** lagnavnene · «Ny livssituasjon = nye data, ikke ny kode»
 
-## Scene 8 · 4:33–5:09 · Hva som mangler
+## Scene 8 · 4:47–5:27 · Hva som mangler
 
 ![Storyboard, scene 8: katalogkortet for pleiepenger med felt som mangler, og hull i byggeklosslaget](manus/scene-8.svg)
 
-**Forteller** (78 ord)
+**Forteller** (86 ord)
 
 > Men noe mangler. Tjenestekatalogen har rundt 1 460 offentlige tjenester, men ingen av dem er knyttet til en
 > livshendelse. Hvem som har rett, hva du får, og hva som henger sammen, er sjelden fylt ut. Uten det kan heller ikke
 > banken be om akkurat det den trenger, og ikke mer. Hver etat har sin egen saksstatus. Fullmakt i Altinn, på
-> Helsenorge og hos Nav er tre ulike ordninger. Og kommunene må kunne levere status på en felles måte.
+> Helsenorge og hos Nav er tre ulike ordninger, og et samtykke kan ennå ikke avgrenses til én sak. Og kommunene må
+> kunne levere status på en felles måte.
 
 **Animasjon**
 
@@ -259,11 +267,11 @@ bedrift
 - På «banken»: bankskjermen fra scene 6 sender en forespørsel med et stort, uskarpt omfang («alt om familien?»).
   Silen kan ikke avgrense den, fordi livssituasjonen mangler på katalogkortet.
 - Tilbake til lagene: det oppstår hull i byggeklosslaget der det mangler klosser, merket «Felles status»,
-  «Fullmakter på ett sted» og «Kommunene». Skjermene øverst flimrer litt der de henter fra hullene.
+  «Fullmakter på ett sted», «Samtykke for én sak» og «Kommunene». Skjermene øverst flimrer litt der de henter fra hullene.
 
 **Skjermtekst:** «Ca. 1 460 tjenester · 0 knyttet til en livshendelse» · sjekklisten over
 
-## Scene 9 · 5:09–5:40 · Det som trengs nå
+## Scene 9 · 5:27–5:58 · Det som trengs nå
 
 ![Storyboard, scene 9: familien samlet i sofaen, Parvin på nettbrett, og sluttkortet for Min oversikt](manus/scene-9.svg)
 
@@ -312,20 +320,22 @@ før innspilling.
 | Amirs utsnitt, fullmakt uten journal, ingen diagnose i dataene | 5 | [Arkitektur](arkitektur.md#personvern-og-tilgang), «Personvern og tilgang» |
 | Offentlige flater med hjemmel og omfang; Nav ser ikke skolen eller sykehuset | 6 | [Arkitektur](arkitektur.md#andre-arbeidsflater-og-samtykke), «Andre arbeidsflater og samtykke», og [demoappene](https://finnuro.github.io/arbeidsflate/flater) |
 | Private flater får bare det brukeren har samtykket til; samtykke gis og trekkes i Min oversikt; private avtaler inn som bare brukeren ser | 6 | [Arkitektur](arkitektur.md#private-flater-samtykke-gitt-i-min-oversikt), «Private flater» og «Den andre veien» |
-| Private veivisere finnes i dag, men brukeren skriver inn det det offentlige vet | 6 | [Kildegrunnlaget](kilder-samhandling.md#tre-private-tjenester-som-eksempler), «Tre private tjenester som eksempler» |
+| Private veivisere finnes i dag, men brukeren skriver inn det det offentlige vet | 6 | [Kildegrunnlaget](kilder-samhandling.md#private-tjenester-som-eksempler), «Private tjenester som eksempler» |
+| Løvemammaene hjelper foreldre til barn med sykdom eller funksjonsnedsettelse med rettigheter, søknader og klager; i dag videresender familiene sakspapirene på e-post; å dele én sak, bare lese, til den er avgjort | 6 | [Kildegrunnlaget](kilder-samhandling.md#å-dele-en-sak-med-noen-som-hjelper), «Å dele en sak med noen som hjelper», og [Løvemammaene](https://lovemammaene.no/rettigheter/) |
+| Samtykke kan ennå ikke avgrenses til én sak (omfanget er livssituasjoner, domener og virksomheter) | 8 | [Kildegrunnlaget](kilder-samhandling.md#å-dele-en-sak-med-noen-som-hjelper), «Å dele en sak med noen som hjelper» |
 | Lagene og byggeklossene; Parvin lagt til uten endring i dashbordet | 7 | [Arkitektur](arkitektur.md#lagene), «Lagene» og «Slik utvides løsningen» |
 | Bankene henter inntektsopplysninger fra Skatteetaten med samtykke når du søker lån (i drift, med Altinn Samtykke som felleskomponent) | 7 | [DSOP: Samtykkebasert lånesøknad](https://dsop.no/tjenester/samtykkebasert-lanesoknad/), lest 10. desember 2026 |
 | Rundt 1 460 tjenester, ingen knyttet til en livshendelse; felt som mangler | 8 | [Arkitektur](arkitektur.md#felles-datakatalog-i-mer-detalj), «Felles datakatalog i mer detalj». Tallet endrer seg; sjekk data.norge.no. |
 | Private bør kunne be om akkurat det de trenger, beskrevet med livssituasjonene i katalogen | 8 | [Arkitektur](arkitektur.md#slik-henger-det-sammen-med-eksisterende-løsninger), «Slik henger det sammen med eksisterende løsninger» |
 | Felles status, fullmakter, kommunene, eierskap | 8, 9 | [Arkitektur](arkitektur.md#hull-som-må-tettes), «Hull som må tettes», og [API-guidens åpne spørsmål](guide.md#åpne-spørsmål) |
 
-**Lengde.** Fortellerteksten er ca. 725 ord, som gir ca. 5:10 ved 140 ord i minuttet. Med musikk i åpningen, pauser
-ved sceneskift og sluttkort blir videoen ca. 5:40. Må den ned mot 5:00, kan disse setningene kuttes (ca. 80 ord, 35
-sekunder):
+**Lengde.** Fortellerteksten er ca. 770 ord, som gir ca. 5:30 ved 140 ord i minuttet. Med musikk i åpningen, pauser
+ved sceneskift og sluttkort blir videoen ca. 6 minutter. Må den ned mot 5:00, kan disse setningene kuttes (ca. 115 ord,
+50 sekunder):
 
 - Scene 3: «Reza var stedfortreder for skjenkebevillingen, som nå står uten.»
 - Scene 4: siste setning, om Leas side.
-- Scene 6: siste setning, om fotballtreningen.
+- Scene 6: «Familiekalenderen, banken og regnskapsprogrammet …» og siste setning, om fotballtreningen.
 - Scene 8: «Uten det kan heller ikke banken …» og setningen om kommunene.
 
 **Visuelle ressurser.** Storyboardbildene over tegnes av `scripts/manus.mjs` med de samme avatarene som
@@ -335,8 +345,8 @@ demoen som Nora og som Amir, fra siden «Deling og samtykke» og fra [demoappene
 **Åpne spørsmål**
 
 - Avsender: skal sluttkortet ha Digdirs logo, og eventuelt andre etater?
-- Navn på flatene: manuset nevner Helsenorge, Nav og kommunen ved navn, men viser nøytrale skjermer. Private
-  tjenester nevnes bare som typer (familiekalender, bank, regnskap, veiviser). Ekte logoer og navn krever avklaring
-  med hver aktør.
+- Navn på flatene: manuset nevner Helsenorge, Nav, kommunen og Løvemammaene ved navn, men viser nøytrale skjermer.
+  Andre private tjenester nevnes bare som typer (familiekalender, bank, regnskap). Ekte logoer og navn krever
+  avklaring med hver aktør, og Løvemammaene bør spørres før de nevnes i en video.
 - Stemme: kvinne eller mann, og normert eller dialekt?
 - Universell utforming: videoen trenger teksting. Vurder om skjermtekst som ikke leses opp, må synstolkes.
