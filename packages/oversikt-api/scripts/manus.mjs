@@ -158,12 +158,36 @@ ${t(56, 60, 'Seks livssituasjoner på én gang', { s: 30, v: 700 })}`,
 // ---------- Scene 3: ingen ser helheten ----------
 {
   const bokser = [
-    { navn: 'Nav', innhold: (x) => `${rect(x + 20, 168, 130, 64, { f: '#eef4fb', r: 8 })}${t(x + 32, 192, 'Pleiepenger', { s: 14, v: 700 })}${t(x + 32, 216, 'venter …', { s: 13, f: DEMPET })}<g transform="translate(${x + 128} 200)"><path d="M-9 -16 H9 L0 0 L9 16 H-9 L0 0 Z" fill="${ORANSJE}"/></g>` },
-    { navn: 'Kommunen', innhold: (x) => `${rect(x + 20, 168, 130, 64, { f: '#fff7ed', r: 8 })}${t(x + 32, 192, 'Skjenkebevilling', { s: 13, v: 700 })}${t(x + 32, 216, 'Stedfortreder:', { s: 12, f: DEMPET })}${rect(x + 116, 205, 26, 16, { f: '#fff', r: 3, st: ROD, dash: '3 3' })}` },
-    { navn: 'Tingretten', innhold: (x) => `<circle cx="${x + 85}" cy="200" r="34" fill="#e4e9f0"/><path d="M${x + 85} 200 L${x + 85} 166 A34 34 0 0 1 ${x + 85 + 34 * Math.sin((72 * Math.PI) / 180)} ${200 - 34 * Math.cos((72 * Math.PI) / 180)} Z" fill="${P.reza.aksent}"/>${t(x + 85, 254, 'Dødsboet: 20 %', { s: 13, v: 700, a: 'middle' })}` },
-    { navn: 'Sykehuset', innhold: (x) => `${rect(x + 20, 168, 130, 64, { f: '#fdf2f5', r: 8 })}${t(x + 32, 192, 'Barneavdelingen', { s: 13, v: 700 })}${t(x + 32, 216, 'Lea · time 3. des', { s: 12, f: DEMPET })}` },
-    { navn: 'Skolen', innhold: (x) => `${rect(x + 20, 168, 130, 64, { f: '#fffbeb', r: 8 })}${t(x + 32, 192, '7. trinn', { s: 14, v: 700 })}${t(x + 32, 216, 'Amir · leirskole', { s: 12, f: DEMPET })}` },
-    { navn: 'Enova', innhold: (x) => `<g transform="rotate(-8 ${x + 85} 200)">${rect(x + 18, 174, 134, 52, { f: '#fff', r: 6, st: ROD, sw: 3 })}${t(x + 85, 196, 'SØK FØR DU', { s: 13, v: 800, f: ROD, a: 'middle', ls: 1 })}${t(x + 85, 214, 'STARTER', { s: 13, v: 800, f: ROD, a: 'middle', ls: 1 })}</g>` },
+    {
+      navn: 'Nav',
+      innhold: (x) =>
+        `${rect(x + 20, 168, 130, 64, { f: '#eef4fb', r: 8 })}${t(x + 32, 192, 'Pleiepenger', { s: 14, v: 700 })}${t(x + 32, 216, 'venter …', { s: 13, f: DEMPET })}<g transform="translate(${x + 128} 200)"><path d="M-9 -16 H9 L0 0 L9 16 H-9 L0 0 Z" fill="${ORANSJE}"/></g>`,
+    },
+    {
+      navn: 'Kommunen',
+      innhold: (x) =>
+        `${rect(x + 20, 168, 130, 64, { f: '#fff7ed', r: 8 })}${t(x + 32, 192, 'Skjenkebevilling', { s: 13, v: 700 })}${t(x + 32, 216, 'Stedfortreder:', { s: 12, f: DEMPET })}${rect(x + 116, 205, 26, 16, { f: '#fff', r: 3, st: ROD, dash: '3 3' })}`,
+    },
+    {
+      navn: 'Tingretten',
+      innhold: (x) =>
+        `<circle cx="${x + 85}" cy="200" r="34" fill="#e4e9f0"/><path d="M${x + 85} 200 L${x + 85} 166 A34 34 0 0 1 ${x + 85 + 34 * Math.sin((72 * Math.PI) / 180)} ${200 - 34 * Math.cos((72 * Math.PI) / 180)} Z" fill="${P.reza.aksent}"/>${t(x + 85, 254, 'Dødsboet: 20 %', { s: 13, v: 700, a: 'middle' })}`,
+    },
+    {
+      navn: 'Sykehuset',
+      innhold: (x) =>
+        `${rect(x + 20, 168, 130, 64, { f: '#fdf2f5', r: 8 })}${t(x + 32, 192, 'Barneavdelingen', { s: 13, v: 700 })}${t(x + 32, 216, 'Lea · time 3. des', { s: 12, f: DEMPET })}`,
+    },
+    {
+      navn: 'Skolen',
+      innhold: (x) =>
+        `${rect(x + 20, 168, 130, 64, { f: '#fffbeb', r: 8 })}${t(x + 32, 192, '7. trinn', { s: 14, v: 700 })}${t(x + 32, 216, 'Amir · leirskole', { s: 12, f: DEMPET })}`,
+    },
+    {
+      navn: 'Enova',
+      innhold: (x) =>
+        `<g transform="rotate(-8 ${x + 85} 200)">${rect(x + 18, 174, 134, 52, { f: '#fff', r: 6, st: ROD, sw: 3 })}${t(x + 85, 196, 'SØK FØR DU', { s: 13, v: 800, f: ROD, a: 'middle', ls: 1 })}${t(x + 85, 214, 'STARTER', { s: 13, v: 800, f: ROD, a: 'middle', ls: 1 })}</g>`,
+    },
   ];
   let boksSvg = '';
   let trader = '';
@@ -201,7 +225,13 @@ ${t(700, 470, '19 timer i uka', { s: 56, v: 800, f: BLA })}${t(700, 506, 'Snitt 
       const x = 180 + (i % 4) * 238;
       const y = 196 + Math.floor(i / 4) * 92;
       const merke = antall
-        ? pille(x + 112, y + 66, `${antall} krever handling`, { s: 11, f: '#fdecea', st: '#f5c2bb', farge: ROD, a: 'start' })
+        ? pille(x + 112, y + 66, `${antall} krever handling`, {
+            s: 11,
+            f: '#fdecea',
+            st: '#f5c2bb',
+            farge: ROD,
+            a: 'start',
+          })
         : t(x + 64, y + 66, 'Ingen oppgaver', { s: 12, f: DEMPET });
       return `${rect(x, y, 224, 80, { f: '#fff', r: 10, st: KANT })}${av(id, x + 34, y + 36, 22)}${t(x + 64, y + 30, navn, { s: 14, v: 700 })}${t(x + 64, y + 48, rolle, { s: 12, f: DEMPET })}${antall ? pille(x + 64, y + 68, `${antall} krever handling`, { s: 11, f: '#fdecea', st: '#f5c2bb', farge: ROD, a: 'start' }) : merke}`;
     })
@@ -261,7 +291,7 @@ ${rect(690, 534, 500, 88, { f: '#eef4fb', r: 10, st: '#bcd4ee' })}${t(708, 566, 
     ['Familiekalender', 'Datoer fra det offentlige', 110, 'apen'],
     ['Bank', 'Samtykke trukket tilbake', 250, 'trukket'],
     ['Regnskap', 'Venter på samtykke', 390, 'last'],
-    ['Veiviser for pårørende', 'Venter på samtykke', 530, 'last'],
+    ['Foreldreorganisasjon', 'Pleiepenger · Lea', 530, 'sak'],
   ];
   let venstre = `${t(60, 92, 'OFFENTLIGE FLATER · HJEMMEL', { s: 13, v: 800, f: BLA, ls: 1.2 })}`;
   for (const [navn, ser, y] of offentlig) {
@@ -273,31 +303,42 @@ ${rect(690, 534, 500, 88, { f: '#eef4fb', r: 10, st: '#bcd4ee' })}${t(708, 566, 
   venstre += `${t(76, 540, 'Nav ser ikke skolen eller timene på sykehuset', { s: 14, f: DEMPET })}`;
   let hoyre = `${t(920, 92, 'PRIVATE FLATER · SAMTYKKE', { s: 13, v: 800, f: GRONN, ls: 1.2 })}`;
   for (const [navn, ser, y, tilstand] of privat) {
-    const grå = tilstand !== 'apen';
+    const grå = tilstand !== 'apen' && tilstand !== 'sak';
     hoyre += skjerm(920, y, 300, 110, navn, {
       farge: GRONN,
       grå,
-      innhold: `${t(936, y + 58, ser, { s: 14, v: 600, f: grå ? '#8a96a6' : BLEKK })}${kortlinje(936, y + 72, grå ? 120 : 200, grå ? '#dde3ea' : '#e4e9f0')}${tilstand === 'last' ? las(1190, y + 72, '#8a96a6') : ''}`,
+      innhold: `${t(936, y + 58, ser, { s: 14, v: 600, f: grå ? '#8a96a6' : BLEKK })}${kortlinje(936, y + 72, grå ? 120 : 200, grå ? '#dde3ea' : '#e4e9f0')}${tilstand === 'last' ? las(1190, y + 72, '#8a96a6') : ''}${tilstand === 'sak' ? `${t(936, y + 92, 'Bare lese · til saken er avgjort', { s: 12, f: DEMPET })}<g opacity=".85">${rect(1150, y + 44, 44, 30, { f: '#fff', r: 4, st: DEMPET })}<path d="M1150 ${y + 46} l22 16 l22 -16" stroke="${DEMPET}" stroke-width="1.5" fill="none"/></g>${kryss(1194, y + 46)}${t(1172, y + 92, 'e-post', { s: 11, f: ROD, a: 'middle' })}` : ''}`,
     });
-    const strek = tilstand === 'apen' ? `stroke="${GRONN}" stroke-width="3"` : tilstand === 'trukket' ? `stroke="#c9d1db" stroke-width="3" stroke-dasharray="4 8"` : '';
+    const strek =
+      tilstand === 'apen' || tilstand === 'sak'
+        ? `stroke="${GRONN}" stroke-width="3"`
+        : tilstand === 'trukket'
+          ? `stroke="#c9d1db" stroke-width="3" stroke-dasharray="4 8"`
+          : '';
     if (strek) hoyre += `<path d="M918 ${y + 55} C830 ${y + 55} 810 280 736 280" ${strek} fill="none"/>`;
   }
-  hoyre += pille(1070, 236, 'Deles: datoer · avgrenset · utløper', { s: 12, f: '#e7f4ec', st: '#a7d7bb', farge: GRONN });
+  hoyre += pille(1070, 236, 'Deles: datoer · avgrenset · utløper', {
+    s: 12,
+    f: '#e7f4ec',
+    st: '#a7d7bb',
+    farge: GRONN,
+  });
   const deling = [
     ['Helse', 'Hjemmel', BLA],
     ['Nav', 'Hjemmel', BLA],
     ['Kommunen', 'Hjemmel', BLA],
     ['Familiekalender', 'Samtykke', GRONN],
+    ['Foreldreorganisasjon', 'Samtykke', GRONN],
     ['Bank', 'Trukket tilbake', '#8a96a6'],
   ]
     .map(([navn, grunn, farge], i) => {
-      const y = 474 + i * 34;
-      return `${t(470, y, navn, { s: 14, v: 600 })}${pille(600, y - 1, grunn, { s: 11, f: '#fff', st: farge, farge, a: 'start' })}${grunn === 'Samtykke' ? pille(692, y - 1, 'Trekk tilbake', { s: 11, f: '#fff', st: ROD, farge: ROD, a: 'start' }) : ''}`;
+      const y = 486 + i * 30;
+      return `${t(462, y, navn, { s: 13, v: 600 })}${pille(604, y - 1, grunn, { s: 11, f: '#fff', st: farge, farge, a: 'start' })}${grunn === 'Samtykke' ? pille(690, y - 1, 'Trekk tilbake', { s: 11, f: '#fff', st: ROD, farge: ROD, a: 'start' }) : ''}`;
     })
     .join('');
   svg(
     'scene-6',
-    'Scene 6: Oversikt-API i midten; offentlige flater henter med hjemmel, private flater bare med samtykke som Nora gir og trekker tilbake i Min oversikt',
+    'Scene 6: Oversikt-API i midten; offentlige flater henter med hjemmel, private flater bare med samtykke som Nora gir og trekker tilbake i Min oversikt; foreldreorganisasjonen får lese saken om pleiepengene i stedet for vedlegg på e-post',
     lys,
     `${venstre}${hoyre}${hub}<path d="M640 344 V398" stroke="${BLA}" stroke-width="3"/>${sil(640, 372, 0.6)}
 ${rect(440, 400, 400, 270, { f: '#fff', r: 16, st: BLA, sw: 2 })}${av('nora', 480, 436, 22)}${t(512, 433, 'Min oversikt', { s: 17, v: 800 })}${t(512, 452, 'Deling og samtykke', { s: 13, f: DEMPET })}${deling}
@@ -310,8 +351,18 @@ ${rect(452, 652, 0, 0)}<path d="M920 160 C860 140 860 120 800 120 C760 120 760 9
   const lag = [
     ['Flater', ['Min oversikt', 'Helse', 'Nav', 'Kommunen', 'Familiekalender', 'Bank'], '#eef4fb', BLA],
     ['Oversikt-API', ['Sammenstilling · synlighet · samtykke'], BLA, '#fff'],
-    ['Felles byggeklosser', ['ID-porten', 'Maskinporten', 'Altinn Autorisasjon', 'Altinn Samtykke', 'Dialogporten', 'Felles datakatalog'], '#f1f3f6', BLEKK],
-    ['Kilder', ['Folkeregisteret', 'Enhetsregisteret', 'Grunnboken', 'a-ordningen', 'Nav', 'Kommunen', 'Sykehuset', 'Skolen'], '#f1f3f6', BLEKK],
+    [
+      'Felles byggeklosser',
+      ['ID-porten', 'Maskinporten', 'Altinn Autorisasjon', 'Altinn Samtykke', 'Dialogporten', 'Felles datakatalog'],
+      '#f1f3f6',
+      BLEKK,
+    ],
+    [
+      'Kilder',
+      ['Folkeregisteret', 'Enhetsregisteret', 'Grunnboken', 'a-ordningen', 'Nav', 'Kommunen', 'Sykehuset', 'Skolen'],
+      '#f1f3f6',
+      BLEKK,
+    ],
   ];
   let lagSvg = '';
   lag.forEach(([navn, klosser, bak, farge], i) => {
@@ -323,7 +374,12 @@ ${rect(452, 652, 0, 0)}<path d="M920 160 C860 140 860 120 800 120 C760 120 760 9
     klosser.forEach((k, j) => {
       const x = 76 + j * (b + 10);
       lagSvg += rect(x, y + 44, b, 44, { f: bak, r: 8, st: ny ? BLA : '#d6dde6' });
-      lagSvg += linjer(k, x + b / 2, y + 71 - (bryt(k, 13, b - 12).length - 1) * 8, b - 12, { s: 13, v: 600, f: farge, a: 'middle' });
+      lagSvg += linjer(k, x + b / 2, y + 71 - (bryt(k, 13, b - 12).length - 1) * 8, b - 12, {
+        s: 13,
+        v: 600,
+        f: farge,
+        a: 'middle',
+      });
     });
     if (i < lag.length - 1) lagSvg += `<path d="M466 ${y + 104} v26" stroke="#9fb3c8" stroke-width="3"/>`;
   });
@@ -354,11 +410,16 @@ ${t(1080, 620, 'Nye data, ikke ny kode', { s: 18, v: 700, f: BLA, a: 'middle' })
   const liste = felt
     .map(([navn, status], i) => {
       const y = 262 + i * 50;
-      const ikon = status === 'ja' ? hake(110, y - 6) : status === 'nei' ? kryss(110, y - 6) : `<circle cx="110" cy="${y - 6}" r="10" fill="${ORANSJE}"/>${t(110, y - 1, '~', { s: 16, v: 800, f: '#fff', a: 'middle' })}`;
+      const ikon =
+        status === 'ja'
+          ? hake(110, y - 6)
+          : status === 'nei'
+            ? kryss(110, y - 6)
+            : `<circle cx="110" cy="${y - 6}" r="10" fill="${ORANSJE}"/>${t(110, y - 1, '~', { s: 16, v: 800, f: '#fff', a: 'middle' })}`;
       return `${ikon}${t(134, y, navn, { s: 18, v: 600, f: status === 'ja' ? BLEKK : status === 'nei' ? ROD : ORANSJE })}${status === 'sjelden' ? t(470, y, 'sjelden', { s: 15, f: ORANSJE, a: 'end' }) : ''}`;
     })
     .join('');
-  const hull = ['Felles status', 'Fullmakter på ett sted', 'Kommunene'];
+  const hull = ['Felles status', 'Fullmakter på ett sted', 'Samtykke for én sak', 'Kommunene'];
   const blokker = ['ID-porten', 'Altinn Autorisasjon', 'Dialogporten', 'Felles datakatalog'];
   let lagSvg = rect(560, 420, 670, 200, { f: '#fff', r: 14, st: KANT });
   lagSvg += t(580, 450, 'FELLES BYGGEKLOSSER', { s: 13, v: 800, f: DEMPET, ls: 1.2 });
@@ -366,8 +427,19 @@ ${t(1080, 620, 'Nye data, ikke ny kode', { s: 18, v: 700, f: BLA, a: 'middle' })
     const x = 580 + (j % 4) * 160;
     const y = 470 + Math.floor(j / 4) * 70;
     const mangler = hull.includes(k);
-    lagSvg += rect(x, y, 148, 56, { f: mangler ? '#fff' : '#f1f3f6', r: 8, st: mangler ? ROD : '#d6dde6', sw: mangler ? 2.5 : 1.5, dash: mangler ? '7 6' : '' });
-    lagSvg += linjer(k, x + 74, y + (bryt(k, 14, 136).length > 1 ? 24 : 33), 136, { s: 14, v: 600, f: mangler ? ROD : BLEKK, a: 'middle' });
+    lagSvg += rect(x, y, 148, 56, {
+      f: mangler ? '#fff' : '#f1f3f6',
+      r: 8,
+      st: mangler ? ROD : '#d6dde6',
+      sw: mangler ? 2.5 : 1.5,
+      dash: mangler ? '7 6' : '',
+    });
+    lagSvg += linjer(k, x + 74, y + (bryt(k, 14, 136).length > 1 ? 24 : 33), 136, {
+      s: 14,
+      v: 600,
+      f: mangler ? ROD : BLEKK,
+      a: 'middle',
+    });
   });
   svg(
     'scene-8',
