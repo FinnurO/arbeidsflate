@@ -22,6 +22,7 @@ import { usePageTitle } from '../../hooks/usePageTitle.ts';
 import { aktorSti, medMock, statusBadge } from './felles.ts';
 import { HandlingKnapp } from './HandlingKnapp.tsx';
 import styles from './oversikt.module.css';
+import { Katalogdetaljer, Kontaktpunkt, KravHjemler, Tjenestekilde } from './Tjenestekilde.tsx';
 
 const dekningsfarge: Record<Katalogfelt['dekning'], 'success' | 'warning' | 'danger' | 'neutral'> = {
   ja: 'success',
@@ -85,6 +86,7 @@ export const TjenesteSide = () => {
           {t('oversikt.ansvarlig')}: {tjeneste.ansvarlig}
         </Typography>
       </DashboardHeader>
+      <Tjenestekilde tjeneste={tjeneste} />
 
       {tjeneste.katalogdekning?.length ? (
         <ButtonGroup size="sm">
@@ -283,11 +285,35 @@ export const TjenesteSide = () => {
               <Heading as="h2" size="lg">
                 {t('oversikt.tjeneste.krav')}
               </Heading>
-              <List>
-                {tjeneste.krav.map((krav) => (
-                  <ListItem key={krav.tittel} id={krav.tittel} title={krav.tittel} description={krav.beskrivelse} />
-                ))}
-              </List>
+              {tjeneste.krav.some((krav) => krav.hjemler?.length) ? (
+                <table className={`ds-table ${styles.tabell}`} data-border="true">
+                  <thead>
+                    <tr>
+                      <th>{t('oversikt.vilkar.vilkar')}</th>
+                      <th>{t('oversikt.vilkar.hjemmel')}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {tjeneste.krav.map((krav) => (
+                      <tr key={krav.uri ?? krav.tittel}>
+                        <td>
+                          <strong>{krav.tittel}</strong>
+                          {krav.beskrivelse && <Typography size="sm">{krav.beskrivelse}</Typography>}
+                        </td>
+                        <td>
+                          <KravHjemler regler={krav.hjemler} />
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              ) : (
+                <List>
+                  {tjeneste.krav.map((krav) => (
+                    <ListItem key={krav.tittel} id={krav.tittel} title={krav.tittel} description={krav.beskrivelse} />
+                  ))}
+                </List>
+              )}
             </Section>
           ) : null}
           {tjeneste.resultat && (
@@ -298,6 +324,7 @@ export const TjenesteSide = () => {
               <Typography>{tjeneste.resultat}</Typography>
             </Section>
           )}
+          <Katalogdetaljer tjeneste={tjeneste} />
           {tjeneste.relaterte?.length ? (
             <Section spacing={4}>
               <Heading as="h2" size="lg">
@@ -317,7 +344,7 @@ export const TjenesteSide = () => {
           ) : null}
           {tjeneste.kontaktpunkt && (
             <Typography variant="subtle" size="sm">
-              {t('oversikt.tjeneste.kontakt')}: {tjeneste.kontaktpunkt}
+              {t('oversikt.tjeneste.kontakt')}: <Kontaktpunkt tekst={tjeneste.kontaktpunkt} />
             </Typography>
           )}
         </Flex>

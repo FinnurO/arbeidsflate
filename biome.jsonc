@@ -79,6 +79,11 @@
       }
     },
     {
+      // Øyeblikksbildet av tjenestekatalogen skrives av scripts/hent-tjenestekatalog.mjs som det kom fra katalogen.
+      "includes": ["packages/oversikt-api/katalog/apen-tjenestekatalog.json", "packages/oversikt-api/test/fikstur/**"],
+      "formatter": { "enabled": false }
+    },
+    {
       // Kommandolinjeverktøy for Oversikt-API skriver til konsollen med vilje.
       "includes": ["packages/oversikt-api/scripts/**"],
       "linter": {

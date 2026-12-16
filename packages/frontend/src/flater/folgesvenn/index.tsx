@@ -5,7 +5,7 @@ import { DEMODATO, dagerTil, dato, FlateRamme, Kort } from '../FlateRamme.tsx';
 import flate from '../flate.module.css';
 import { hrefMedBase, ManglerSamtykke } from '../ManglerSamtykke.tsx';
 import { feiltekst, handlingHref, nedtelling, useEgetSamtykke } from '../veiviser.ts';
-import { alleSteg, KLIENT, LEA, Statusmerke, useTjenester } from './deler.tsx';
+import { alleSteg, KLIENT, LEA, Statusmerke, Tjenestekilde, useTjenester } from './deler.tsx';
 import styles from './folgesvenn.module.css';
 import { Soknadshjelper } from './Soknadshjelper.tsx';
 
@@ -300,6 +300,7 @@ const Rettigheter = ({ oversikt }: { oversikt: Oversikt }) => {
               <span className={flate.dempet}>{kandidat.ansvarlig}</span>
               {kandidat.begrunnelse && <p className={styles.begrunnelse}>{kandidat.begrunnelse}</p>}
               {tjeneste?.beskrivelse && <p>{tjeneste.beskrivelse}</p>}
+              {tjeneste && <Tjenestekilde tjeneste={tjeneste} />}
               {vurdering && (
                 <p>
                   <Statusmerke status={vurdering.status} /> {vurdering.sammendrag}

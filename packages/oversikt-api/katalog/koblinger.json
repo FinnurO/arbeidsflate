@@ -1,0 +1,8 @@
+{
+  "katalog": "https://finnuro.github.io/regel-ide/katalog/tjenester/catalog.jsonld",
+  "lokaleId": {
+    "omsorgsdager-utvidet": "https://finnuro.github.io/regel-ide/katalog/tjenester/omsorgsdager.jsonld",
+    "opplaringspenger": "https://finnuro.github.io/regel-ide/katalog/tjenester/opplaeringspenger.jsonld",
+    "hjelpemidler-barn": "https://finnuro.github.io/regel-ide/katalog/tjenester/hjelpemidler.jsonld"
+  }
+}
