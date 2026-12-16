@@ -1,4 +1,4 @@
-import { HttpResponse, http } from 'msw';
+import { HttpResponse, http, passthrough } from 'msw';
 import { hentKalender, tilIcs } from '../../../../oversikt-api/src/kalender.ts';
 import {
   finnBruker,
@@ -17,7 +17,7 @@ import {
   trekkSamtykke,
 } from '../../../../oversikt-api/src/samtykke.ts';
 import type { Samtykkeforesporsel } from '../../../../oversikt-api/src/typer.ts';
-import { domeneskjemaer, kildedata } from './kildedata.ts';
+import { domeneskjemaer, kildedata, tjenestekatalogKlar } from './kildedata.ts';
 import { DEMO_NA, demotidspunkt, lagreSamtykker, lesSamtykker } from './samtykkelager.ts';
 
 // Mock av Oversikt-API (packages/oversikt-api/openapi.yaml). Den innloggede velges med playwrightId,
@@ -75,6 +75,8 @@ const kalendersvar = (request: Request, aktorId?: string) => {
 };
 
 export const oversiktHandlers = [
+  // Den åpne tjenestekatalogen hentes fra nettet (se tjenestekatalogKlar i kildedata.ts), ikke fra mocken.
+  http.get('https://finnuro.github.io/regel-ide/katalog/*', () => passthrough()),
   http.get(`${BASE}/aktorer`, ({ request }) => {
     const bruker = innlogget();
     return bruker ? HttpResponse.json(hentTilganger(kildedata, bruker.aktorId, kontekstFor(request))) : ikkeInnlogget();
@@ -92,7 +94,8 @@ export const oversiktHandlers = [
     );
     return svar.status === 200 ? HttpResponse.json(svar.oversikt) : feil(svar);
   }),
-  http.get(`${BASE}/aktorer/:aktorId/tjenester/:tjenesteId`, ({ params, request }) => {
+  http.get(`${BASE}/aktorer/:aktorId/tjenester/:tjenesteId`, async ({ params, request }) => {
+    await tjenestekatalogKlar;
     const bruker = innlogget();
     if (!bruker) {
       return ikkeInnlogget();
@@ -114,7 +117,8 @@ export const oversiktHandlers = [
     const bruker = innlogget();
     return bruker ? HttpResponse.json(hentSammenhenger(kildedata, bruker.aktorId)) : ikkeInnlogget();
   }),
-  http.get(`${BASE}/tjenester/:tjenesteId`, ({ params }) => {
+  http.get(`${BASE}/tjenester/:tjenesteId`, async ({ params }) => {
+    await tjenestekatalogKlar;
     const tjeneste = hentTjeneste(kildedata, String(params.tjenesteId));
     return tjeneste
       ? HttpResponse.json(tjeneste)

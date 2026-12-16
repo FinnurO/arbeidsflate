@@ -19,8 +19,13 @@ innholdet kommer fra én domeneuavhengig kontrakt. Status: konsept med mockdata.
 | `schemas/domener/*.schema.json` | Én fil per domene (skole, virksomhet, dødsbo). Hver `$defs`-oppføring er én opplysningstype |
 | `schemas/kildedata.schema.json` | Formatet til filene i `data/` |
 | `data/` | Mockdata for familien Rahimi Berg |
+| `katalog/apen-tjenestekatalog.json` | Øyeblikksbilde av den åpne tjenestekatalogen fra regel-ide (CPSV-AP-NO, NLOD 2.0), med kilde-URL og tidspunkt |
+| `katalog/koblinger.json` | Hvilken katalog som leses, og lokale id-er for katalogtjenester som hadde en annen id her |
+| `src/tjenestekatalog.ts` | Adapteren: henter katalogen og gjør hver `cpsv:PublicService` om til en `Tjeneste` |
 | `src/sammenstill.ts` | Setter sammen API-svarene og filtrerer etter den innloggedes rolle |
 | `scripts/validate.mjs` | Validerer kontrakt, data og alle API-svar mocken kan gi |
+| `scripts/hent-tjenestekatalog.mjs` | Henter katalogen og oppdaterer øyeblikksbildet |
+| `test/` | Tester for adapteren, med et utdrag av katalogen i `test/fikstur/` |
 | `editor/`, `scripts/editor-server.mjs` | Redigeringsapp for mockdataene |
 | `scripts/bundle.mjs`, `docs/referanse.html` | Samler kontrakten med skjemaer og eksempelsvar til `dist/` for referansen |
 | `docs/guide.md` | Forklaring av API-et |
@@ -49,6 +54,9 @@ innholdet kommer fra én domeneuavhengig kontrakt. Status: konsept med mockdata.
 Fra rotmappen i repoet (pnpm via `corepack pnpm` hvis pnpm ikke er på PATH):
 
 - Validere: `pnpm --filter oversikt-api validate`
+- Teste adapteren for tjenestekatalogen: `pnpm --filter oversikt-api test`
+- Hente tjenestekatalogen på nytt: `pnpm --filter oversikt-api katalog` (skriver bare når innholdet er endret;
+  `--tving` skriver alltid). Svarer ikke katalogen, beholdes det forrige øyeblikksbildet, og kommandoen feiler ikke.
 - Redigeringsapp: `pnpm --filter oversikt-api editor`, åpne http://127.0.0.1:5391
 - Dashbordene: `pnpm --filter frontend dev`, åpne `/?mock=true&playwrightId=rahimi-berg` (Nora) eller
   `/?mock=true&playwrightId=rahimi-berg-amir` (Amir), og velg «Min oversikt» i menyen. Gå inn via forsiden;
@@ -56,6 +64,27 @@ Fra rotmappen i repoet (pnpm via `corepack pnpm` hvis pnpm ikke er på PATH):
 
 Arbeidsflate-mocken leser `data/` direkte (`packages/frontend/src/mocks/oversikt`), også profil, parties og
 dialoger for de to mockhistoriene. Endringer i redigeringsappen vises etter at siden lastes på nytt.
+
+## Tjenestene: åpen tjenestekatalog og lokale oppføringer
+
+Tjenestene kommer fra to steder:
+
+1. **Den åpne tjenestekatalogen fra regel-ide**
+   (https://finnuro.github.io/regel-ide/katalog/tjenester/catalog.jsonld, CPSV-AP-NO 1.2 med utvidelsen
+   `ri:`, lisens NLOD 2.0). `src/tjenestekatalog.ts` mapper navn, beskrivelse, ansvarlig og klageinstans med
+   hjemmel, hjemmel med Lovdata-lenke, ELI og eId, vilkår med hjemmel, søke- og klagekanaler, kontaktpunkt og
+   kjente hull. Bare tekst fra katalogen brukes. `katalogUri` er katalogens URI, uendret, og `opphav` sier hvilken
+   katalog, lisens, versjon og når den ble hentet.
+2. **`data/tjenester.json`**, skrevet for hånd. De får `opphav.type: "lokal"` og merkes som lokale på siden.
+
+Har en håndskrevet oppføring samme id som en katalogtjeneste, vinner katalogen. Validatoren feiler hvis
+`tjenester.json` fortsatt har en oppføring katalogen dekker.
+
+Dataflyten: `pnpm --filter oversikt-api katalog` henter katalogfila og alle tjenestefilene den lister, og lagrer dem
+uendret i `katalog/apen-tjenestekatalog.json`. Validatoren, referansen og mocken i Arbeidsflate mapper
+øyeblikksbildet og slår det sammen med de håndskrevne. Pages-bygget (`build:pages`) henter katalogen først. I
+Pages-bygget prøver mocken i tillegg å hente katalogen direkte når siden lastes, og bruker øyeblikksbildet hvis den
+ikke svarer innen fire sekunder. Lokalt kan det slås på med `?katalog=direkte` og av med `?katalog=bilde`.
 
 ## GitHub Pages
 
@@ -71,6 +100,7 @@ oppdiktede dataene i `data/`. Bytt bruker med `?playwrightId=rahimi-berg-amir`.
 ## Kjente hull
 
 - Tjenestekatalogen i Felles datakatalog har i dag ingen livshendelser, krav, resultater eller relasjoner mellom
-  tjenester. Tjenesteinnholdet her er derfor modellert for hånd, og `katalogdekning` viser hva som mangler.
+  tjenester. Tjenesteinnholdet her er derfor modellert for hånd, og `katalogdekning` viser hva som mangler. Unntaket
+  er de tolv rettighetene for familier med alvorlig sykt barn, som kommer fra den åpne tjenestekatalogen (over).
 - Skjema-id-ene bruker `https://oversikt.local/…`, som ikke er et ekte navnerom.
 - Ingen skriveoperasjoner (samtykke, deling av oppgaver); handlingene er lenker eller plassholdere.

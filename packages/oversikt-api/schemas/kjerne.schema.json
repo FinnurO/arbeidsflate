@@ -309,7 +309,66 @@
       "required": ["tekst"],
       "properties": {
         "tekst": { "type": "string", "examples": ["folketrygdloven § 9-10"] },
-        "uri": { "type": "string", "format": "uri", "description": "Helst til paragrafen i Lovdata." }
+        "uri": { "type": "string", "format": "uri", "description": "Helst til paragrafen i Lovdata." },
+        "eli": {
+          "type": "string",
+          "format": "uri",
+          "description": "ELI for loven eller forskriften, f.eks. https://lovdata.no/eli/lov/1997/02/28/19/nor."
+        },
+        "eId": {
+          "type": "string",
+          "description": "Stedet i dokumentet (Akoma Ntoso eId), ned på ledd eller punkt.",
+          "examples": ["§9-10/ledd-1"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "Myndighet": {
+      "type": "object",
+      "description": "En virksomhet, eller en klasse av virksomheter som «kommune», med en rolle for tjenesten og hjemmelen for rollen.",
+      "required": ["navn"],
+      "properties": {
+        "navn": { "type": "string" },
+        "uri": { "type": "string", "format": "uri", "description": "Virksomheten eller klassen i katalogen." },
+        "orgnr": { "type": "string", "pattern": "^[0-9]{9}$" },
+        "type": {
+          "type": "string",
+          "description": "Rollen, f.eks. «vedtak», «sorge_for», «klage» eller «overproving»."
+        },
+        "undertype": { "type": "string", "examples": ["anke"] },
+        "gjelder": { "type": "string", "description": "Hva rollen gjelder, med katalogens ord." },
+        "hjemmel": { "$ref": "#/$defs/Rettsregel" }
+      },
+      "additionalProperties": false
+    },
+    "Kanal": {
+      "type": "object",
+      "description": "Hvor man søker eller klager: et skjema, en side eller et kontor.",
+      "anyOf": [
+        { "required": ["url"], "properties": { "url": true } },
+        { "required": ["kanal"], "properties": { "kanal": true } }
+      ],
+      "properties": {
+        "tittel": { "type": "string", "examples": ["Søke om pleiepenger"] },
+        "handling": { "type": "string", "examples": ["soke", "klage"] },
+        "kanal": { "type": "string", "description": "Kanalens navn eller beskrivelse, f.eks. «nav.no»." },
+        "url": { "type": "string", "format": "uri" },
+        "hjemler": { "type": "array", "items": { "$ref": "#/$defs/Rettsregel" } }
+      },
+      "additionalProperties": false
+    },
+    "Tjenesteopphav": {
+      "type": "object",
+      "description": "Hvor tjenestebeskrivelsen kommer fra: en åpen tjenestekatalog, eller skrevet for hånd i denne løsningen (lokal).",
+      "required": ["type"],
+      "properties": {
+        "type": { "type": "string", "enum": ["katalog", "lokal"] },
+        "katalog": { "type": "string", "format": "uri", "description": "Katalogen tjenesten er hentet fra." },
+        "utgiver": { "type": "string" },
+        "lisens": { "type": "string", "format": "uri" },
+        "versjon": { "type": "string" },
+        "endret": { "type": "string", "format": "date" },
+        "hentet": { "type": "string", "format": "date-time", "description": "Når katalogen ble lest." }
       },
       "additionalProperties": false
     },
@@ -451,19 +510,50 @@
       "required": ["id", "tittel", "beskrivelse", "ansvarlig"],
       "properties": {
         "id": { "type": "string" },
-        "katalogUri": { "type": "string", "format": "uri" },
+        "katalogUri": {
+          "type": "string",
+          "format": "uri",
+          "description": "Tjenestens URI i katalogen, uendret, så den kan spores tilbake til kilden."
+        },
+        "opphav": { "$ref": "#/$defs/Tjenesteopphav" },
         "tittel": { "type": "string" },
         "beskrivelse": { "type": "string" },
         "ansvarlig": { "type": "string" },
+        "ansvarlige": {
+          "type": "array",
+          "description": "Hvem som har ansvaret (cv:hasCompetentAuthority), med rolle og hjemmel når katalogen har det.",
+          "items": { "$ref": "#/$defs/Myndighet" }
+        },
+        "klageinstanser": { "type": "array", "items": { "$ref": "#/$defs/Myndighet" } },
+        "hjemler": {
+          "type": "array",
+          "description": "Hjemmelen for tjenesten, ned på ledd når katalogen har det.",
+          "items": { "$ref": "#/$defs/Rettsregel" }
+        },
         "livshendelser": { "type": "array", "items": { "type": "string" } },
         "krav": {
           "type": "array",
           "items": {
             "type": "object",
             "required": ["tittel"],
-            "properties": { "tittel": { "type": "string" }, "beskrivelse": { "type": "string" } },
+            "properties": {
+              "tittel": { "type": "string" },
+              "beskrivelse": { "type": "string" },
+              "uri": { "type": "string", "format": "uri", "description": "Vilkåret i katalogen (cv:Requirement)." },
+              "hjemler": { "type": "array", "items": { "$ref": "#/$defs/Rettsregel" } }
+            },
             "additionalProperties": false
           }
+        },
+        "kanaler": {
+          "type": "array",
+          "description": "Søknad, skjema og klage (cv:hasChannel og handlingene i katalogen).",
+          "items": { "$ref": "#/$defs/Kanal" }
+        },
+        "kjenteHull": {
+          "type": "array",
+          "description": "Det katalogen selv sier at den ikke dekker.",
+          "items": { "type": "string" }
         },
         "resultat": { "type": "string" },
         "relaterte": {

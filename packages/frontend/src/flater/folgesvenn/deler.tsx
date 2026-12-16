@@ -1,6 +1,8 @@
 import { useQueries } from '@tanstack/react-query';
 import type { Oversikt, Status, Tjeneste, Tjenestevurdering } from '../../../../oversikt-api/src/typer.ts';
+import { lisens } from '../../pages/Oversikt/Tjenestekilde.tsx';
 import { ApiFeil, hentSomKlient } from '../api.ts';
+import flate from '../flate.module.css';
 import { STATUSTEKST, tone } from '../veiviser.ts';
 import styles from './folgesvenn.module.css';
 
@@ -13,6 +15,30 @@ export const Statusmerke = ({ status }: { status?: Status }) =>
       {STATUSTEKST[status]}
     </span>
   ) : null;
+
+/** Hvor tjenestebeskrivelsen kommer fra: den åpne tjenestekatalogen, med lisens, eller en lokal oppføring. */
+export const Tjenestekilde = ({ tjeneste }: { tjeneste: Tjeneste }) => {
+  if (tjeneste.opphav?.type !== 'katalog') {
+    return <p className={flate.dempet}>Lokal oppføring, skrevet for hånd i demoen.</p>;
+  }
+  const lisensen = lisens(tjeneste.opphav.lisens);
+  return (
+    <p className={flate.dempet}>
+      Kilde:{' '}
+      <a href={tjeneste.katalogUri ?? tjeneste.opphav.katalog} target="_blank" rel="noreferrer">
+        åpen tjenestekatalog (regel-ide)
+      </a>
+      {lisensen && (
+        <>
+          ,{' '}
+          <a href={lisensen.href} target="_blank" rel="noreferrer">
+            {lisensen.navn}
+          </a>
+        </>
+      )}
+    </p>
+  );
+};
 
 export const alleSteg = (oversikt: Oversikt) =>
   oversikt.livssituasjoner.flatMap((livssituasjon) => livssituasjon.faser.flatMap((fase) => fase.steg));

@@ -173,6 +173,38 @@ export type Utfall = 'oppfylt' | 'ikke-oppfylt' | 'kanskje' | 'ikke-vurdert';
 export interface Rettsregel {
   tekst: string;
   uri?: string;
+  /** ELI for loven eller forskriften. */
+  eli?: string;
+  /** Stedet i dokumentet, f.eks. «§9-10/ledd-1». */
+  eId?: string;
+}
+
+export interface Myndighet {
+  navn: string;
+  uri?: string;
+  orgnr?: string;
+  type?: string;
+  undertype?: string;
+  gjelder?: string;
+  hjemmel?: Rettsregel;
+}
+
+export interface Kanal {
+  tittel?: string;
+  handling?: string;
+  kanal?: string;
+  url?: string;
+  hjemler?: Rettsregel[];
+}
+
+export interface Tjenesteopphav {
+  type: 'katalog' | 'lokal';
+  katalog?: string;
+  utgiver?: string;
+  lisens?: string;
+  versjon?: string;
+  endret?: string;
+  hentet?: string;
 }
 
 export interface Vilkar {
@@ -260,12 +292,19 @@ export interface Katalogfelt {
 
 export interface Tjeneste {
   id: string;
+  /** Tjenestens URI i katalogen, uendret. */
   katalogUri?: string;
+  opphav?: Tjenesteopphav;
   tittel: string;
   beskrivelse: string;
   ansvarlig: string;
+  ansvarlige?: Myndighet[];
+  klageinstanser?: Myndighet[];
+  hjemler?: Rettsregel[];
   livshendelser?: string[];
-  krav?: { tittel: string; beskrivelse?: string }[];
+  krav?: { tittel: string; beskrivelse?: string; uri?: string; hjemler?: Rettsregel[] }[];
+  kanaler?: Kanal[];
+  kjenteHull?: string[];
   resultat?: string;
   relaterte?: { tjenesteId?: string; tittel: string; relasjon: string }[];
   kontaktpunkt?: string;

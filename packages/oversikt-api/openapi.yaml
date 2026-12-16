@@ -202,6 +202,10 @@ paths:
       tags: [Tjenester]
       operationId: hentTjeneste
       summary: Én tjeneste, med markering av hvilke felt som finnes i tjenestekatalogen
+      description: >-
+        Tjenester fra en åpen tjenestekatalog (CPSV-AP-NO) har opphav.type «katalog», katalogens URI i katalogUri,
+        og hjemmel, ansvarlig, klageinstans, vilkår og kanaler slik katalogen har dem. Tjenester som er skrevet for
+        hånd i denne løsningen, har opphav.type «lokal».
       parameters:
         - name: tjenesteId
           in: path

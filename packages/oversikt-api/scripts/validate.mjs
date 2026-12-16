@@ -16,6 +16,7 @@ import {
   lagDomenetyper,
 } from '../src/sammenstill.ts';
 import { erInnenfor, hentSamtykker } from '../src/samtykke.ts';
+import { katalogtjenester, slaSammen } from '../src/tjenestekatalog.ts';
 import { utfallAvVilkar } from '../src/vilkar.ts';
 
 const rot = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -134,11 +135,17 @@ for (const [domene, skjema] of Object.entries(domeneskjemaer)) {
 
 // 2. Kildedataene mot kildedata-skjemaet.
 const aktorfiler = readdirSync(join(rot, 'data/aktorer')).filter((fil) => fil.endsWith('.json'));
+// Tjenestene er de håndskrevne i data/tjenester.json pluss øyeblikksbildet av den åpne tjenestekatalogen.
+const lokaleTjenester = les('data/tjenester.json');
+const katalogbilde = les('katalog/apen-tjenestekatalog.json');
+const katalogkobling = les('katalog/koblinger.json');
+const fraKatalogen = katalogtjenester(katalogbilde, katalogkobling);
+const { tjenester, erstattet } = slaSammen(lokaleTjenester, fraKatalogen);
 const kildedata = {
   brukere: les('data/brukere.json'),
   tilganger: les('data/tilganger.json'),
   sammenhenger: les('data/sammenhenger.json'),
-  tjenester: les('data/tjenester.json'),
+  tjenester,
   dialoger: les('data/dialoger.json'),
   klienter: les('data/klienter.json'),
   samtykker: les('data/samtykker.json'),
@@ -147,7 +154,26 @@ const kildedata = {
 sjekk(`${KILDE}Brukere`, kildedata.brukere, 'data/brukere.json');
 sjekk(`${KILDE}Tilganger`, kildedata.tilganger, 'data/tilganger.json');
 sjekk(`${KILDE}Sammenhenger`, kildedata.sammenhenger, 'data/sammenhenger.json');
-sjekk(`${KILDE}Tjenester`, kildedata.tjenester, 'data/tjenester.json');
+sjekk(`${KILDE}Tjenester`, lokaleTjenester, 'data/tjenester.json');
+
+// 2b. Øyeblikksbildet av tjenestekatalogen: hver tjeneste blir en gyldig Tjeneste, koblingene peker til
+// tjenester som finnes, og tjenester.json har ikke lenger oppføringer katalogen dekker.
+if (katalogbilde.kilde !== katalogkobling.katalog)
+  meld('katalog/apen-tjenestekatalog.json', `er hentet fra ${katalogbilde.kilde}, ikke ${katalogkobling.katalog}`);
+if (Number.isNaN(Date.parse(katalogbilde.hentet)))
+  meld('katalog/apen-tjenestekatalog.json', 'mangler hentet-tidspunkt');
+if (fraKatalogen.length !== katalogbilde.tjenester.length)
+  meld(
+    'katalog/apen-tjenestekatalog.json',
+    `${katalogbilde.tjenester.length - fraKatalogen.length} tjenester kunne ikke leses`,
+  );
+const katalogUrier = new Set(katalogbilde.tjenester.map((t) => t['@id']));
+for (const [id, uri] of Object.entries(katalogkobling.lokaleId)) {
+  if (!katalogUrier.has(uri)) meld('katalog/koblinger.json', `${id} peker til ${uri}, som ikke er i katalogen`);
+}
+for (const id of erstattet) meld('data/tjenester.json', `${id} kommer fra tjenestekatalogen og skal ikke stå her`);
+const tjenesteIdListe = kildedata.tjenester.map((t) => t.id);
+if (new Set(tjenesteIdListe).size !== tjenesteIdListe.length) meld('tjenester', 'id-ene er ikke unike');
 sjekk(`${KILDE}Dialoger`, kildedata.dialoger, 'data/dialoger.json');
 sjekk(`${KILDE}Klienter`, kildedata.klienter, 'data/klienter.json');
 sjekk(`${KILDE}Samtykker`, kildedata.samtykker, 'data/samtykker.json');
@@ -398,5 +424,5 @@ if (feil.length) {
   process.exit(1);
 }
 console.log(
-  `OK: openapi.yaml, ${aktorfiler.length + 7} datafiler, ${kildedata.klienter.length} klienter (${antallKlientsvar} klientsvar), ${domenetyper.length} domenetyper i ${Object.keys(domeneskjemaer).length} domener, ${antallKalenderregler} kalenderregler, ${antallSvar} API-svar (${antallHendelser} kalenderhendelser)`,
+  `OK: openapi.yaml, ${aktorfiler.length + 7} datafiler, ${kildedata.tjenester.length} tjenester (${fraKatalogen.length} fra tjenestekatalogen hentet ${katalogbilde.hentet}), ${kildedata.klienter.length} klienter (${antallKlientsvar} klientsvar), ${domenetyper.length} domenetyper i ${Object.keys(domeneskjemaer).length} domener, ${antallKalenderregler} kalenderregler, ${antallSvar} API-svar (${antallHendelser} kalenderhendelser)`,
 );

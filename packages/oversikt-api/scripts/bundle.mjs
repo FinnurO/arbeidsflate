@@ -15,6 +15,7 @@ import {
   hentTjenestevurdering,
   lagDomenetyper,
 } from '../src/sammenstill.ts';
+import { medKatalog } from '../src/tjenestekatalog.ts';
 
 const rot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const les = (sti) => JSON.parse(readFileSync(join(rot, sti), 'utf8'));
@@ -69,7 +70,11 @@ const kildedata = {
   brukere: les('data/brukere.json'),
   tilganger: les('data/tilganger.json'),
   sammenhenger: les('data/sammenhenger.json'),
-  tjenester: les('data/tjenester.json'),
+  tjenester: medKatalog(
+    les('data/tjenester.json'),
+    les('katalog/apen-tjenestekatalog.json'),
+    les('katalog/koblinger.json'),
+  ),
   dialoger: les('data/dialoger.json'),
   aktorer: readdirSync(join(rot, 'data/aktorer'))
     .filter((fil) => fil.endsWith('.json'))

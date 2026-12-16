@@ -31,6 +31,10 @@ jobs:
       - name: 'Validate Oversikt-API'
         run: pnpm --filter oversikt-api validate
 
+      - name: 'Test the service catalogue adapter'
+        run: pnpm --filter oversikt-api test
+
+      # build:pages refreshes the snapshot of the open service catalogue first, and keeps the committed one if it is down.
       - name: 'Build static mock'
         run: pnpm --filter frontend build:pages
         env:

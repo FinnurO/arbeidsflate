@@ -296,7 +296,7 @@ akkurat det den trenger.
 | Tilganger | `tilganger.json` | Altinn Autorisasjon, Folkeregisteret, Enhetsregisteret, Helsenorge |
 | Oversikt-API | Kjører i nettleseren (MSW) | Egen tjeneste med Maskinporten mot kildene |
 | Opplysninger | JSON-filer | API-er hos kildene |
-| Tjenester | `tjenester.json`, skrevet for hånd | Tjenestekatalogen i Felles datakatalog |
+| Tjenester | Tolv fra den åpne tjenestekatalogen til regel-ide (øyeblikksbilde, CPSV-AP-NO), resten i `tjenester.json`, skrevet for hånd og merket som lokale | Tjenestekatalogen i Felles datakatalog |
 | Dialoger | Mockede dialoger i Arbeidsflate | Dialogporten |
 | Tjenestevurdering | Skrevet for hånd, med vilkår, hjemler og det som mangler | Fagsystemet eller regler som kode |
 | Sammenhenger | Skrevet for hånd | Utledet av relasjoner i registrene |
@@ -314,7 +314,10 @@ akkurat det den trenger.
 4. **Fullmakter på ett sted.** Fullmakt i Altinn, på Helsenorge og hos Nav er forskjellige ordninger. Nora må i dag
    få fullmakt flere steder for å hjelpe Parvin.
 5. **Vurdering av rettigheter.** «Hva har jeg rett til» krever regler som kan kjøres. Det finnes for noen ytelser,
-   men ikke som en felles tjeneste. Hovedoppgaven
+   men ikke som en felles tjeneste. Et første steg er at rettighetene, vilkårene og hjemlene ligger åpent ett sted:
+   de tolv rettighetene for familier med alvorlig sykt barn hentes nå fra den åpne tjenestekatalogen til regel-ide,
+   med hjemmel ned på ledd, ansvarlig og klageinstans (`katalog/` og `src/tjenestekatalog.ts` i Oversikt-API).
+   Selve vurderingen for den enkelte er fortsatt skrevet for hånd. Hovedoppgaven
    [Semantisk Minside](semantisk-minside.md) fra 2007 viste hvordan det kan gjøres, og hva som er vanskelig.
 6. **Kommunene.** Mye av hjelpen kommer fra kommunen, som har mange ulike fagsystemer. De må kunne levere dialoger og
    status på en felles måte.

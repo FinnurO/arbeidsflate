@@ -6,6 +6,8 @@
   "type": "module",
   "scripts": {
     "validate": "node scripts/validate.mjs",
+    "test": "node --test \"test/**/*.test.mjs\"",
+    "katalog": "node scripts/hent-tjenestekatalog.mjs",
     "editor": "node scripts/editor-server.mjs",
     "docs": "node scripts/bundle.mjs",
     "personas": "node scripts/personas.mjs"
