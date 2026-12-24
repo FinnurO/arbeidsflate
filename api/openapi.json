@@ -4341,7 +4341,10 @@
                             "felt": "Kommer fra saksbehandlingen",
                             "dekning": "utenfor-katalogen"
                           }
-                        ]
+                        ],
+                        "opphav": {
+                          "type": "lokal"
+                        }
                       }
                     }
                   },
@@ -4449,90 +4452,310 @@
                       },
                       "tjeneste": {
                         "id": "pleiepenger",
-                        "tittel": "Pleiepenger for sykt barn",
-                        "beskrivelse": "Erstatter inntekt når du må være borte fra jobb for å ta deg av et barn som er innlagt eller følges av spesialisthelsetjenesten.",
-                        "ansvarlig": "Nav",
+                        "katalogUri": "https://finnuro.github.io/regel-ide/katalog/tjenester/pleiepenger.jsonld",
+                        "opphav": {
+                          "type": "katalog",
+                          "katalog": "https://finnuro.github.io/regel-ide/katalog/tjenester/catalog.jsonld",
+                          "utgiver": "Regel-IDE",
+                          "lisens": "http://publications.europa.eu/resource/authority/licence/NLOD_2_0",
+                          "versjon": "1.2.1",
+                          "endret": "2026-12-23",
+                          "hentet": "2026-12-24T22:44:15.918Z"
+                        },
+                        "tittel": "Pleiepenger ved sykt barn",
+                        "beskrivelse": "Erstatter tapt arbeidsinntekt når et medlem som har omsorg for barnet, må være borte fra jobb fordi barnet trenger kontinuerlig tilsyn og pleie på grunn av sykdom, skade eller lyte. Inntil to omsorgspersoner kan få ytelsen samtidig når barnets behov tilsier det. Ytelsen graderes ned for hver time barnet har tilsyn av andre, målt mot en normalarbeidsuke på 37,5 timer, men ikke under 20 prosent.",
+                        "ansvarlig": "Arbeids- og velferdsetaten",
+                        "ansvarlige": [
+                          {
+                            "navn": "Arbeids- og velferdsetaten",
+                            "uri": "https://organization-catalog.fellesdatakatalog.digdir.no/organizations/889640782",
+                            "orgnr": "889640782",
+                            "type": "vedtak",
+                            "gjelder": "vedtak etter folketrygdloven",
+                            "hjemmel": {
+                              "tekst": "folketrygdloven § 21-11 første ledd",
+                              "uri": "https://lovdata.no/lov/1997-02-28-19/%C2%A721-11",
+                              "eli": "https://lovdata.no/eli/lov/1997/02/28/19/nor",
+                              "eId": "§21-11/ledd-1"
+                            }
+                          }
+                        ],
+                        "klageinstanser": [
+                          {
+                            "navn": "Arbeids- og velferdsetaten",
+                            "uri": "https://organization-catalog.fellesdatakatalog.digdir.no/organizations/889640782",
+                            "orgnr": "889640782",
+                            "type": "klage",
+                            "gjelder": "klage over vedtak etter folketrygdloven truffet av underliggende enheter i Arbeids- og velferdsetaten; klageorganet bestemmes av Arbeids- og velferdsdirektoratet (ftrl. § 21-12 første ledd)",
+                            "hjemmel": {
+                              "tekst": "folketrygdloven § 21-12 første ledd",
+                              "uri": "https://lovdata.no/lov/1997-02-28-19/%C2%A721-12",
+                              "eli": "https://lovdata.no/eli/lov/1997/02/28/19/nor",
+                              "eId": "§21-12/ledd-1"
+                            }
+                          },
+                          {
+                            "navn": "Trygderetten",
+                            "uri": "https://organization-catalog.fellesdatakatalog.digdir.no/organizations/974761084",
+                            "orgnr": "974761084",
+                            "type": "overproving",
+                            "undertype": "anke",
+                            "gjelder": "klageinstansens vedtak etter folketrygdloven, også vedtak om å avvise en klage (anke)",
+                            "hjemmel": {
+                              "tekst": "folketrygdloven § 21-12 første ledd",
+                              "uri": "https://lovdata.no/lov/1997-02-28-19/%C2%A721-12",
+                              "eli": "https://lovdata.no/eli/lov/1997/02/28/19/nor",
+                              "eId": "§21-12/ledd-1"
+                            }
+                          }
+                        ],
+                        "hjemler": [
+                          {
+                            "tekst": "folketrygdloven § 9-10 første ledd",
+                            "uri": "https://lovdata.no/lov/1997-02-28-19/%C2%A79-10",
+                            "eli": "https://lovdata.no/eli/lov/1997/02/28/19/nor",
+                            "eId": "§9-10/ledd-1"
+                          },
+                          {
+                            "tekst": "folketrygdloven § 9-10 andre ledd",
+                            "uri": "https://lovdata.no/lov/1997-02-28-19/%C2%A79-10",
+                            "eli": "https://lovdata.no/eli/lov/1997/02/28/19/nor",
+                            "eId": "§9-10/ledd-2"
+                          },
+                          {
+                            "tekst": "folketrygdloven § 9-10 tredje ledd",
+                            "uri": "https://lovdata.no/lov/1997-02-28-19/%C2%A79-10",
+                            "eli": "https://lovdata.no/eli/lov/1997/02/28/19/nor",
+                            "eId": "§9-10/ledd-3"
+                          },
+                          {
+                            "tekst": "folketrygdloven § 9-11 første ledd",
+                            "uri": "https://lovdata.no/lov/1997-02-28-19/%C2%A79-11",
+                            "eli": "https://lovdata.no/eli/lov/1997/02/28/19/nor",
+                            "eId": "§9-11/ledd-1"
+                          },
+                          {
+                            "tekst": "folketrygdloven § 9-15 første ledd",
+                            "uri": "https://lovdata.no/lov/1997-02-28-19/%C2%A79-15",
+                            "eli": "https://lovdata.no/eli/lov/1997/02/28/19/nor",
+                            "eId": "§9-15/ledd-1"
+                          },
+                          {
+                            "tekst": "folketrygdloven § 9-16 første ledd",
+                            "uri": "https://lovdata.no/lov/1997-02-28-19/%C2%A79-16",
+                            "eli": "https://lovdata.no/eli/lov/1997/02/28/19/nor",
+                            "eId": "§9-16/ledd-1"
+                          },
+                          {
+                            "tekst": "folketrygdloven § 9-11 andre ledd",
+                            "uri": "https://lovdata.no/lov/1997-02-28-19/%C2%A79-11",
+                            "eli": "https://lovdata.no/eli/lov/1997/02/28/19/nor",
+                            "eId": "§9-11/ledd-2"
+                          }
+                        ],
                         "livshendelser": [
-                          "alvorlig-sykt-barn"
+                          "https://finnuro.github.io/regel-ide/katalog/tjenester/livshendelser/alvorlig-sykt-barn"
                         ],
                         "krav": [
                           {
+                            "tittel": "Medlem av folketrygden",
+                            "beskrivelse": "Søkeren er medlem av folketrygden. Den som er bosatt i Norge, er pliktig medlem.",
+                            "uri": "https://finnuro.github.io/regel-ide/katalog/tjenester/pleiepenger.jsonld#v1",
+                            "hjemler": [
+                              {
+                                "tekst": "folketrygdloven § 9-10 første ledd",
+                                "uri": "https://lovdata.no/lov/1997-02-28-19/%C2%A79-10",
+                                "eli": "https://lovdata.no/eli/lov/1997/02/28/19/nor",
+                                "eId": "§9-10/ledd-1"
+                              },
+                              {
+                                "tekst": "folketrygdloven § 2-1 første ledd",
+                                "uri": "https://lovdata.no/lov/1997-02-28-19/%C2%A72-1",
+                                "eli": "https://lovdata.no/eli/lov/1997/02/28/19/nor",
+                                "eId": "§2-1/ledd-1"
+                              }
+                            ]
+                          },
+                          {
+                            "tittel": "Omsorg for barn under 18 år",
+                            "beskrivelse": "Søkeren har omsorg for et barn under 18 år. Aldersgrensen gjelder ikke for en person med utviklingshemming som har en livstruende eller annen svært alvorlig sykdom eller skade.",
+                            "uri": "https://finnuro.github.io/regel-ide/katalog/tjenester/pleiepenger.jsonld#v2",
+                            "hjemler": [
+                              {
+                                "tekst": "folketrygdloven § 9-10 første ledd",
+                                "uri": "https://lovdata.no/lov/1997-02-28-19/%C2%A79-10",
+                                "eli": "https://lovdata.no/eli/lov/1997/02/28/19/nor",
+                                "eId": "§9-10/ledd-1"
+                              },
+                              {
+                                "tekst": "folketrygdloven § 9-10 tredje ledd",
+                                "uri": "https://lovdata.no/lov/1997-02-28-19/%C2%A79-10",
+                                "eli": "https://lovdata.no/eli/lov/1997/02/28/19/nor",
+                                "eId": "§9-10/ledd-3"
+                              }
+                            ]
+                          },
+                          {
                             "tittel": "Barnet trenger kontinuerlig tilsyn og pleie",
-                            "beskrivelse": "Barnet er under 18 år og innlagt eller følges av spesialisthelsetjenesten."
+                            "beskrivelse": "Barnet har behov for kontinuerlig tilsyn og pleie på grunn av sykdom, skade eller lyte.",
+                            "uri": "https://finnuro.github.io/regel-ide/katalog/tjenester/pleiepenger.jsonld#v3",
+                            "hjemler": [
+                              {
+                                "tekst": "folketrygdloven § 9-10 første ledd",
+                                "uri": "https://lovdata.no/lov/1997-02-28-19/%C2%A79-10",
+                                "eli": "https://lovdata.no/eli/lov/1997/02/28/19/nor",
+                                "eId": "§9-10/ledd-1"
+                              }
+                            ]
                           },
                           {
                             "tittel": "Legeerklæring fra spesialisthelsetjenesten",
-                            "beskrivelse": "Én erklæring per barn."
+                            "beskrivelse": "Det legges fram legeerklæring fra lege i spesialisthelsetjenesten som dokumenterer behovet for kontinuerlig tilsyn og pleie, også ved forlengelse og når to omsorgspersoner søker.",
+                            "uri": "https://finnuro.github.io/regel-ide/katalog/tjenester/pleiepenger.jsonld#v3b",
+                            "hjemler": [
+                              {
+                                "tekst": "folketrygdloven § 9-16 første ledd",
+                                "uri": "https://lovdata.no/lov/1997-02-28-19/%C2%A79-16",
+                                "eli": "https://lovdata.no/eli/lov/1997/02/28/19/nor",
+                                "eId": "§9-16/ledd-1"
+                              },
+                              {
+                                "tekst": "folketrygdloven § 9-16 andre ledd",
+                                "uri": "https://lovdata.no/lov/1997-02-28-19/%C2%A79-16",
+                                "eli": "https://lovdata.no/eli/lov/1997/02/28/19/nor",
+                                "eId": "§9-16/ledd-2"
+                              }
+                            ]
                           },
                           {
-                            "tittel": "Du er borte fra arbeid og taper inntekt",
-                            "beskrivelse": "Pleiepengene kan graderes ned til 20 %. Tid barnet er i barnehage eller skole trekkes fra."
+                            "tittel": "Borte fra arbeidet og tapt inntekt",
+                            "beskrivelse": "Søkeren må være borte fra arbeidet på grunn av pleien og har tapt pensjonsgivende inntekt. Sykepengegrunnlaget må være minst halvparten av grunnbeløpet. Det ytes ikke stønad etter fylte 70 år.",
+                            "uri": "https://finnuro.github.io/regel-ide/katalog/tjenester/pleiepenger.jsonld#v4",
+                            "hjemler": [
+                              {
+                                "tekst": "folketrygdloven § 9-10 første ledd",
+                                "uri": "https://lovdata.no/lov/1997-02-28-19/%C2%A79-10",
+                                "eli": "https://lovdata.no/eli/lov/1997/02/28/19/nor",
+                                "eId": "§9-10/ledd-1"
+                              },
+                              {
+                                "tekst": "folketrygdloven § 9-3 første ledd",
+                                "uri": "https://lovdata.no/lov/1997-02-28-19/%C2%A79-3",
+                                "eli": "https://lovdata.no/eli/lov/1997/02/28/19/nor",
+                                "eId": "§9-3/ledd-1"
+                              },
+                              {
+                                "tekst": "folketrygdloven § 9-3 andre ledd",
+                                "uri": "https://lovdata.no/lov/1997-02-28-19/%C2%A79-3",
+                                "eli": "https://lovdata.no/eli/lov/1997/02/28/19/nor",
+                                "eId": "§9-3/ledd-2"
+                              }
+                            ]
                           },
                           {
-                            "tittel": "Inntektsmelding fra arbeidsgiver",
-                            "beskrivelse": "Gjelder arbeidstakere, også ansatte i eget AS."
+                            "tittel": "Opptjeningstid",
+                            "beskrivelse": "Søkeren har vært i arbeid i minst fire uker rett før fraværet.",
+                            "uri": "https://finnuro.github.io/regel-ide/katalog/tjenester/pleiepenger.jsonld#v5",
+                            "hjemler": [
+                              {
+                                "tekst": "folketrygdloven § 9-2 første ledd",
+                                "uri": "https://lovdata.no/lov/1997-02-28-19/%C2%A79-2",
+                                "eli": "https://lovdata.no/eli/lov/1997/02/28/19/nor",
+                                "eId": "§9-2/ledd-1"
+                              }
+                            ]
+                          },
+                          {
+                            "tittel": "Opphold i Norge eller EØS",
+                            "beskrivelse": "Søkeren oppholder seg i Norge eller et annet EØS-land, med lovens unntak, blant annet når barnet er innlagt i helseinstitusjon for norsk offentlig regning, og opphold i utlandet i inntil åtte uker i en tolvmånedersperiode.",
+                            "uri": "https://finnuro.github.io/regel-ide/katalog/tjenester/pleiepenger.jsonld#v6",
+                            "hjemler": [
+                              {
+                                "tekst": "folketrygdloven § 9-4 første ledd",
+                                "uri": "https://lovdata.no/lov/1997-02-28-19/%C2%A79-4",
+                                "eli": "https://lovdata.no/eli/lov/1997/02/28/19/nor",
+                                "eId": "§9-4/ledd-1"
+                              },
+                              {
+                                "tekst": "folketrygdloven § 9-4 andre ledd punkt 2",
+                                "uri": "https://lovdata.no/lov/1997-02-28-19/%C2%A79-4",
+                                "eli": "https://lovdata.no/eli/lov/1997/02/28/19/nor",
+                                "eId": "§9-4/ledd-2/punkt-2"
+                              },
+                              {
+                                "tekst": "folketrygdloven § 9-4 tredje ledd",
+                                "uri": "https://lovdata.no/lov/1997-02-28-19/%C2%A79-4",
+                                "eli": "https://lovdata.no/eli/lov/1997/02/28/19/nor",
+                                "eId": "§9-4/ledd-3"
+                              }
+                            ]
+                          },
+                          {
+                            "tittel": "Krav er satt fram",
+                            "beskrivelse": "Ytelsen forutsetter at det er satt fram krav. Den gis for opptil tre måneder før måneden kravet ble satt fram, eller opptil tre år når søkeren åpenbart ikke har kunnet sette fram krav tidligere, eller trygdens organer har gitt misvisende opplysninger.",
+                            "uri": "https://finnuro.github.io/regel-ide/katalog/tjenester/pleiepenger.jsonld#krav",
+                            "hjemler": [
+                              {
+                                "tekst": "folketrygdloven § 22-13 første ledd",
+                                "uri": "https://lovdata.no/lov/1997-02-28-19/%C2%A722-13",
+                                "eli": "https://lovdata.no/eli/lov/1997/02/28/19/nor",
+                                "eId": "§22-13/ledd-1"
+                              },
+                              {
+                                "tekst": "folketrygdloven § 22-13 tredje ledd",
+                                "uri": "https://lovdata.no/lov/1997-02-28-19/%C2%A722-13",
+                                "eli": "https://lovdata.no/eli/lov/1997/02/28/19/nor",
+                                "eId": "§22-13/ledd-3"
+                              },
+                              {
+                                "tekst": "folketrygdloven § 22-13 sjuende ledd",
+                                "uri": "https://lovdata.no/lov/1997-02-28-19/%C2%A722-13",
+                                "eli": "https://lovdata.no/eli/lov/1997/02/28/19/nor",
+                                "eId": "§22-13/ledd-7"
+                              }
+                            ]
                           }
                         ],
-                        "resultat": "Vedtak om pleiepenger, gradert etter hvor mye du er borte fra jobb. Behandlingstiden er normalt 8 uker.",
-                        "relaterte": [
+                        "resultat": "Vedtak om pleiepenger",
+                        "kanaler": [
                           {
-                            "tjenesteId": "omsorgsdager-utvidet",
-                            "tittel": "Utvidet rett til omsorgsdager",
-                            "relasjon": "kan bruke samme legeerklæring"
+                            "tittel": "Søke om pleiepenger",
+                            "handling": "soke",
+                            "hjemler": [
+                              {
+                                "tekst": "folketrygdloven § 21-2 første ledd",
+                                "uri": "https://lovdata.no/eli/lov/1997/02/28/19/nor/%C2%A721-2",
+                                "eli": "https://lovdata.no/eli/lov/1997/02/28/19/nor",
+                                "eId": "§21-2/ledd-1"
+                              }
+                            ],
+                            "kanal": "nav.no",
+                            "url": "https://www.nav.no/pleiepenger-barn"
                           },
                           {
-                            "tjenesteId": "opplaringspenger",
-                            "tittel": "Opplæringspenger",
-                            "relasjon": "for kurs om barnets sykdom"
-                          },
-                          {
-                            "tjenesteId": "avlastning",
-                            "tittel": "Kommunal omsorgsstønad",
-                            "relasjon": "regnes som inntekt og reduserer pleiepengene"
+                            "tittel": "Klage på vedtaket",
+                            "handling": "klage",
+                            "hjemler": [
+                              {
+                                "tekst": "folketrygdloven § 21-12 tredje ledd",
+                                "uri": "https://lovdata.no/lov/1997-02-28-19/%C2%A721-12",
+                                "eli": "https://lovdata.no/eli/lov/1997/02/28/19/nor",
+                                "eId": "§21-12/ledd-3"
+                              },
+                              {
+                                "tekst": "folketrygdloven § 21-12 femte ledd",
+                                "uri": "https://lovdata.no/lov/1997-02-28-19/%C2%A721-12",
+                                "eli": "https://lovdata.no/eli/lov/1997/02/28/19/nor",
+                                "eId": "§21-12/ledd-5"
+                              }
+                            ],
+                            "kanal": "nav.no",
+                            "url": "https://www.nav.no/klage"
                           }
                         ],
-                        "kontaktpunkt": "Nav, 55 55 33 33",
-                        "katalogdekning": [
-                          {
-                            "visning": "Navn og beskrivelse",
-                            "felt": "dct:title, dct:description",
-                            "dekning": "ja"
-                          },
-                          {
-                            "visning": "Ansvarlig virksomhet",
-                            "felt": "cv:hasCompetentAuthority",
-                            "dekning": "ja"
-                          },
-                          {
-                            "visning": "Hvem har rett",
-                            "felt": "cv:holdsRequirement",
-                            "dekning": "nei"
-                          },
-                          {
-                            "visning": "Dokumentasjon (legeerklæring, inntektsmelding)",
-                            "felt": "cv:hasInputType",
-                            "dekning": "nei"
-                          },
-                          {
-                            "visning": "Hva du får og behandlingstid",
-                            "felt": "cpsvno:hasOutputType, cv:processingTime",
-                            "dekning": "nei"
-                          },
-                          {
-                            "visning": "Henger sammen med",
-                            "felt": "cv:relatedService",
-                            "dekning": "nei"
-                          },
-                          {
-                            "visning": "Livssituasjonen «Alvorlig sykt barn»",
-                            "felt": "cv:isGroupedBy → cv:LifeEvent",
-                            "dekning": "nei"
-                          },
-                          {
-                            "visning": "Dette vet vi allerede",
-                            "felt": "Kommer fra kildene med hjemmel",
-                            "dekning": "utenfor-katalogen"
-                          }
+                        "kontaktpunkt": "https://www.nav.no/kontaktoss",
+                        "kjenteHull": [
+                          "Klageenheten i Nav (Nav klageinstans) og Arbeids- og velferdsdirektoratet er ikke egne aktører i katalogen. Ansvarlig peker derfor på Arbeids- og velferdsetaten, og klagekanten har ingen motpart (docs/37 §11.6 punkt 3: etat og direktorat er ikke bygget)."
                         ]
                       }
                     }
@@ -4567,6 +4790,7 @@
         ],
         "operationId": "hentTjeneste",
         "summary": "Én tjeneste, med markering av hvilke felt som finnes i tjenestekatalogen",
+        "description": "Tjenester fra en åpen tjenestekatalog (CPSV-AP-NO) har opphav.type «katalog», katalogens URI i katalogUri, og hjemmel, ansvarlig, klageinstans, vilkår og kanaler slik katalogen har dem. Tjenester som er skrevet for hånd i denne løsningen, har opphav.type «lokal».",
         "parameters": [
           {
             "name": "tjenesteId",
@@ -4678,7 +4902,10 @@
                           "felt": "Kommer fra saksbehandlingen",
                           "dekning": "utenfor-katalogen"
                         }
-                      ]
+                      ],
+                      "opphav": {
+                        "type": "lokal"
+                      }
                     }
                   }
                 }
@@ -5651,6 +5878,150 @@
             "type": "string",
             "format": "uri",
             "description": "Helst til paragrafen i Lovdata."
+          },
+          "eli": {
+            "type": "string",
+            "format": "uri",
+            "description": "ELI for loven eller forskriften, f.eks. https://lovdata.no/eli/lov/1997/02/28/19/nor."
+          },
+          "eId": {
+            "type": "string",
+            "description": "Stedet i dokumentet (Akoma Ntoso eId), ned på ledd eller punkt.",
+            "examples": [
+              "§9-10/ledd-1"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "Myndighet": {
+        "type": "object",
+        "description": "En virksomhet, eller en klasse av virksomheter som «kommune», med en rolle for tjenesten og hjemmelen for rollen.",
+        "required": [
+          "navn"
+        ],
+        "properties": {
+          "navn": {
+            "type": "string"
+          },
+          "uri": {
+            "type": "string",
+            "format": "uri",
+            "description": "Virksomheten eller klassen i katalogen."
+          },
+          "orgnr": {
+            "type": "string",
+            "pattern": "^[0-9]{9}$"
+          },
+          "type": {
+            "type": "string",
+            "description": "Rollen, f.eks. «vedtak», «sorge_for», «klage» eller «overproving»."
+          },
+          "undertype": {
+            "type": "string",
+            "examples": [
+              "anke"
+            ]
+          },
+          "gjelder": {
+            "type": "string",
+            "description": "Hva rollen gjelder, med katalogens ord."
+          },
+          "hjemmel": {
+            "$ref": "#/components/schemas/Rettsregel"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Kanal": {
+        "type": "object",
+        "description": "Hvor man søker eller klager: et skjema, en side eller et kontor.",
+        "anyOf": [
+          {
+            "required": [
+              "url"
+            ],
+            "properties": {
+              "url": true
+            }
+          },
+          {
+            "required": [
+              "kanal"
+            ],
+            "properties": {
+              "kanal": true
+            }
+          }
+        ],
+        "properties": {
+          "tittel": {
+            "type": "string",
+            "examples": [
+              "Søke om pleiepenger"
+            ]
+          },
+          "handling": {
+            "type": "string",
+            "examples": [
+              "soke",
+              "klage"
+            ]
+          },
+          "kanal": {
+            "type": "string",
+            "description": "Kanalens navn eller beskrivelse, f.eks. «nav.no»."
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "hjemler": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Rettsregel"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "Tjenesteopphav": {
+        "type": "object",
+        "description": "Hvor tjenestebeskrivelsen kommer fra: en åpen tjenestekatalog, eller skrevet for hånd i denne løsningen (lokal).",
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "katalog",
+              "lokal"
+            ]
+          },
+          "katalog": {
+            "type": "string",
+            "format": "uri",
+            "description": "Katalogen tjenesten er hentet fra."
+          },
+          "utgiver": {
+            "type": "string"
+          },
+          "lisens": {
+            "type": "string",
+            "format": "uri"
+          },
+          "versjon": {
+            "type": "string"
+          },
+          "endret": {
+            "type": "string",
+            "format": "date"
+          },
+          "hentet": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Når katalogen ble lest."
           }
         },
         "additionalProperties": false
@@ -5968,7 +6339,11 @@
           },
           "katalogUri": {
             "type": "string",
-            "format": "uri"
+            "format": "uri",
+            "description": "Tjenestens URI i katalogen, uendret, så den kan spores tilbake til kilden."
+          },
+          "opphav": {
+            "$ref": "#/components/schemas/Tjenesteopphav"
           },
           "tittel": {
             "type": "string"
@@ -5978,6 +6353,26 @@
           },
           "ansvarlig": {
             "type": "string"
+          },
+          "ansvarlige": {
+            "type": "array",
+            "description": "Hvem som har ansvaret (cv:hasCompetentAuthority), med rolle og hjemmel når katalogen har det.",
+            "items": {
+              "$ref": "#/components/schemas/Myndighet"
+            }
+          },
+          "klageinstanser": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Myndighet"
+            }
+          },
+          "hjemler": {
+            "type": "array",
+            "description": "Hjemmelen for tjenesten, ned på ledd når katalogen har det.",
+            "items": {
+              "$ref": "#/components/schemas/Rettsregel"
+            }
           },
           "livshendelser": {
             "type": "array",
@@ -5998,9 +6393,34 @@
                 },
                 "beskrivelse": {
                   "type": "string"
+                },
+                "uri": {
+                  "type": "string",
+                  "format": "uri",
+                  "description": "Vilkåret i katalogen (cv:Requirement)."
+                },
+                "hjemler": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Rettsregel"
+                  }
                 }
               },
               "additionalProperties": false
+            }
+          },
+          "kanaler": {
+            "type": "array",
+            "description": "Søknad, skjema og klage (cv:hasChannel og handlingene i katalogen).",
+            "items": {
+              "$ref": "#/components/schemas/Kanal"
+            }
+          },
+          "kjenteHull": {
+            "type": "array",
+            "description": "Det katalogen selv sier at den ikke dekker.",
+            "items": {
+              "type": "string"
             }
           },
           "resultat": {
