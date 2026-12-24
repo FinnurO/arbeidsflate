@@ -21,6 +21,7 @@ import { useTjeneste, useTjenestevurdering } from '../../api/oversikt.ts';
 import { usePageTitle } from '../../hooks/usePageTitle.ts';
 import { aktorSti, medMock, statusBadge } from './felles.ts';
 import { HandlingKnapp } from './HandlingKnapp.tsx';
+import { Kommunevariasjon } from './Kommunevariasjon.tsx';
 import styles from './oversikt.module.css';
 import { Katalogdetaljer, Kontaktpunkt, KravHjemler, Tjenestekilde } from './Tjenestekilde.tsx';
 
@@ -175,6 +176,7 @@ export const TjenesteSide = () => {
                   {t(`oversikt.grunnlag.${vurdering.grunnlag.type}`, { eier: vurdering.grunnlag.regeleier })}
                 </Typography>
               )}
+              <Kommunevariasjon tjenesteId={tjeneste.id} vurdert={Boolean(vurdering.utfall)} />
               {vurdering.vilkar?.length ? (
                 <>
                   <Heading as="h3" size="sm">
@@ -280,6 +282,7 @@ export const TjenesteSide = () => {
               )}
             </Section>
           )}
+          {!vurdering && <Kommunevariasjon tjenesteId={tjeneste.id} />}
           {tjeneste.krav?.length ? (
             <Section spacing={4}>
               <Heading as="h2" size="lg">

@@ -4,6 +4,7 @@ export const QUERY_KEYS = {
   OVERSIKT_SAMMENHENGER: 'oversiktSammenhenger',
   OVERSIKT_TJENESTE: 'oversiktTjeneste',
   OVERSIKT_DIALOGER: 'oversiktDialoger',
+  OVERSIKT_KOMMUNE: 'oversiktKommune',
   DIALOG_BY_ID: 'dialogById',
   CURRENT_DIALOG_TITLE: 'currentDialogTitle',
   PARTIES: 'parties',

@@ -17,6 +17,7 @@ import {
   FlateRoute,
   FlaterRoute,
   KalenderSideRoute,
+  KommuneSideRoute,
   OversiktHjemRoute,
   SamtykkeSideRoute,
   TjenesteSideRoute,
@@ -72,6 +73,7 @@ function App() {
           />
           <Route path={PageRoutes.oversiktTjeneste} element={withErrorBoundary(<TjenesteSideRoute />, 'Tjeneste')} />
           <Route path={PageRoutes.oversiktKalender} element={withErrorBoundary(<KalenderSideRoute />, 'Kalender')} />
+          <Route path={PageRoutes.oversiktKommune} element={withErrorBoundary(<KommuneSideRoute />, 'Kommune')} />
           <Route path={PageRoutes.oversiktSamtykke} element={withErrorBoundary(<SamtykkeSideRoute />, 'Samtykke')} />
           <Route path={PageRoutes.oversiktDeling} element={withErrorBoundary(<DelingSideRoute />, 'Deling')} />
           <Route

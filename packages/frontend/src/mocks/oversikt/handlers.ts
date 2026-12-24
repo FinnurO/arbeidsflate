@@ -77,6 +77,8 @@ const kalendersvar = (request: Request, aktorId?: string) => {
 export const oversiktHandlers = [
   // Den åpne tjenestekatalogen hentes fra nettet (se tjenestekatalogKlar i kildedata.ts), ikke fra mocken.
   http.get('https://finnuro.github.io/regel-ide/katalog/*', () => passthrough()),
+  // Kommunetjenestene leses rett fra regel-ide sine publiserte filer (src/api/kommune.ts).
+  http.get('https://finnuro.github.io/regel-ide/data/kommunetjenester/*', () => passthrough()),
   http.get(`${BASE}/aktorer`, ({ request }) => {
     const bruker = innlogget();
     return bruker ? HttpResponse.json(hentTilganger(kildedata, bruker.aktorId, kontekstFor(request))) : ikkeInnlogget();

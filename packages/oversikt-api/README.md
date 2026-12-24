@@ -22,6 +22,8 @@ innholdet kommer fra én domeneuavhengig kontrakt. Status: konsept med mockdata.
 | `katalog/apen-tjenestekatalog.json` | Øyeblikksbilde av den åpne tjenestekatalogen fra regel-ide (CPSV-AP-NO, NLOD 2.0), med kilde-URL og tidspunkt |
 | `katalog/koblinger.json` | Hvilken katalog som leses, og lokale id-er for katalogtjenester som hadde en annen id her |
 | `src/tjenestekatalog.ts` | Adapteren: henter katalogen og gjør hver `cpsv:PublicService` om til en `Tjeneste` |
+| `katalog/kommune.json` | Hvilke kommunale mastertjenester fra regel-ide som er aktuelle for familien, eksempelkommunen for Lykke kommune og koblingen til tjenestene her |
+| `src/kommunetjenester.ts` | Adapteren for kommunetjenestene: leser `oversikt.json` og `kommuner/<nr>.json` fra https://finnuro.github.io/regel-ide/data/kommunetjenester/ (NLOD 2.0) uten å kopiere dem |
 | `src/sammenstill.ts` | Setter sammen API-svarene og filtrerer etter den innloggedes rolle |
 | `scripts/validate.mjs` | Validerer kontrakt, data og alle API-svar mocken kan gi |
 | `scripts/hent-tjenestekatalog.mjs` | Henter katalogen og oppdaterer øyeblikksbildet |

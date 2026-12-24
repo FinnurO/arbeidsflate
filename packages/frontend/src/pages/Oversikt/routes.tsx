@@ -30,6 +30,14 @@ export const TjenesteSideRoute = () => (
   </Suspense>
 );
 
+const KommuneSidePage = lazy(() => import('./Kommune.tsx').then(({ KommuneSide }) => ({ default: KommuneSide })));
+
+export const KommuneSideRoute = () => (
+  <Suspense fallback={null}>
+    <KommuneSidePage />
+  </Suspense>
+);
+
 export const KalenderSideRoute = () => (
   <Suspense fallback={null}>
     <KalenderSidePage />

@@ -16,12 +16,45 @@ import {
 import { DialogStatus } from 'bff-types-generated';
 import { useTranslation } from 'react-i18next';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router';
+import { useKommunetjenester } from '../../api/kommune.ts';
 import { useDialogerForAktorer, useSammenhenger, useTilganger } from '../../api/oversikt.ts';
 import { usePageTitle } from '../../hooks/usePageTitle.ts';
+import { PageRoutes } from '../routes.ts';
 import { aktorSti, dialogSti, formaterDato, fristtekst, medMock, statusBadge, tekst } from './felles.ts';
 import { HandlingKnapp } from './HandlingKnapp.tsx';
 import { KommendeDatoer } from './Kalender.tsx';
 import styles from './oversikt.module.css';
+
+/** Kort i sidekolonnen: kommunens tjenester for familien, fra regel-ide. Vises ikke hvis regel-ide ikke svarer. */
+const Kommunekort = ({ search }: { search: string }) => {
+  const { t } = useTranslation();
+  const { data: bilde } = useKommunetjenester();
+  if (!bilde) {
+    return null;
+  }
+  const lokale = bilde.tjenester.filter((tjeneste) => tjeneste.lokal);
+  return (
+    <Section spacing={3}>
+      <Heading as="h2" size="md">
+        {bilde.navn}
+      </Heading>
+      <Typography size="sm">
+        {t('oversikt.kommune.kort', {
+          antall: bilde.tjenester.length,
+          lokale: lokale.length,
+          medRegler: lokale.filter((tjeneste) => tjeneste.lokaleRegler.length > 0).length,
+          tillegg: bilde.tillegg.length,
+        })}
+      </Typography>
+      <Typography variant="subtle" size="xs">
+        {t('oversikt.kommune.forslag_kort')}
+      </Typography>
+      <Link to={medMock(PageRoutes.oversiktKommune, search)}>
+        {t('oversikt.kommune.se_alle', { kommune: bilde.navn })}
+      </Link>
+    </Section>
+  );
+};
 
 /** Den innloggedes samlede oversikt: hvem man handler for, sammenhenger og alt som krever handling. */
 export const OversiktHjem = () => {
@@ -170,6 +203,7 @@ export const OversiktHjem = () => {
 
         <Flex as="aside" direction="col" spacing={6}>
           <KommendeDatoer antall={5} />
+          <Kommunekort search={search} />
 
           {sisteMeldinger.length > 0 && (
             <Section spacing={3}>

@@ -19,6 +19,7 @@ export const getPageRouteTitle = (route: PageRoutes): string => {
     [PageRoutes.oversiktAktor]: '',
     [PageRoutes.oversiktTjeneste]: '',
     [PageRoutes.oversiktKalender]: '',
+    [PageRoutes.oversiktKommune]: '',
     [PageRoutes.oversiktSamtykke]: '',
     [PageRoutes.oversiktDeling]: '',
     [PageRoutes.flater]: '',

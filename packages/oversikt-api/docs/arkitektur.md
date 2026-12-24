@@ -298,6 +298,7 @@ akkurat det den trenger.
 | Opplysninger | JSON-filer | API-er hos kildene |
 | Tjenester | Tolv fra den åpne tjenestekatalogen til regel-ide (øyeblikksbilde, CPSV-AP-NO), resten i `tjenester.json`, skrevet for hånd og merket som lokale | Tjenestekatalogen i Felles datakatalog |
 | Dialoger | Mockede dialoger i Arbeidsflate | Dialogporten |
+| Kommunens tjenester | Kommunale mastertjenester fra regel-ide, hentet direkte fra de publiserte filene; Lykke kommune bruker Orkland kommune som eksempel (`katalog/kommune.json`, `src/kommunetjenester.ts`) | Tjenestekatalogen og kommunenes egne regler |
 | Tjenestevurdering | Skrevet for hånd, med vilkår, hjemler og det som mangler | Fagsystemet eller regler som kode |
 | Sammenhenger | Skrevet for hånd | Utledet av relasjoner i registrene |
 | Klienter og samtykke | `klienter.json`, `samtykker.json` og nettleserens lager | Maskinporten, Altinn samtykke og tokens med `authorization_details` |
@@ -320,6 +321,10 @@ akkurat det den trenger.
    Selve vurderingen for den enkelte er fortsatt skrevet for hånd. Hovedoppgaven
    [Semantisk Minside](semantisk-minside.md) fra 2007 viste hvordan det kan gjøres, og hva som er vanskelig.
 6. **Kommunene.** Mye av hjelpen kommer fra kommunen, som har mange ulike fagsystemer. De må kunne levere dialoger og
-   status på en felles måte.
+   status på en felles måte. Et første steg er å vite hvilke tjenester alle kommuner har plikt til å gi, og hva som er
+   lokalt. Siden «Kommunen» i demoen viser de lovpålagte mastertjenestene som regel-ide har laget for alle
+   kommunene, med formål, resultat, hjemmel og variasjonsnivå, og kommunens egne regler, skjema og tilleggstjenester.
+   Alt er maskinelle forslag; bare hjemmelen er målt sikker for hele lista. Tjenestesiden sier «Vilkårene kan variere i
+   Lykke kommune» der masteren er lokal, men selve vurderingen bruker fortsatt de nasjonale vilkårene.
 7. **Sammenhenger.** Hvilke situasjoner som påvirker hverandre, er i dag kunnskap i hodene til saksbehandlere. Noe kan
    utledes av registrene, resten må modelleres.

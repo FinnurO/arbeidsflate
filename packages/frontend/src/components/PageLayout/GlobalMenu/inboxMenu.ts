@@ -137,9 +137,12 @@ export function buildInboxMenu({
       title: t('sidebar.oversikt'),
       selected:
         isRouteSelected(pathname, PageRoutes.oversikt) &&
-        ![PageRoutes.oversiktKalender, PageRoutes.oversiktDeling, PageRoutes.oversiktSamtykke].includes(
-          pathname as PageRoutes,
-        ),
+        ![
+          PageRoutes.oversiktKalender,
+          PageRoutes.oversiktKommune,
+          PageRoutes.oversiktDeling,
+          PageRoutes.oversiktSamtykke,
+        ].includes(pathname as PageRoutes),
       expanded: true,
       as: createMenuItemComponent({
         to: PageRoutes.oversikt + pruneSearchQueryParams(currentSearchQuery),
@@ -155,6 +158,18 @@ export function buildInboxMenu({
           selected: pathname === PageRoutes.oversiktKalender,
           as: createMenuItemComponent({
             to: PageRoutes.oversiktKalender + pruneSearchQueryParams(currentSearchQuery),
+          }),
+        },
+        {
+          id: 'oversikt-kommune',
+          size: 'md',
+          'data-testid': 'sidebar-oversikt-kommune',
+          groupId: 'oversikt',
+          icon: Buildings2Icon,
+          title: t('sidebar.kommune'),
+          selected: pathname === PageRoutes.oversiktKommune,
+          as: createMenuItemComponent({
+            to: PageRoutes.oversiktKommune + pruneSearchQueryParams(currentSearchQuery),
           }),
         },
         {

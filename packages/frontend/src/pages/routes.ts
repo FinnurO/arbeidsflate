@@ -13,6 +13,7 @@ export enum PageRoutes {
   oversiktAktor = '/oversikt/aktor/:aktorId',
   oversiktTjeneste = '/oversikt/tjenester/:tjenesteId',
   oversiktKalender = '/oversikt/kalender',
+  oversiktKommune = '/oversikt/kommune',
   oversiktSamtykke = '/oversikt/samtykke',
   oversiktDeling = '/oversikt/deling',
   flater = '/flater',
