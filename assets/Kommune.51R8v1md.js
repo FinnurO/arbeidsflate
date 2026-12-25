@@ -1,0 +1,1 @@
+import{t as e}from"./Kommune.BSpComel.js";export{e as KommuneSide};

@@ -1,1 +1,0 @@
-import{i as e}from"./preload-helper.Bixv54Ar.js";import{B as t}from"./routes.DyHymwlB.js";import{n}from"./Section.B42gTw5x.js";var r=e(t(),1),i=Object.defineProperty,a=((e,t)=>i(e,`name`,{value:t,configurable:!0}))(({children:e,as:t=`div`,direction:i=`col`,spacing:a=`page`,...o})=>(0,r.jsx)(n,{as:t,spacing:a,direction:i,...o,children:e}),`PageBase`);export{a as t};
