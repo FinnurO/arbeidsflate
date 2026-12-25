@@ -11,6 +11,7 @@ import {
   feltstatus,
   hentKommunetjenester,
   kommuneUrl,
+  lokalregelmaling,
   kommunevariasjon,
   oversiktUrl,
   rensTittel,
@@ -178,5 +179,21 @@ describe('rensTittel', () => {
       'Barnehageplass - søknad',
     );
     assert.equal(rensTittel('Vedtekter for SFO'), 'Vedtekter for SFO');
+  });
+});
+
+describe('lokalregelmaling', () => {
+  const p = (riktige) => ({ riktige, n: 60, presisjon: riktige / 60, wilson95: [0.8, 0.97], over_terskel: true });
+  it('bruker det sikre kriteriet i runde 2', () => {
+    const m = lokalregelmaling({
+      dato: '2026-12-25',
+      kriterier: { iks: { a_og_b: { ...p(23), over_terskel: false }, sikker: false }, lovdata_id_uavhengig: { a_og_b: p(56), sikker: true } },
+    });
+    assert.equal(m?.riktige, 56);
+    assert.equal(m?.dato, '2026-12-25');
+  });
+  it('faller tilbake til a_og_b fra runde 1', () => {
+    assert.equal(lokalregelmaling({ dato: '2026-12-24', a_og_b: p(56) })?.riktige, 56);
+    assert.equal(lokalregelmaling(undefined), undefined);
   });
 });

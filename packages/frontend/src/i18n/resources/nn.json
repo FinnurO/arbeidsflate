@@ -645,7 +645,7 @@
   "oversikt.kommune.ingress": "Tenestene kommunen har plikt til å gi familien, kva som er likt i heile landet og kva som er lokalt, og tilleggstenestene til kommunen.",
   "oversikt.kommune.forslag_tittel": "Maskinelle forslag frå regel-ide",
   "oversikt.kommune.forslag_tekst": "Lista er laga maskinelt av regel-ide frå lovverket og dei eigne nettsidene til kommunane, og er ikkje kontrollert av kommunen. Heimelen er målt sikker ({riktige} av {n} rette i ein uavhengig kontroll). Formål, resultat, variasjonsnivå og skjema er forslag. Lokale reglar merkte «målt sikker» er kontrollerte, dei andre er forslag.",
-  "oversikt.kommune.forslag_kort": "Maskinelt forslag frå regel-ide. Berre heimelen er målt sikker.",
+  "oversikt.kommune.forslag_kort": "Maskinelt forslag frå regel-ide. Heimel, formål og resultat er målt sikre; variasjonsnivået er det ikkje.",
   "oversikt.kommune.maling.vis": "Sjå kva som er målt",
   "oversikt.kommune.maling.felt": "Felt",
   "oversikt.kommune.maling.riktige": "Rette i kontrollen",

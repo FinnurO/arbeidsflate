@@ -2,7 +2,7 @@
 //   <kilde>oversikt.json            mastertjenestene for hele gruppen «kommunene», tilleggstypene og målingene
 //   <kilde>kommuner/<nummer>.json   skjema og lokale regler for én kommune
 // Kildeformatet er regel-ide sitt. Her plukkes det ut det Min oversikt trenger for én familie i én kommune,
-// etter koblingsfila katalog/kommune.json. Alt er maskinelle forslag fra regel-ide; bare hjemmelen er målt sikker.
+// etter koblingsfila katalog/kommune.json. Alt er maskinelle forslag fra regel-ide; målingen per felt står i oversikt.json (maling).
 
 /** Hvor mye tjenesten kan variere fra kommune til kommune, slik regel-ide har vurdert det. */
 export type Variasjonsniva = 'nasjonalt_lik' | 'lokalt_skjonn' | 'lokal_forskrift_mulig' | 'lokal_forskrift_pakrevd';
@@ -60,7 +60,15 @@ export interface Kommuneoversikt {
   };
   mastere: Kommunemaster[];
   tilleggstyper: Tilleggstype[];
-  lokale_regler?: { maling?: { dato?: string; a_og_b?: Presisjon } };
+  lokale_regler?: {
+    maling?: {
+      dato?: string;
+      /** Runde 1 (til 2026-12-24). */
+      a_og_b?: Presisjon;
+      /** Runde 2 (fra 2026-12-25): ett mål per kriterium; det sikre kriteriet er lovdata_id_uavhengig. */
+      kriterier?: Record<string, { a_og_b?: Presisjon; sikker?: boolean } | null>;
+    };
+  };
   kommuner: { kommunenummer: string; navn: string; orgnr: string | null; fil: string }[];
 }
 
@@ -179,6 +187,12 @@ export const ryddRegler = (regler: Lokalregel[]): Lokalregel[] => {
 };
 
 /** Skjema uten dubletter (samme adresse), med rensede navn. */
+/** Målingen av de sikre lokale reglene: runde 2 har ett mål per kriterium, runde 1 hadde bare a_og_b. */
+export const lokalregelmaling = (maling: NonNullable<Kommuneoversikt['lokale_regler']>['maling']) => {
+  const sikker = Object.values(maling?.kriterier ?? {}).find((k) => k?.sikker && k.a_og_b)?.a_og_b ?? maling?.a_og_b;
+  return sikker && { ...sikker, dato: maling?.dato };
+};
+
 const ryddSkjema = (skjema: Skjemalenke[] = []) => [
   ...new Map(skjema.map((ett) => [ett.url, { ...ett, navn: rensTittel(ett.navn) }])).values(),
 ];
@@ -233,7 +247,7 @@ export const sammenstillKommune = (
       niva: oversikt.maling?.mastere?.niva,
       formalResultat: oversikt.maling?.mastere?.formal_resultat,
       skjema: oversikt.maling?.skjema,
-      lokaleRegler: regelmaling?.a_og_b && { ...regelmaling.a_og_b, dato: regelmaling.dato },
+      lokaleRegler: lokalregelmaling(regelmaling),
     },
     tjenester,
     tillegg,
